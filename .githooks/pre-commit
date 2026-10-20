@@ -1,0 +1,34 @@
+#!/bin/sh
+# Delegates to scripts/pre-commit-check.ps1 -- see that file and
+# ROUTING.md's Hard Constraints for what this enforces and why.
+# Requires `git config core.hooksPath .githooks` to actually run
+# (Architecture.md section 6) -- this file being tracked does not activate it.
+#
+# The interpreter is resolved, not assumed. pwsh (PowerShell 7) is absent on some
+# machines this repo is used from, and invoking it unconditionally exits 127 with a
+# "command not found" that reads like a repo bug rather than a missing dependency.
+# If a setup step activates these hooks but fails to install pwsh, every commit in
+# that session would otherwise fail for a reason nothing explains.
+#
+# Windows PowerShell 5.1 also gets -ExecutionPolicy Bypass, for this one process only.
+# Its default policy on Windows client editions is Restricted, which refuses every .ps1:
+# the hook then fails each commit with "running scripts is disabled on this system"
+# whenever git runs it from Git Bash, GitHub Desktop or an editor's git panel -- any
+# context that has not already set a process-level bypass of its own. pwsh's defaults
+# (RemoteSigned on Windows, no policy elsewhere) already run local scripts.
+repo_root=$(git rev-parse --show-toplevel)
+ps_policy=""
+
+if command -v pwsh >/dev/null 2>&1; then
+    ps_exe=pwsh
+elif command -v powershell.exe >/dev/null 2>&1; then
+    ps_exe=powershell.exe
+    ps_policy="-ExecutionPolicy Bypass"
+else
+    echo "pre-commit: neither 'pwsh' nor 'powershell.exe' found -- the structural-changes check did NOT run." >&2
+    echo "            Install PowerShell, or bypass deliberately with: git commit --no-verify" >&2
+    exit 1
+fi
+
+"$ps_exe" -NoProfile $ps_policy -File "$repo_root/scripts/pre-commit-check.ps1"
+exit $?

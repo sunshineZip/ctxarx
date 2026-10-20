@@ -1,0 +1,24 @@
+#!/bin/sh
+# Delegates to scripts/pre-push-check.ps1 -- see that file and
+# ROUTING.md's Hard Constraints for what this enforces and why.
+# Requires `git config core.hooksPath .githooks` to actually run
+# (Architecture.md section 6) -- this file being tracked does not activate it.
+#
+# The interpreter is resolved, not assumed, and Windows PowerShell gets a
+# process-only execution-policy bypass -- see .githooks/pre-commit for why.
+repo_root=$(git rev-parse --show-toplevel)
+ps_policy=""
+
+if command -v pwsh >/dev/null 2>&1; then
+    ps_exe=pwsh
+elif command -v powershell.exe >/dev/null 2>&1; then
+    ps_exe=powershell.exe
+    ps_policy="-ExecutionPolicy Bypass"
+else
+    echo "pre-push: neither 'pwsh' nor 'powershell.exe' found -- the branch check did NOT run." >&2
+    echo "          Install PowerShell, or bypass deliberately with: git push --no-verify" >&2
+    exit 1
+fi
+
+"$ps_exe" -NoProfile $ps_policy -File "$repo_root/scripts/pre-push-check.ps1"
+exit $?

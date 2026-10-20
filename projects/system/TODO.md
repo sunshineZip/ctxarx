@@ -1,0 +1,138 @@
+---
+type: project
+project: system
+---
+
+# System — TODO
+
+Version 1.0 | 2026-10-20 | Active
+
+> **Routing check:** This is a task tracking file, not a work queue. Do not start work on any item here unless you have completed ROUTING.md routing and received explicit human confirmation for this session.
+
+> **Push policy:** Nearly every change made while working in this project must be committed and pushed (`.\scripts\commit-push.ps1`) — see `ROUTING.md` Standing Rules for cadence guidance. If a push is deferred until a work segment finishes, flag it explicitly to the human before the turn ends; the human may end the session at any point.
+
+---
+
+## Open
+
+### Privacy check upkeep
+
+- [ ] **Keep cloud environments' copies of the term list current without doing it by hand.** A cloud environment holds the list in `PRIVACY_TERMS` and the key in `PRIVACY_HMAC_KEY`, and both are updated by hand after every change (`knowledge/flow/privacy-setup.md` §6). That is too much upkeep to rely on; find a more dynamic way.
+
+### Known issues
+
+Each item below is enough to start from. They are system-layer work, logged in `session-log.md`; items marked *judgement* need the owner's decision first, and a change to `ROUTING.md` is shown to the owner before it is made.
+
+**Commit and sync path** (`scripts/commit-sync-test.ps1` tests both scripts end to end):
+
+- [ ] **Append-only rules hold only when someone runs the validator by hand.** `scripts/validate.ps1` compares session logs and Version History tables with `HEAD`, so once a change is committed it passes. Either compare the staged content with `HEAD` in `scripts/pre-commit-check.ps1`, or run the whole validator there, and record the real enforcement point in `knowledge/flow/convention-enforcement.md`. *Judgement.*
+- [ ] **The sync's tracked paths miss newer template files.** `upstream-sync.md` §3, and its hand-kept mirror in `scripts/pre-commit-check.ps1`, lack `knowledge/domains/_template/`, `projects/_template/`, `.gitattributes`, `.gitignore` and any `<basename>-history.md` archive. A fork syncing the privacy check has to copy `.gitattributes` by hand (`privacy-setup.md`). Add them, and carve `_template` out of the "never touched" domain pattern.
+
+**References:**
+
+- [ ] **Seven references cite section numbers that do not match `git-collaboration.md`:** `ROUTING.md` Step 1 and two task-guide lines for the sync check, `scripts/sync-check.ps1`'s header and its diverged message, and `scripts/commit-push.ps1`'s rebase-conflict message. They cite §2-3, §3-4 or §4, where the content is in §3-4, §4-5 and §5. Cite section names along with numbers.
+- [ ] **A Hard Constraint points at a "Folder Map" that does not exist** (`ROUTING.md`, "Do not act on files listed as '(planned)'"). Delete it, or point it at `Architecture.md` §2.
+- [ ] **Small reference defects:** `authoring-guidelines.md` cites "`ROUTING.md` §4", which is Step 4; `health-check.md` §3 says "§8's actual test" without naming `authoring-guidelines.md`.
+
+**Setup descriptions:**
+
+- [ ] **`README.md` disagrees with the rest of the template.** Step 4 says to copy `example-domain/` where everything else says `_template/`; its setup list and folder diagram do not match `Architecture.md` §6 and §2; it has no header line. Repoint step 4, and replace the list and diagram with pointers to `Architecture.md`.
+- [ ] **`Architecture.md` §2's file tree is incomplete:** it lists 2 of the 14 scripts and omits `.githooks/`, `.claude/`, `.github/workflows/`, `.gitattributes` and `.branch-authorization`. Complete it, and consider a check against `git ls-files`.
+- [ ] **The example domain lacks the template's structure** (no `## Declarations`). Bring it up to `_template/`, or retire it now that `_template/` exists. *Judgement.*
+- [ ] **`repo-mixing.md` does not fully reflect the `Mixable into other forks` declaration:** §6, §11, §12 step 2 and §13 speak of a registry or of Working Constraints, and §2 cites a "copy `example-domain/`" step where the rest of the template says `_template/`.
+- [ ] **The project-type vocabulary disagrees.** `projects/_template/session-log.md` offers "Migration" and omits "Multi-phase delivery"; `project-types.md`'s summary table omits Operational, and its Index numbering is off by one from its sections.
+- [ ] **Routing inputs are described twice, and the two descriptions disagree** (`Architecture.md` §4 and `knowledge/flow/routing-rules.md`). Keep one owner, and have the other point to it.
+
+**Rules and claims:**
+
+- [ ] **`ROUTING.md`'s opening line says not to log or emit STATUS unless asked,** which every later rule contradicts. Scope it to the time before routing is confirmed. *Judgement.*
+- [ ] **Step 3's resume rule fires for every System-project request,** since the System project never completes. Define resuming by the request, not by the project's last STATUS. *Judgement.*
+- [ ] **The session-start load is large.** `ROUTING.md` and `operating-principles.md` come to about 66,000 characters, and the Hard Constraints are close to a third of `ROUTING.md`. Move explanatory narrative out of the constraints, keep Version History rows to one sentence, and archive by size rather than row count. *Judgement.*
+- [ ] **`convention-enforcement.md` overstates four claims and has no `ROUTING.md` section.** The overstated rows: knowledge-layer edits "checked indirectly" by the hook, the two append-only rows, "flow files" in §5 where only the core ones are required, and "version and date" where only the version is compared. Separately, the logging hook's scope is narrower than the rule: a new domain, or an edit to a `description.md` or `index.md`, commits without a log entry. Correct the rows, add the section, and decide whether the hook gets its own list. *Partly judgement.*
+
+**Checker noise:**
+
+- [ ] **The passed-deadline check reads a date in a file name as a deadline.** Ignore dates inside code spans and paths.
+- [ ] **The reference-work registry trips the Index warning by construction** once it has two entries. Exempt it, as `description.md` is.
+- [ ] **A malformed turn header escapes every turn check.** Warn on any `## ` line in a session log that mentions `Turn <n>` but does not match the format.
+- [ ] **"Title matches filename" (`convention-enforcement.md`, gap 7) would only make noise:** `MarkdownConventions.md` §1 and the templates disagree about titles. Settle the rule first. *Judgement.*
+- [ ] **The non-ASCII rule is stated more broadly than its check:** `Architecture.md` §6 covers all scripts, the check covers `scripts/` and `.githooks/`, and `.claude/hooks/session-start.sh` has non-ASCII lines. Scope the rule, or extend the check and fix the file. *Judgement.*
+
+### Decisions waiting on the owner
+
+- [ ] **Branch hygiene (optional):** sessions delete their branch once its work lands, and a sweep script lists branches by status.
+- [ ] **Whether `Architecture.md` §7's disclosure is enough on its own,** or maintenance needs per-domain staleness dates and a session-start nudge.
+- [ ] **Conventions that tell forks to keep a copy of template text,** such as the feedback-log rules in `upstream-sync.md` §7, go stale with nothing to refresh them. Worth a harder look than one sentence.
+- [ ] **Whether `projects/[name]/context/` gets a template,** as domains have.
+
+### Only if the template goes public
+
+- [ ] A licence; a "this repository is public" Hard Constraint; a final full read and scan; the public commit's identity, date and timezone; and a check of the repository's features and settings on GitHub.
+
+### Fresh-fork setup
+
+- [ ] Replace `knowledge/domains/example-domain/` with your first real knowledge domain
+- [ ] Replace `projects/example-project/` with your first real initiative project
+- [ ] Update ROUTING.md Step 2 routing table — replace placeholder rows with your domains and projects
+- [ ] Update `.github/copilot-instructions.md` — replace `[Project Name]` with your initiative name
+- [ ] Delete placeholder content once replaced (`example-domain/`, `example-project/`)
+- [ ] Confirm `.branch-authorization`: keep it as your own standing consent, with your own date, or delete it (`Architecture.md` §6 step 11)
+- [ ] Human validates all knowledge domain content before it is relied on in active projects
+
+---
+
+## Backlog — Context-Engineering / Industry-Tooling Exploration
+
+Ideas motivated by comparing this repo against how the AI industry names and builds "context engineering" (RAG, vector search, MCP, agent memory services). Not started — nothing here is scheduled. Retrieval is the item with the most appetite behind it.
+
+### Retrieval (RAG) beneath routing — highest priority
+
+Design basis: a retrieval recommendation written in a separate project. It is not stored here; what this template needs from it is summarized below. Its own advice is to prototype it as a standalone project over public texts first, then bring it here with measurements. Building it here is system-layer work, routed to this project and passed on to forks through upstream sync.
+
+**Principles the design rests on:**
+
+- **Routing first, retrieval second.** `ROUTING.md` still picks the domains; search runs only inside them. Searching all domains is an explicit, stated choice.
+- **Retrieve to locate, read to answer.** A result is a pointer (path, heading path, line range, indexed commit). The session opens and reads that section before relying on it. No answer rests on a snippet alone.
+- **The gain is what routing never loads:** `sources/` and `library/`, which Step 4 opens only when a task names the file. Long `knowledge.md` files also become searchable section by section, and across domains.
+- **Markdown stays the source of truth.** The index is derived, disposable and gitignored, rebuilt by a script.
+- **Read-only.** Retrieval never writes to the repo. The knowledge layer still changes only through `[FLAG FOR KNOWLEDGE UPDATE]` and human approval.
+- **Hybrid search: keyword plus meaning.** Exact terms (§ numbers, names, dates) matter as much as paraphrase and cross-language matching.
+- **Status travels with the text.** `[OUTDATED]`, `[CONTRADICTS]`, ❌ and struck-through text are carried as metadata, so superseded content cannot come back as current. Otherwise a naive index would serve a struck-through false claim as fact.
+- **Exclude at index time, don't filter at query time.** `Sensitive throughout: yes` domains, sections holding `[SENSITIVE]` claims, a restricted-tier companion repo, `incoming/`, `temp/` and session logs stay out by default. Session logs are excluded because they are full of superseded drafts and decisions.
+- **A disagreement between a curated claim and its primary source is a finding, not something the retriever resolves.** It becomes a `[CONTRADICTS]` signal or a knowledge flag. An incomplete one-line summary relied on over its primary source can mislead live work.
+- **Opt-in per fork,** documented as an optional pattern (`knowledge/flow/retrieval.md`), like `restricted-tier.md`. A fork without it works exactly as today.
+- **Local first.** Local embeddings by default. A cloud backend is a per-fork decision, never for sensitive domains.
+- **Measure before trusting.** A per-fork test set of real questions, each with the section that should be found (hit@5, mean reciprocal rank), compared against routing alone. Stop at the phase where the numbers stop improving.
+
+**Phases** — each has value on its own:
+
+- [ ] **Phase 0 — Decide and draft.** Settle the open questions below; draft `knowledge/flow/retrieval.md` as Review Pending
+- [ ] **Phase 1 — Keyword-only index.** SQLite FTS5 over knowledge, system-file and library tiers; heading-aware chunks with metadata and stable IDs; command-line search. No embeddings, nothing leaves the machine. May be enough for a small fork
+- [ ] **Phase 2 — Primary sources.** Text extraction from `sources/` PDFs; legal sources chunked by legal unit (article, §, paragraph) with a citation key per chunk
+- [ ] **Phase 3 — Hybrid search and measurement.** Local multilingual embeddings, vector search beside keyword search, rankings merged; the test set and a first comparison against routing alone. The retrieval test-harness item below is the prerequisite
+- [ ] **Phase 4 — Interface and rules.** The read-only MCP server below, with a command-line fallback; the rule changes listed under "Touches" below
+
+**Touches, when built:** `ROUTING.md` Step 4 (retrieval may locate passages inside routed domains; `sources/`/`library/` become "never loaded wholesale, passages may be retrieved with a citation"); `turn-protocol.md` (a turn that used retrieved passages lists them, as an audit trail); `operating-principles.md` (read-only; mismatches are flagged, never silently resolved); `MarkdownConventions.md` §8 (signals are now machine-read, so a sensitivity classification kept only in a domain's local legend is invisible to the indexer — the same blind spot §8 already records); `validate.ps1` and `pre-commit-check.ps1` (index folder gitignored and never committed, excluded paths absent from the index manifest, staleness warning); `.gitignore`; `convention-enforcement.md`; `health-check.md` (optional check that sampled `[VERIFIED: source]` claims still match their cited passage); `README.md`, `Architecture.md`.
+
+**Open — logged now, to decide later:**
+
+- **Python as a dependency.** Indexing and the MCP server need Python (PDF extraction, embeddings, sqlite-vec), but `Architecture.md` §6 requires the PowerShell scripts and hooks to keep working on a machine without it. The design also suggests rebuilding a stale index from the session-start hook, which would make the hook depend on Python. Options include an optional `scripts/retrieval/` folder with a pinned `requirements.txt`, a hook that checks for Python and skips silently, or no hook involvement at all (manual or scheduled rebuilds only). Whatever is chosen, new scripts follow the ASCII-only rule
+- **Where to build first:** a template feature here, or a standalone prototype first (the design's own recommendation)
+- **Cloud embeddings:** local only, or a per-fork cloud backend for public corpora
+- **Project files:** whether `projects/*/context/` and `outputs/` are indexed, as a lower-authority project tier. Recommended: not at first
+- **What scripts can enforce.** Only gitignore, exclusions and staleness can be checked by scripts. Reading the passage before relying on it, and citing it in the turn, rest on sessions following the rule — record that honestly in `convention-enforcement.md`
+- **A related rule to consider:** a rule that the knowledge layer is authoritative downward, so a primary-source mismatch is raised rather than resolved locally. Worth adding alongside retrieval
+
+### Other items
+
+- [ ] **MCP server for this template — read-only first.** Start with the retrieval tools: `search(query, domains?, tiers?, k?)`, `read_section(path, heading)` and `index_status()`, all read-only, configured through a project-level `.mcp.json` (Claude Code) and `.vscode/mcp.json` (Copilot; check current file names when building). Keep the design open to broadening later: routing tools such as `route_request` or `load_domain_section` are also read-only and a natural next step. A write tool such as `raise_flag` is a separate decision, since it would be the first thing outside a session's own turn that writes to the repo, and needs its own look at the human-approval and logging rules first. The reasoning: it adds a deterministic interface on top of routing without changing how routing decisions are made. See the self-hosting note below before standing one up.
+- [ ] **Retrieval test harness.** A small labeled set of cases — request text paired with the Step 2 project match and Step 4 domain/section match a human would expect — run automatically. Directly closes the "no eval harness" gap. It is also the "routing alone" baseline that Phase 3 above needs; the passage-level test set (hit@5) extends it rather than replacing it.
+- [ ] **(Separate practice project, not a change to this template itself) LangGraph / memory-as-a-service exploration.** Mem0/Zep/Letta integration, or a LangGraph reimplementation of the `ROUTING.md` steps as an executable graph. Deliberately scoped as its own standalone project that borrows this template's ideas rather than editing its files — it fights this template's audit-first, human-gated design harder than the items above, and real forks depend on the template's stability as-is.
+
+**On self-hosting the MCP server for other AI sessions to use, not just this one:** worth doing eventually, but scope the first version to personal or team hosting — a machine or server under your own control, used by your own sessions across your own forks — rather than a broadly-reachable public service. A publicly reachable server is real infrastructure (uptime, auth, rate limiting) and a real leak-surface risk for any fork that also holds a restricted-tier companion repo with genuinely sensitive content — a routing server has no business ever being the thing that exposes that. "Other AIs using it" in practice means it being configured as an MCP connector wherever those sessions run — that doesn't happen automatically just because a server exists somewhere. Start narrow, broaden only once the private version has proven itself.
+
+---
+
+## Done
+
+- [x] System project created (2026-10-20)

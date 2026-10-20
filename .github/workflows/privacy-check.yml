@@ -1,0 +1,87 @@
+# Checks git metadata on every push and pull request, with the same scripts as the
+# local hooks (ROUTING.md Hard Constraints): no AI tool named and no personal
+# identity (scripts/commit-metadata-check.ps1), and no personal or sensitive
+# information (scripts/privacy-check.ps1). It is the only check that sees commits
+# made in GitHub's web interface, and pull request titles and descriptions.
+#
+# Detection only: a push has already landed when this runs. A failure shows as a
+# failed run and GitHub's usual notification.
+#
+# The owner's term list reaches this run through the repository secret
+# PRIVACY_TERMS, so it never has to be committed; a list committed as
+# .privacy/denylist.csv is read too. Once there are terms, the run needs the
+# repository secret PRIVACY_HMAC_KEY, the same key as on the owner's machines
+# (Architecture.md section 6), and fails without it, on purpose. A repository with
+# no terms, such as the template itself, needs neither secret. With a key, the
+# first step prints its fingerprint-v1, to compare with the one kept next to the
+# key; it reveals nothing about the key. Unless the repository is private, a caught
+# term is reported without its label, because anyone can read a public run's log.
+#
+# It also runs the end-to-end self-test of scripts/commit-push.ps1 and
+# scripts/sync-check.ps1, the scripts these checks are wired into, since this is
+# the one place they run under PowerShell 7 on Linux on every push.
+#
+# Every value taken from the event reaches the script through env, never through
+# an expression inside a run block: branch names and pull request text are
+# untrusted input. The checkout action is pinned to a full commit, not a movable
+# tag.
+
+name: Privacy check
+
+on:
+  push:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    # Pinned, not ubuntu-latest: the run needs PowerShell, and a new image can lack
+    # tools at first. Move to a newer image deliberately, once it is known to work.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PRIVACY_HMAC_KEY: ${{ secrets.PRIVACY_HMAC_KEY }}
+      PRIVACY_TERMS: ${{ secrets.PRIVACY_TERMS }}
+    steps:
+      - name: Check out the full history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Key fingerprint
+        shell: pwsh
+        run: |
+          if ($env:PRIVACY_HMAC_KEY) {
+            ./scripts/privacy-check.ps1 -Fingerprint
+          } else {
+            Write-Host "No PRIVACY_HMAC_KEY secret. Fine while there are no terms; the check fails without it once there are."
+          }
+
+      - name: Self-test
+        shell: pwsh
+        run: ./scripts/privacy-check-test.ps1
+
+      - name: Commit and sync self-test
+        shell: pwsh
+        run: ./scripts/commit-sync-test.ps1
+
+      - name: Check commits, names and pull request text
+        shell: pwsh
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          REPO_PRIVATE: ${{ github.event.repository.private }}
+          REF_NAME: ${{ github.ref_name }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.event.after }}
+          DELETED: ${{ github.event.deleted }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          HEAD_REF: ${{ github.head_ref }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: ./scripts/privacy-action.ps1

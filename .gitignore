@@ -1,0 +1,3 @@
+temp/
+# Claude Code's per-machine settings, such as a pre-approved push (Architecture.md section 6, step 11)
+.claude/settings.local.json
