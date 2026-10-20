@@ -626,6 +626,53 @@ try {
         ($sentKey -eq $testKey -and $sentList -eq $fullList.Trim() -and -not (($calls -join "`n").Contains($testKey)) -and -not (($calls -join "`n").Contains($firstHash))) `
         'expected the key and the list on standard input, and neither in any call''s arguments'
 
+    # --- The same through a native program, as the real GitHub CLI is. A script
+    #     stand-in receives piped text as objects and cannot show the bytes; a native
+    #     one can. The child's console input encoding is set to UTF-8 with a
+    #     byte-order mark where the platform allows it, since that is where Windows
+    #     PowerShell 5.1 puts the mark in front of text piped to a program, and the
+    #     mark then becomes part of the secret. ---
+    if ($env:OS -eq 'Windows_NT') {
+        $nativeGh = Join-Path $ghDir 'gh-native.cmd'
+        Write-Utf8 $nativeGh ((@(
+            '@echo off',
+            ('"' + $psExe + '" -NoProfile -NonInteractive -Command "$i = [Console]::OpenStandardInput(); $o = [IO.File]::Create((Join-Path $env:FAKE_GH_DIR (''%3'' + ''.native.stdin''))); $i.CopyTo($o); $o.Close()"'),
+            'exit /b 0'
+        ) -join "`r`n") + "`r`n")
+    } else {
+        $nativeGh = Join-Path $ghDir 'gh-native'
+        Write-Utf8 $nativeGh "#!/bin/sh`ncat > `"`$FAKE_GH_DIR/`$3.native.stdin`"`nexit 0`n"
+        & chmod +x $nativeGh
+    }
+    Get-ChildItem -LiteralPath $ghDir -Filter '*.native.stdin' | Remove-Item
+    Set-TestEnv 'PRIVACY_HMAC_KEY' $null
+    Set-TestEnv 'PRIVACY_TERMS' $null
+    Set-TestEnv 'GITHUB_ACTIONS' $null
+    Set-TestEnv 'GIT_CONFIG_GLOBAL' $setupConfig
+    $nativeCommand = "`$saved = `$null; try { `$saved = [Console]::InputEncoding; [Console]::InputEncoding = New-Object System.Text.UTF8Encoding(`$true) } catch { }; " +
+        "try { & '$setupPath' -Repo test-owner/repo-one -NoAutoDelete -GhExe '$nativeGh'; `$code = `$LASTEXITCODE } " +
+        "finally { if (`$saved) { try { [Console]::InputEncoding = `$saved } catch { } } }; exit `$code"
+    $nativeOut = & $psExe -NoProfile -ExecutionPolicy Bypass -Command $nativeCommand | Out-String
+    Assert-Result 'repo setup: a native GitHub CLI is called the same way' ([PSCustomObject]@{ Code = $LASTEXITCODE; Out = $nativeOut }) 0 `
+        @([regex]::Escape('test-owner/repo-one -- key, term list'))
+    $nativeProblems = @()
+    foreach ($sent in @(@('PRIVACY_HMAC_KEY', $testKey), @('PRIVACY_TERMS', $fullList))) {
+        $file = Join-Path $ghDir ($sent[0] + '.native.stdin')
+        if (-not (Test-Path -LiteralPath $file)) { $nativeProblems += "$($sent[0]): nothing arrived"; continue }
+        $bytes = [System.IO.File]::ReadAllBytes($file)
+        if ($bytes.Length -ge 3 -and $bytes[0] -eq 0xEF -and $bytes[1] -eq 0xBB -and $bytes[2] -eq 0xBF) {
+            $nativeProblems += "$($sent[0]): starts with a byte-order mark"
+        }
+        # Compared ordinally: culture-aware comparison, as -ceq uses, ignores an
+        # invisible character such as the mark itself.
+        $received = $utf8NoBom.GetString($bytes).Replace("`r`n", "`n").TrimEnd("`n")
+        if (-not [string]::Equals($received, $sent[1].TrimEnd("`n"), [System.StringComparison]::Ordinal)) {
+            $nativeProblems += "$($sent[0]): the value arrived changed"
+        }
+    }
+    Assert-True 'repo setup: a native GitHub CLI gets the key and the list exactly, with no byte-order mark' `
+        ($nativeProblems.Count -eq 0) ($nativeProblems -join '; ')
+
     Reset-FakeGh
     $r = Invoke-Check -Arguments @('-Repo', 'test-owner/repo-one', '-DryRun', '-GhExe', $fakeGh) -Key '' -GitConfig $setupConfig -Script $setupPath
     Assert-Result 'repo setup: -DryRun lists what it would do' $r 0 @([regex]::Escape('test-owner/repo-one -- would set: PRIVACY_HMAC_KEY, PRIVACY_TERMS'), 'nothing was changed')

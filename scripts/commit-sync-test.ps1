@@ -16,10 +16,10 @@
 # check gets no key and no terms, so the owner's own setup is never read. The
 # identity is invented.
 #
-# The cases cover the validator call after a rebase
-# under PowerShell 7, where an interpreter named "powershell" does not exist; errors
-# already on the remote, which must not block a push that adds none; a second run
-# after a refused push, which must not report success with the commit unpushed; and,
+# The cases cover the validator call after a rebase under PowerShell 7, where an
+# interpreter named "powershell" does not exist; errors already on the remote, which
+# must not block a push that adds none; a second run after a refused push, which must
+# not report success with the commit unpushed; a new repository's first commit; and,
 # from a branch the remote does not have, a local default branch that has diverged,
 # shares no history with the remote, or whose remote repository is gone.
 #
@@ -149,6 +149,20 @@ function Test-RemoteAt([string]$Expected, [string]$What) {
     return $null
 }
 
+# A copy of every tracked file, as it is in the working tree.
+function Copy-TrackedFiles([string]$Destination) {
+    $listed = (& $gitExe -C $sourceRoot ls-files -z) -join ''
+    foreach ($file in ($listed -split "`0")) {
+        if (-not $file) { continue }
+        $from = Join-Path $sourceRoot $file
+        if (-not (Test-Path -LiteralPath $from -PathType Leaf)) { continue }
+        $to = Join-Path $Destination $file
+        $toDir = Split-Path -Parent $to
+        if (-not (Test-Path -LiteralPath $toDir)) { New-Item -ItemType Directory -Force -Path $toDir | Out-Null }
+        Copy-Item -LiteralPath $from -Destination $to
+    }
+}
+
 try {
     New-Item -ItemType Directory -Force -Path $tmpRoot | Out-Null
     $emptyConfig = Join-Path $tmpRoot 'empty.gitconfig'
@@ -163,19 +177,10 @@ try {
     Write-Host "commit-sync-test -- $($PSVersionTable.PSEdition) $($PSVersionTable.PSVersion)"
     Write-Host ""
 
-    # --- A copy of every tracked file, as it is in the working tree, committed as
-    #     the first commit of a stand-in remote. ---
+    # --- A copy of the working tree, committed as the first commit of a stand-in
+    #     remote. ---
     $seed = Join-Path $tmpRoot 'seed'
-    $listed = (& $gitExe -C $sourceRoot ls-files -z) -join ''
-    foreach ($file in ($listed -split "`0")) {
-        if (-not $file) { continue }
-        $from = Join-Path $sourceRoot $file
-        if (-not (Test-Path -LiteralPath $from -PathType Leaf)) { continue }
-        $to = Join-Path $seed $file
-        $toDir = Split-Path -Parent $to
-        if (-not (Test-Path -LiteralPath $toDir)) { New-Item -ItemType Directory -Force -Path $toDir | Out-Null }
-        Copy-Item -LiteralPath $from -Destination $to
-    }
+    Copy-TrackedFiles $seed
     Invoke-Git $tmpRoot @('init', '-b', 'main', $seed) | Out-Null
     Set-Identity $seed
     Add-Commit $seed '' '' 'Start from a copy of the template'
@@ -236,6 +241,25 @@ try {
     $remoteBefore = Get-Head $remotePath
     $r = Invoke-CommitPush $a 'Nothing to say'
     Assert-Result 'push: with nothing to commit and nothing waiting, it exits 0 and pushes nothing' $r 0 @('Nothing to commit') @() @(Test-RemoteAt $remoteBefore 'unchanged')
+
+    # A repository's very first commit: no HEAD yet, and an empty remote. This is how a
+    # repository starts when the template is copied rather than forked.
+    $fresh = Join-Path $tmpRoot 'fresh-start'
+    $freshRemote = Join-Path $tmpRoot 'fresh-remote.git'
+    Copy-TrackedFiles $fresh
+    Invoke-Git $tmpRoot @('init', '-b', 'main', $fresh) | Out-Null
+    Set-Identity $fresh
+    Invoke-Git $tmpRoot @('init', '--bare', '-b', 'main', $freshRemote) | Out-Null
+    Invoke-Git $fresh @('remote', 'add', 'origin', $freshRemote) | Out-Null
+    $r = Invoke-CommitPush $fresh 'Start a new repository'
+    $freshProblem = $null
+    $freshHead = Get-Head $fresh
+    if (-not $freshHead -or (Get-Head $freshRemote) -ne $freshHead) {
+        $freshProblem = 'the first commit did not reach the remote'
+    } elseif ((Invoke-Git $freshRemote @('rev-list', '--count', 'main')).Out.Trim() -ne '1') {
+        $freshProblem = 'the remote does not hold exactly one commit'
+    }
+    Assert-Result 'push: a new repository''s first commit is made and pushed' $r 0 @('Done\.') @() @($freshProblem)
 
     # -------------------------------------------------------------- sync-check.ps1
 

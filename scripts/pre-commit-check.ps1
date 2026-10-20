@@ -9,16 +9,14 @@ param()
 # of relying on the model to remember it.
 #
 # If you're testing this hook's block/pass behaviour (e.g. while porting
-# it to a fork): a blocked `git commit` creates no new commit. A fork's
-# sync session once ran an unconditional `git reset --soft HEAD~1` right
-# after a blocked, no-op commit attempt, assuming the attempt had
-# succeeded -- it hadn't, so HEAD~1 was one commit further back than
-# expected, and a real, already-pushed commit got undone. Caught before
-# anything bad was pushed by diffing against origin/<branch> rather than
-# trusting local state, and recovered with `git reset --soft origin/main`.
-# Before running any reset, verify whether the commit actually happened
-# (check the exit code, or compare `git rev-parse HEAD` before and after)
-# -- never assume.
+# it to a fork): a blocked `git commit` creates no new commit. An
+# unconditional `git reset --soft HEAD~1` after a blocked attempt therefore
+# undoes the commit before it, which may already be pushed. Before running
+# any reset, verify whether the commit actually happened (check the exit
+# code, or compare `git rev-parse HEAD` before and after) -- never assume.
+# If a reset has gone one commit too far, compare against origin/<branch>
+# rather than trusting local state; `git reset --soft origin/<branch>`
+# restores the pushed position.
 
 # Locate git rather than assuming it is on PATH: PATH first (Linux, and any normal Git
 # for Windows install), then GitHub Desktop's bundled copy, which on some Windows

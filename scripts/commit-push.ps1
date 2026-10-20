@@ -113,7 +113,13 @@ Write-Host ""
 #     visible override -- same philosophy as the hooks' --no-verify,
 #     never a silent bypass. ---
 $defaultBranch = "main"
-$currentBranch = (& $git -C $repo rev-parse --abbrev-ref HEAD 2>&1).Trim()
+# symbolic-ref names the branch even before its first commit, where rev-parse
+# --abbrev-ref HEAD fails; a detached HEAD has no symbolic ref and reads as "HEAD".
+$ErrorActionPreference = "Continue"
+$currentBranch = [string](& $git -C $repo symbolic-ref --quiet --short HEAD 2>$null)
+$ErrorActionPreference = "Stop"
+$currentBranch = $currentBranch.Trim()
+if (-not $currentBranch) { $currentBranch = "HEAD" }
 if ($currentBranch -ne $defaultBranch -and -not $AllowBranch) {
     Write-Host ""
     Write-Host "BLOCKED: currently on '$currentBranch', not '$defaultBranch'." -ForegroundColor Red
@@ -213,9 +219,10 @@ if ($commitOut -match "nothing to commit") {
 #     validate.ps1 runs in this PowerShell process, not through an interpreter
 #     named on PATH: "powershell" does not exist where only PowerShell 7 is
 #     installed, as on Linux, and a call that fails to start leaves a stale exit
-#     code that would let the push through. A run that does not reach the validator's summary
-#     line counts as a failure. The output is captured (Write-Host is stream 6)
-#     so that its ERROR lines can be compared between two checkouts. ---
+#     code that would let the push through. A run that does not reach the
+#     validator's summary line counts as a failure. The output is captured
+#     (Write-Host is stream 6) so that its ERROR lines can be compared between
+#     two checkouts. ---
 $validateScript = Join-Path $PSScriptRoot "validate.ps1"
 
 function Get-ValidationResult([string]$Root) {
@@ -253,7 +260,7 @@ function Get-AddedErrors($Before, $After) {
     }
 }
 
-$branch = (& $git -C $repo rev-parse --abbrev-ref HEAD 2>&1).Trim()
+$branch = $currentBranch
 
 Write-Host "Fetching origin..."
 & $git -C $repo fetch origin 2>&1 | ForEach-Object { Write-Host "  $_" }

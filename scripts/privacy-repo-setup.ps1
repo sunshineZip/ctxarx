@@ -132,9 +132,26 @@ Write-Host ""
 # Runs one GitHub CLI call, with StdinText (if any) on its standard input. Returns $null
 # on success, or the CLI's first line of output, which names the problem but never
 # the value sent on standard input.
+#
+# Text piped to a program is written with the console's input encoding. Where that
+# is UTF-8, Windows PowerShell 5.1 puts a byte-order mark in front of it, GitHub
+# stores the mark as part of the secret, and the key no longer decodes. So the
+# encoding is UTF-8 without the mark for the length of the call, and restored after.
+# Where no console encoding can be set, the call goes ahead as it is.
 function Invoke-Gh([string[]]$Arguments, [string]$StdinText) {
     if ($null -ne $StdinText -and $StdinText -ne '') {
-        $out = $StdinText | & $GhExe @Arguments 2>&1 | Out-String
+        $savedEncoding = $null
+        try {
+            $savedEncoding = [Console]::InputEncoding
+            [Console]::InputEncoding = New-Object System.Text.UTF8Encoding($false)
+        } catch {
+            $savedEncoding = $null
+        }
+        try {
+            $out = $StdinText | & $GhExe @Arguments 2>&1 | Out-String
+        } finally {
+            if ($savedEncoding) { try { [Console]::InputEncoding = $savedEncoding } catch { } }
+        }
     } else {
         $out = & $GhExe @Arguments 2>&1 | Out-String
     }
