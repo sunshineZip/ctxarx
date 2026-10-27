@@ -124,3 +124,32 @@ Completed: The template no longer prescribes a fork's name.
 Next: Entry 2, the upstream sync after the rebuild.
 Waiting for: The owner.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [HUMAN] — Turn 8 | 2026-10-27
+
+Go ahead with entry 2.
+
+STATUS: CHECKPOINT
+
+---
+
+## [Claude] — Turn 9 | 2026-10-27
+
+**Entry 2 — the upstream sync counted commits since a marker a rebuilt upstream does not have.** Verified: `knowledge/flow/upstream-sync.md` §2 recorded a last synced commit, §4 listed and filtered the commits since it, §5 diffed against the pre-change upstream version, and nothing described a contents comparison. A fork's marker commit does not exist in this repository, which was published from a single commit.
+
+**What changed** (`upstream-sync.md` 1.2):
+- §2: the marker records the date and a baseline file, `projects/system/upstream-baseline.txt`, with one line per tracked file: its git blob hash as last synced, and its path. A commit hash stays optional, marked as valid only until the next rewrite. How to take the hashes from stored content rather than a working tree, what to do when the upstream moves, and the first sync from a new upstream: build the baseline from the old marker if the old upstream is still readable, otherwise compare everything, hand-fit every difference, and adopt the upstream as baseline only afterwards.
+- §4: a contents check. Each tracked path is classified from three hashes (fork, baseline, upstream) as identical, upstream only, both sides, fork only, new upstream, removed upstream, or new to the fork, with no baseline counting every difference as both sides. Rationale is found by date in the upstream's log; the commit list is kept only as a shortcut when the history is continuous.
+- §5: how each kind is applied, how to see an upstream change when the baseline blob is gone, and that the baseline takes the upstream's hash, not the fork's result, with a deferred change keeping its old line.
+
+**Checked.** A blob hash survives a rebuild: this repository's first commit, extracted and committed again as a new single-commit history, gives the same hashes for `ROUTING.md` and `scripts/validate.ps1`. The hash GitHub's contents API returns for `scripts/validate.ps1` at that commit is the same one.
+
+No script computes the classification yet; the procedure is three hash lists and a comparison, which a session can do with git alone.
+
+STATUS: CHECKPOINT
+Completed: Entry 2 applied.
+Next: Entry 3, the `Landed` status format.
+Waiting for: The owner.
+Push status: Pending — pushing to `main` immediately after this turn.

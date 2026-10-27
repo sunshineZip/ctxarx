@@ -1,6 +1,6 @@
 # Upstream Template Sync
 
-Version 1.1 | 2026-10-27 | Production
+Version 1.2 | 2026-10-27 | Production
 
 ---
 
@@ -46,11 +46,27 @@ Each fork records its sync state in a **System Maintenance Pass** section of its
 
 **Upstream Template Sync**
 - Upstream: <the template repository's URL, e.g. https://github.com/OWNER/REPO>
-- Last synced commit: <SHA>
 - Last synced date: YYYY-MM-DD
+- Baseline: projects/system/upstream-baseline.txt
+- Last synced commit: <SHA> (optional; valid only until the upstream's history is next rewritten)
 ```
 
-This is the only state the mechanism depends on. It lives in the fork's own repo (not in any session's local environment) specifically because sessions here are ephemeral — nothing set up locally survives between them, so anything this depends on has to be committed.
+**The baseline is what the sync depends on**, not the commit. `projects/system/upstream-baseline.txt` holds one line per tracked file (§3) as it stood upstream when last synced: its git blob hash, a space, and its path.
+
+```
+3f2a…c41e ROUTING.md
+9b07…e2d0 scripts/validate.ps1
+```
+
+A blob hash is computed from a file's contents alone, so it survives anything that replaces the upstream's history: a rewrite, a squash, or the template being published again as a new repository. A commit hash survives none of those, and a turn number in the upstream's session log does not survive a reset of that log. Without a baseline, "changed on both sides" cannot be told from "changed upstream only", so every differing file has to be hand-fitted (§4).
+
+Take the hashes from git's stored content, not from a working tree: in a clone of the upstream at the synced state, `git ls-tree -r HEAD -- <tracked paths>` lists them, and its third and fourth fields are the line. Through the GitHub tools, the `sha` the contents API returns for a file is the same hash. A working-tree file on a machine that converts line endings hashes differently.
+
+Both files live in the fork's own repo (not in any session's local environment) because sessions here are ephemeral — nothing set up locally survives between them, so anything this depends on has to be committed.
+
+**When the upstream moves.** If the template is published again under a new URL, or its history is replaced, update the `Upstream` line, drop or replace the `Last synced commit` line, and note the change, with the old URL, in the fork's `projects/system/session-log.md`. The baseline stays valid, because it names contents.
+
+**The first sync from a new upstream**, or any sync without a baseline, has nothing to classify against. If the old upstream can still be read at the old marker commit, build the baseline from it first (`git ls-tree -r <old SHA>`) and sync as normal. Otherwise compare every tracked file in full, treat each one that differs as changed on both sides (§4, step 4), and adopt the current upstream as the baseline only once that comparison is finished and applied.
 
 The reverse-direction counterpart to this marker — findings flowing back up to the template instead of changes flowing down from it — lives in its own file, `projects/system/upstream-feedback.md`, not in this section. See §7.
 
@@ -89,13 +105,25 @@ Only these paths count as template content. A sync — check or apply — never 
 
 ## 4. Check Procedure
 
-Read-only. Produces a report; changes nothing.
+Read-only. Produces a report; changes nothing. It compares contents, so it works whatever has happened to the upstream's history since the last sync.
 
-1. Read the fork's own sync marker (§2) for the last-synced commit SHA.
-2. Query the upstream repo named in the sync marker for commits since that SHA — via the GitHub tools available in-session (e.g. list commits, then inspect each one's changed files), not a local `git remote`, since nothing local persists between sessions here.
-3. Filter to commits that touched at least one tracked path (§3). Discard the rest — a commit that only touched `knowledge/domains/example-domain/` or a project file is not template drift.
-4. For each remaining commit, note which tracked files it touched and read the corresponding entry in upstream's own `projects/system/session-log.md` for the rationale — that log is the source of intent; this file does not duplicate it.
-5. Report to the human: which tracked files have upstream changes since the last sync, and a one-line summary of each, sourced from the session-log entries found in step 4. Stop here. Do not proceed to §5 without explicit confirmation.
+1. Read the fork's sync marker and baseline (§2).
+2. List every tracked file (§3) in three versions, each as a blob hash: the **fork's** now (`git ls-files -s -- <tracked paths>` in the fork), the **baseline**, and the **upstream's** now (a read-only clone of the upstream in a scratch folder, or the GitHub tools; nothing local persists between sessions here).
+3. Classify each path. Write F, B and U for the three hashes:
+
+   | Kind | Test | Action in §5 |
+   |---|---|---|
+   | Identical | F = U | None |
+   | Upstream only | F = B, U ≠ B | Clean apply: take the upstream's file |
+   | Both sides | F ≠ B, U ≠ B, F ≠ U | Hand-fit the upstream change into the fork's text |
+   | Fork only | F ≠ B, U = B | None: the fork's own change, kept |
+   | New upstream | in U, not in B or F | Add the file |
+   | Removed upstream | in B and F, not in U | Ask the human: remove it, or keep it as the fork's own |
+   | New to the fork | in F, not in B or U | None |
+
+   With no baseline, B is unknown, so every path where F ≠ U counts as **both sides** (§2, the first sync from a new upstream).
+4. For each path that needs action, read the rationale in the upstream's own `projects/system/session-log.md`: the turns dated after the fork's last synced date. That log is the source of intent; this file does not duplicate it. If the upstream's history is continuous and still holds the `Last synced commit`, listing the commits since it is a quick way to find the same turns, but the classification above is what decides.
+5. Report to the human: each path that needs action, its kind, and a one-line summary of the change from step 4. Stop here. Do not proceed to §5 without explicit confirmation.
 
 ---
 
@@ -103,13 +131,13 @@ Read-only. Produces a report; changes nothing.
 
 Only after a human has reviewed the check's findings and said to proceed. This is system-layer work — Plan-first rule applies, same as any other structural change.
 
-1. For each affected tracked file, fetch **the fork's actual current content** and diff it against the pre-change upstream version (not against assumptions about what the fork "should" contain — a fork's copy may have already diverged).
-2. Where the fork's copy is unchanged from the upstream baseline, the upstream diff applies directly.
-3. Where the fork's copy has diverged, hand-fit the same conceptual change into the fork's actual current text — do not overwrite fork-specific content to force a clean apply.
+1. **Upstream only:** take the upstream's file as it is. The fork's copy is unchanged since the baseline, so nothing of the fork's is lost.
+2. **Both sides:** hand-fit the same conceptual change into the fork's actual current text — do not overwrite fork-specific content to force a clean apply. Where the upstream still holds the baseline blob (`git cat-file -p <B>` in the clone, or the GitHub blob API), diff it against the upstream's current file to see exactly what changed. After a rebuild it may not, so compare the fork's file with the upstream's directly and read the intent from step 4 of §4.
+3. **New upstream:** add the file. **Removed upstream:** do what the human decided.
 4. Enumerate the fork's real folders (`knowledge/domains/*`, `projects/*`) programmatically when a change needs retrofitting across many files, rather than relying on memory of what exists — the fork has very likely grown since it was last checked.
 5. Run `scripts/validate.ps1` locally against the modified state before pushing.
 6. Push, then re-verify against a fresh clone.
-7. Log the sync as its own turn in the fork's `projects/system/session-log.md`, and update the sync marker (§2) to the new last-synced commit SHA and today's date.
+7. Log the sync as its own turn in the fork's `projects/system/session-log.md`. Update the sync marker's date, and rewrite the baseline with the upstream's hash (U) for every path synced — the upstream's version, not the fork's result, so that a hand-fitted file next reads as "fork only" rather than as changed upstream. A path whose upstream change was deferred keeps its old baseline line, so the next check offers it again; one declined for good takes U, and the log says why.
 
 ---
 
@@ -179,3 +207,4 @@ Don't re-relay an entry still marked `Relayed` without checking with the human f
 |---|---|---|
 | 1.0 | 2026-10-20 | Initial version. |
 | 1.1 | 2026-10-27 | §3: `.gitignore` is a tracked path, so the `incoming/` ignore rule reaches forks, with the triage a fork does first. |
+| 1.2 | 2026-10-27 | §2, §4, §5: the sync compares contents against a per-file baseline of blob hashes that survives a rewritten or rebuilt upstream, with a classification for every tracked file and the first sync from a new upstream defined. |
