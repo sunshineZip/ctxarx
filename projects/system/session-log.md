@@ -153,3 +153,27 @@ Completed: Entry 2 applied.
 Next: Entry 3, the `Landed` status format.
 Waiting for: The owner.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [HUMAN] — Turn 10 | 2026-10-27
+
+Go ahead with entry 3.
+
+STATUS: CHECKPOINT
+
+---
+
+## [Claude] — Turn 11 | 2026-10-27
+
+**Entry 3 — a `Landed` status cited a commit hash.** Verified: `knowledge/flow/upstream-sync.md` §7's lifecycle table set `Landed: YYYY-MM-DD (commit)`, and its reconcile note assumed §4 reads upstream commits, which it no longer does after Turn 9.
+
+**What changed** (`upstream-sync.md` 1.3): the status is `Landed: YYYY-MM-DD, in <path> §<n> (<section name>)`, set when the check finds the fix in the upstream's files. A new paragraph says why: a path and its contents survive a rewrite, a commit hash and a reset log's turn number do not. The section's name goes with its number so the line survives renumbering; a fix across several files names the main one; a commit or turn may follow, marked as valid only until the next rewrite. The reconcile note now says §4 is reading the files where each fix would land.
+
+**Checked.** The rebuild keeps what such a line points at: paths and section contents carried over unchanged. The one example the fork gave, `MarkdownConventions.md` §2, exists as "Versioning", with the Version History archival subsection under it. The fork's other landed citations are in its own log and were not checked here.
+
+STATUS: CHECKPOINT
+Completed: Entry 3 applied.
+Next: Entry 4, the end-to-end test in a fork.
+Waiting for: The owner.
+Push status: Pending — pushing to `main` immediately after this turn.

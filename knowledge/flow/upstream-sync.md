@@ -1,6 +1,6 @@
 # Upstream Template Sync
 
-Version 1.2 | 2026-10-27 | Production
+Version 1.3 | 2026-10-27 | Production
 
 ---
 
@@ -189,9 +189,11 @@ Write the bracketed body as a ready-to-paste prompt, not a note that needs trans
 |---|---|---|
 | `Open` | The finding is confirmed and written down | The session that raises it |
 | `Relayed` | The human pastes the prompt block into a session working upstream | The human, or a session told that it happened |
-| `Landed: YYYY-MM-DD (commit)` | A Check Procedure run (§4) finds the upstream commit resolving it | The session running that check |
+| `Landed: YYYY-MM-DD, in <path> §<n> (<section name>)` | A Check Procedure run (§4) finds the fix in the upstream's files | The session running that check |
 
-Reconcile the log *during* the Check Procedure rather than as a separate task afterwards — §4 is already looking at exactly the upstream commits needed to do it.
+A `Landed` line points at **where the fix lives in the upstream's files**: a path and a section, such as `Landed: 2026-01-15, in MarkdownConventions.md §2 (Versioning)`. A path and its contents survive a rewritten or rebuilt upstream; a commit hash does not, and neither does a turn number in a session log that is reset with it. Give the section's name as well as its number, so the line still leads somewhere if sections are renumbered. A fix spread over several files names the main one. A commit or turn may follow, marked as valid only until the upstream's next rewrite: `…, commit abc1234 (until the next rewrite)`.
+
+Reconcile the log *during* the Check Procedure rather than as a separate task afterwards — §4 is already reading the upstream files where each fix would land.
 
 **A status left at `Open` after the work has landed is not a harmless omission. It is a false statement about what is outstanding**, and the cost is paid by whoever reads the log next. A session working upstream can spend a turn establishing whether an entry was already implemented while the fork's log still reads `Open`. `Relayed` is likewise not only for the human's own tracking: a session reads this file too, and acts on what it finds.
 
@@ -208,3 +210,4 @@ Don't re-relay an entry still marked `Relayed` without checking with the human f
 | 1.0 | 2026-10-20 | Initial version. |
 | 1.1 | 2026-10-27 | §3: `.gitignore` is a tracked path, so the `incoming/` ignore rule reaches forks, with the triage a fork does first. |
 | 1.2 | 2026-10-27 | §2, §4, §5: the sync compares contents against a per-file baseline of blob hashes that survives a rewritten or rebuilt upstream, with a classification for every tracked file and the first sync from a new upstream defined. |
+| 1.3 | 2026-10-27 | §7: a `Landed` status cites the path and section where the fix lives, which survive a rewrite, with a commit or turn optional. |
