@@ -177,3 +177,29 @@ Completed: Entry 3 applied.
 Next: Entry 4, the end-to-end test in a fork.
 Waiting for: The owner.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [HUMAN] — Turn 12 | 2026-10-27
+
+Go ahead with entry 4.
+
+STATUS: CHECKPOINT
+
+---
+
+## [Claude] — Turn 13 | 2026-10-27
+
+**Entry 4 — the end-to-end test for the push and session-start scripts could not run in a fork.** Reproduced in a scratch clone shaped like a fork (no `TEMPLATE.md`, the example domain renamed, one committed turn number reused): `scripts/commit-sync-test.ps1` stopped before any case with "the copied tree does not validate clean". Its error injection edited `example-domain/`, and it copied every tracked file into the system temp folder.
+
+**Chosen:** the fixture of option 1, with option 2's tolerance. The test no longer copies the working tree. It copies only the system-layer paths a sync carries (`upstream-sync.md` §3, plus `.gitattributes`), still from the working tree so uncommitted script changes are tested, and writes a minimal domain registry, system project and its own `test-domain`, which the cases edit to inject an error. Errors the copied system files carry are listed and tolerated rather than stopping the run, since `commit-push.ps1` refuses only the errors a push adds; it still stops if the validator did not run or the test domain itself does not validate. A shared helper stages each fixture with the executable bits from the source's index, covering both the seed and the first-commit case. Both scripts' headers say a fork runs the test the same way.
+
+**Checked.** In the template: 16 of 16 pass, and the fixture validates with no errors. In the fork-shaped clone, now with two permanent errors and a private file in a domain's `sources/` carrying a unique string: 16 of 16 pass, and the string never appeared under the test's temp folder, polled every second through the run. Windows PowerShell 5.1 is not available in this session; that run is added to `TODO.md`.
+
+The fixture's path list is a third hand-kept copy of `upstream-sync.md` §3, after the one in `scripts/pre-commit-check.ps1`; the open item on tracked paths should update all three.
+
+STATUS: CHECKPOINT
+Completed: Entry 4 applied.
+Next: Entry 5, Version History size.
+Waiting for: The owner.
+Push status: Pending — pushing to `main` immediately after this turn.

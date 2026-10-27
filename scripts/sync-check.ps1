@@ -38,7 +38,9 @@ param()
 # shares no history at all, or when the remote repository no longer exists:
 # the states a clone is left in when the remote's history is rewritten or the
 # repository is replaced. scripts/commit-sync-test.ps1 runs this script end to
-# end against a throwaway remote; run it after any change here.
+# end against a throwaway remote; run it after any change here. A fork runs it
+# the same way, from its own checkout: it builds a small fixture from the
+# system-layer files and copies none of the fork's own record.
 
 # --- The one place a session is told what day it is.
 #

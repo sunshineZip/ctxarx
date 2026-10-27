@@ -65,6 +65,8 @@
 #
 # scripts/commit-sync-test.ps1 runs this script end to end against a throwaway
 # remote, under each PowerShell it must support. Run it after any change here.
+# A fork runs it the same way, from its own checkout: it builds a small fixture
+# from the system-layer files and copies none of the fork's own record.
 
 param(
     [Parameter(Mandatory = $true)]

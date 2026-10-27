@@ -7,10 +7,19 @@
 # The GitHub Action runs it under PowerShell 7 on Linux on every push.
 #
 # Both scripts run for real, each in a child process of the PowerShell running this
-# file, in throwaway clones of a copy of this working tree. A local bare repository
-# under the system temp folder stands in for GitHub; nothing touches the real remote,
-# and everything is deleted afterwards. The copy is taken from the working tree, not
-# from HEAD, so uncommitted changes to the scripts are what gets tested.
+# file, in throwaway clones of a small fixture. A local bare repository under the
+# system temp folder stands in for GitHub; nothing touches the real remote, and
+# everything is deleted afterwards.
+#
+# The fixture is the same in the template and in every fork, so a fork runs this
+# test exactly as above. It holds only the system-layer files a sync carries
+# (knowledge/flow/upstream-sync.md section 3), copied from the working tree so
+# that uncommitted changes to the scripts are what gets tested, plus a minimal
+# domain registry, system project and test domain that it writes itself. No
+# domain, project or library file of the repository is copied, so nothing of a
+# fork's own record leaves it. Errors the copied system files already carry, as a
+# fork's own validator may report, are listed and tolerated: commit-push.ps1
+# refuses only the errors a push adds, and the cases rely on exactly that.
 #
 # git's global and system config are switched off for the whole run, and the privacy
 # check gets no key and no terms, so the owner's own setup is never read. The
@@ -96,10 +105,10 @@ function Update-Clone([string]$Dir) {
     Invoke-Git $Dir @('pull', '--ff-only', 'origin', 'main') | Out-Null
 }
 
-# Gives the example domain's file a wrong "domain:" field, which validate.ps1
+# Gives the test domain's file a wrong "domain:" field, which validate.ps1
 # reports as an error naming that file.
 function Set-DomainField([string]$Dir, [string]$FileName, [string]$Value) {
-    $path = Join-Path $Dir "knowledge/domains/example-domain/$FileName"
+    $path = Join-Path $Dir "knowledge/domains/test-domain/$FileName"
     $text = [System.IO.File]::ReadAllText($path)
     $text = ([regex]'(?m)^domain: [^\r\n]*').Replace($text, "domain: $Value", 1)
     Write-Utf8 $path $text
@@ -149,11 +158,46 @@ function Test-RemoteAt([string]$Expected, [string]$What) {
     return $null
 }
 
-# A copy of every tracked file, as it is in the working tree.
-function Copy-TrackedFiles([string]$Destination) {
+# The system-layer paths a sync carries, as in knowledge/flow/upstream-sync.md
+# section 3, plus .gitattributes, which keeps the hooks' line endings.
+$fixturePatterns = @(
+    '^ROUTING\.md$', '^CLAUDE\.md$', '^Architecture\.md$', '^MarkdownConventions\.md$', '^README\.md$',
+    '^\.github/copilot-instructions\.md$', '^\.github/workflows/privacy-check\.yml$',
+    '^knowledge/domains/authoring-guidelines\.md$', '^knowledge/flow/', '^scripts/',
+    '^\.claude/', '^\.githooks/', '^\.gitignore$', '^\.gitattributes$'
+)
+
+# A markdown file with the standard header and a Version History, which is all
+# validate.ps1 asks of the files written here. The em dash a turn header needs is
+# written as an escape, since this file must stay ASCII.
+function Get-FixtureDoc([string]$Front, [string]$Title, [string]$Status, [string]$Purpose, [string]$Body) {
+    $today = (Get-Date).ToString('yyyy-MM-dd')
+    $text = ''
+    if ($Front) { $text += "---`n$Front`n---`n`n" }
+    $text += "# $Title`n`nVersion 1.0 | $today | $Status`n`n---`n`n## Document Purpose`n`n$Purpose`n`n---`n`n"
+    if ($Body) { $text += "$Body`n`n---`n`n" }
+    $text += "## Version History`n`n| Version | Date | Summary |`n|---|---|---|`n| 1.0 | $today | Written by commit-sync-test. |`n"
+    return $text
+}
+
+# Stages everything in a new fixture repository, with each file's executable bit
+# taken from the source's index. Where file modes are not recorded, as on Windows,
+# a copy loses the bit, which validate.ps1 checks on the hooks; a later git add
+# keeps what the index holds.
+function Add-WithModes([string]$Dir) {
+    Invoke-Git $Dir @('add', '-A') | Out-Null
+    foreach ($entry in (& $gitExe -C $sourceRoot ls-files -s)) {
+        if ($entry -match '^100755 \S+ \d+\t(.+)$' -and (Test-Path -LiteralPath (Join-Path $Dir $Matches[1]))) {
+            Invoke-Git $Dir @('update-index', '--chmod=+x', '--', $Matches[1]) | Out-Null
+        }
+    }
+}
+
+function New-Fixture([string]$Destination) {
     $listed = (& $gitExe -C $sourceRoot ls-files -z) -join ''
     foreach ($file in ($listed -split "`0")) {
         if (-not $file) { continue }
+        if (-not ($fixturePatterns | Where-Object { $file -match $_ } | Select-Object -First 1)) { continue }
         $from = Join-Path $sourceRoot $file
         if (-not (Test-Path -LiteralPath $from -PathType Leaf)) { continue }
         $to = Join-Path $Destination $file
@@ -161,6 +205,14 @@ function Copy-TrackedFiles([string]$Destination) {
         if (-not (Test-Path -LiteralPath $toDir)) { New-Item -ItemType Directory -Force -Path $toDir | Out-Null }
         Copy-Item -LiteralPath $from -Destination $to
     }
+    $today = (Get-Date).ToString('yyyy-MM-dd')
+    $dash = [string][char]0x2014
+    Write-Utf8 (Join-Path $Destination 'knowledge/domains/index.md') (Get-FixtureDoc '' 'Domain Index' 'Production' 'Registry of the test fixture''s one domain.' ("## Registered Domains`n`n| Domain | Folder | Status | Covers | Last Updated | References |`n|---|---|---|---|---|---|`n| Test Domain | ``knowledge/domains/test-domain/`` | Active | The domain the cases edit | $today | None |"))
+    foreach ($name in @('description.md', 'knowledge.md')) {
+        Write-Utf8 (Join-Path $Destination "knowledge/domains/test-domain/$name") (Get-FixtureDoc "type: domain`ndomain: test-domain" 'Test Domain' 'Production' 'The domain the test cases edit.' '')
+    }
+    Write-Utf8 (Join-Path $Destination 'projects/system/TODO.md') (Get-FixtureDoc "type: project`nproject: system" 'System -- TODO' 'Active' 'The test fixture''s system project.' '')
+    Write-Utf8 (Join-Path $Destination 'projects/system/session-log.md') ("---`ntype: project`nproject: system`n---`n`n# System -- Session Log`n`nProject type: General`nOpened: $today`nStatus: Active`n`n---`n`n## [Claude] $dash Turn 1 | $today`n`nThe test fixture's first turn.`n`nSTATUS: CHECKPOINT`n")
 }
 
 try {
@@ -177,28 +229,32 @@ try {
     Write-Host "commit-sync-test -- $($PSVersionTable.PSEdition) $($PSVersionTable.PSVersion)"
     Write-Host ""
 
-    # --- A copy of the working tree, committed as the first commit of a stand-in
+    # --- The fixture, committed as the first commit of a stand-in
     #     remote. ---
     $seed = Join-Path $tmpRoot 'seed'
-    Copy-TrackedFiles $seed
+    New-Fixture $seed
     Invoke-Git $tmpRoot @('init', '-b', 'main', $seed) | Out-Null
     Set-Identity $seed
-    # Where file modes are not recorded, as on Windows, a copy loses the
-    # executable bit, which validate.ps1 checks on the hooks. Take it from the
-    # source's index instead.
-    Invoke-Git $seed @('add', '-A') | Out-Null
-    foreach ($entry in (& $gitExe -C $sourceRoot ls-files -s)) {
-        if ($entry -match '^100755 \S+ \d+\t(.+)$') { Invoke-Git $seed @('update-index', '--chmod=+x', '--', $Matches[1]) | Out-Null }
-    }
-    Add-Commit $seed '' '' 'Start from a copy of the template'
+    Add-WithModes $seed
+    Add-Commit $seed '' '' 'Start from the fixture'
     Invoke-Git $tmpRoot @('init', '--bare', '-b', 'main', $remotePath) | Out-Null
     Invoke-Git $seed @('remote', 'add', 'origin', $remotePath) | Out-Null
     Invoke-Git $seed @('push', 'origin', 'main') | Out-Null
 
     $baseline = & $psExe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $seed 'scripts/validate.ps1') 2>&1 | ForEach-Object { "$_" } | Out-String
-    if ($baseline -match '(?m)^ERROR: ' -or $baseline -notmatch 'Validation passed') {
+    if ($baseline -notmatch 'Validation (passed|failed)') {
         Write-Host ($baseline -replace '(?m)^', '        | ')
-        throw 'the copied tree does not validate clean, so the cases would mean nothing'
+        throw 'validate.ps1 did not run on the fixture, so the cases would mean nothing'
+    }
+    if ($baseline -match '(?m)^ERROR: [^\r\n]*test-domain') {
+        Write-Host ($baseline -replace '(?m)^', '        | ')
+        throw 'the fixture''s own test domain does not validate, so the cases would mean nothing'
+    }
+    $baselineErrors = @([regex]::Matches($baseline, '(?m)^ERROR: [^\r\n]*') | ForEach-Object { $_.Value })
+    if ($baselineErrors.Count -gt 0) {
+        Write-Host "Errors already in the copied system files, tolerated as a fork's permanent errors are:"
+        foreach ($line in $baselineErrors) { Write-Host "  $line" }
+        Write-Host ""
     }
 
     $a = New-Clone 'writer-a'
@@ -237,7 +293,7 @@ try {
     $r = Invoke-CommitPush $a 'Change another domain field'
     Assert-Result 'push: running again with nothing new still validates, and refuses again' $r 1 @('waiting to be pushed', 'not pushing') @('workspace is already clean', '(?m)^Done\.') @(Test-RemoteAt $remoteBefore 'unchanged')
 
-    Set-DomainField $a 'knowledge.md' 'example-domain'
+    Set-DomainField $a 'knowledge.md' 'test-domain'
     $r = Invoke-CommitPush $a 'Restore the domain field'
     Assert-Result 'push: once the error is fixed, the waiting commit and the fix are pushed' $r 0 @('Done\.') @() @(Test-RemoteAt (Get-Head $a) 'both commits')
 
@@ -253,9 +309,10 @@ try {
     # repository starts when the template is copied rather than forked.
     $fresh = Join-Path $tmpRoot 'fresh-start'
     $freshRemote = Join-Path $tmpRoot 'fresh-remote.git'
-    Copy-TrackedFiles $fresh
+    New-Fixture $fresh
     Invoke-Git $tmpRoot @('init', '-b', 'main', $fresh) | Out-Null
     Set-Identity $fresh
+    Add-WithModes $fresh
     Invoke-Git $tmpRoot @('init', '--bare', '-b', 'main', $freshRemote) | Out-Null
     Invoke-Git $fresh @('remote', 'add', 'origin', $freshRemote) | Out-Null
     $r = Invoke-CommitPush $fresh 'Start a new repository'

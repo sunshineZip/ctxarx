@@ -25,6 +25,7 @@ Each item below is enough to start from. They are system-layer work, logged in `
 
 **Commit and sync path** (`scripts/commit-sync-test.ps1` tests both scripts end to end):
 
+- [ ] **Run `scripts/commit-sync-test.ps1` under Windows PowerShell 5.1.** Its fixture and its handling of the hooks' executable bit changed on 2026-10-27 and were run only under PowerShell 7 on Linux. The part most likely to differ is a copy losing the executable bit where git records no file modes.
 - [ ] **Append-only rules hold only when someone runs the validator by hand.** `scripts/validate.ps1` compares session logs and Version History tables with `HEAD`, so once a change is committed it passes. Either compare the staged content with `HEAD` in `scripts/pre-commit-check.ps1`, or run the whole validator there, and record the real enforcement point in `knowledge/flow/convention-enforcement.md`. *Judgement.*
 - [ ] **The sync's tracked paths miss newer template files.** `upstream-sync.md` §3, and its hand-kept mirror in `scripts/pre-commit-check.ps1`, lack `knowledge/domains/_template/`, `projects/_template/`, `.gitattributes`, `.gitignore` and any `<basename>-history.md` archive. A fork syncing the privacy check has to copy `.gitattributes` by hand (`privacy-setup.md`). Add them, and carve `_template` out of the "never touched" domain pattern.
 
