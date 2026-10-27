@@ -1,6 +1,6 @@
 # ctxarx — System Design
 
-Version 1.2 | 2026-10-27 | Production
+Version 1.3 | 2026-10-27 | Production
 
 ---
 
@@ -213,7 +213,7 @@ Do not act on knowledge-layer or system-layer changes from within another projec
 
 To fork this template for a new initiative:
 
-1. **Rename** the repo to `[initiative-name]-ctxarx`, and **delete `TEMPLATE.md`**. That file marks the template itself, where nothing personal or fork-specific may go (`ROUTING.md` Hard Constraints); a fork holds its owner's own material, so the rule must not follow it there. A sync never brings the file back (`knowledge/flow/upstream-sync.md` §3).
+1. **Name the repo** as suits the fork — the template sets no naming convention — and **delete `TEMPLATE.md`**. That file marks the template itself, where nothing personal or fork-specific may go (`ROUTING.md` Hard Constraints); a fork holds its owner's own material, so the rule must not follow it there. A sync never brings the file back (`knowledge/flow/upstream-sync.md` §3).
 2. **Configure your LLM entry point** — Claude Code loads `CLAUDE.md`, which points at `ROUTING.md` and needs no change. In VS Code with GitHub Copilot, update `.github/copilot-instructions.md` and replace `[Project Name]` with your initiative name. For other setups (Cursor, Claude Projects, custom system prompts), load `ROUTING.md` directly at session start through your environment's equivalent mechanism.
 3. **Update `ROUTING.md`** — replace the document purpose, update routing table rows.
 4. **Define your knowledge domains** — copy `knowledge/domains/_template/`, rename, fill in `description.md` and `knowledge.md`. Copy the template rather than a sibling domain you already created, however similar it looks.
@@ -289,3 +289,4 @@ An alternative, per-domain staleness dates with a session-start nudge, remains a
 | 1.0 | 2026-10-20 | Initial version. |
 | 1.1 | 2026-10-27 | §2: `incoming/` is a git-ignored local drop zone, with why, how to force-add a file deliberately, and what the ignore rule leaves in history. |
 | 1.2 | 2026-10-27 | §6 Script portability: the hooks are stored executable, and the validator checks it. |
+| 1.3 | 2026-10-27 | §6 step 1: a fork's name is its owner's choice; the template no longer prescribes one. |

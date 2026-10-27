@@ -110,3 +110,17 @@ Completed: Hooks stored executable, with a check.
 Next: The naming finding, then entry 2.
 Waiting for: Nothing — proceeding as the owner directed.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [Claude] — Turn 7 | 2026-10-27
+
+**Fork naming (relayed by the owner from another fork, Turn 4).** The finding cited a `[initiative-name]-context-architecture` pattern; that text no longer exists. What remained was the same idea under the template's current name: `Architecture.md` §6 step 1 and `README.md`'s setup step 1 told a fork to rename itself `[initiative-name]-ctxarx`. Nothing enforced it: no script or check reads a repository's name. The validator's banner prints the template's own name, which names no fork, and was left as it is. The template's own name does not follow the pattern.
+
+**What changed,** at the owner's direction that fork names are not this repository's to set: `Architecture.md` §6 step 1 (1.3) says to name the repository as suits the fork, with no convention from the template; `README.md` (1.2) drops "rename it" and the pattern from its setup step.
+
+STATUS: CHECKPOINT
+Completed: The template no longer prescribes a fork's name.
+Next: Entry 2, the upstream sync after the rebuild.
+Waiting for: The owner.
+Push status: Pending — pushing to `main` immediately after this turn.

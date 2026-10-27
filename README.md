@@ -6,7 +6,7 @@
 
 A **context architecture** is a structured knowledge and routing system designed to work with any LLM or AI coding assistant. It organises subject-matter knowledge into curated domains, routes the right context to each AI session, and enforces discipline around how knowledge is updated and how work progresses — all through a structured set of files in a Git repo.
 
-**ctxarx** is a generic template for one. Fork it, rename it, replace the example content with your own domains and projects, and you have a working context architecture for any major initiative.
+**ctxarx** is a generic template for one. Fork it, replace the example content with your own domains and projects, and you have a working context architecture for any major initiative.
 
 The template itself holds nothing personal and nothing specific to any one fork, so it can be shared or published as it is. `TEMPLATE.md` marks it as the template and says what stays out; your own material goes into your fork.
 
@@ -25,7 +25,7 @@ For the full structural design: see [Architecture.md](Architecture.md).
 
 ## Setting up a new instance
 
-1. Fork or copy this repo. Rename it to `[your-initiative]-ctxarx`, and delete `TEMPLATE.md`: it marks the template itself, and your fork will hold your own material.
+1. Fork or copy this repo, naming it as you like, and delete `TEMPLATE.md`: it marks the template itself, and your fork will hold your own material.
 2. Update `.github/copilot-instructions.md` — replace `[Project Name]` with your initiative name.
 3. Update `ROUTING.md` — replace the routing table rows with your projects and domains.
 4. Define your domains — copy `knowledge/domains/example-domain/`, rename, fill in the content.
@@ -101,3 +101,4 @@ For domain authoring standards: see [knowledge/domains/authoring-guidelines.md](
 |---|---|---|
 | 1.0 | 2026-10-20 | Initial version. |
 | 1.1 | 2026-10-27 | Folder diagram: `incoming/` is git-ignored. |
+| 1.2 | 2026-10-27 | A fork's name is its owner's choice; the setup steps no longer prescribe one. |
