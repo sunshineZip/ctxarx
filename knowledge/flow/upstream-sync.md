@@ -1,6 +1,6 @@
 # Upstream Template Sync
 
-Version 1.3 | 2026-10-27 | Production
+Version 1.4 | 2026-10-27 | Production
 
 ---
 
@@ -139,6 +139,21 @@ Only after a human has reviewed the check's findings and said to proceed. This i
 6. Push, then re-verify against a fresh clone.
 7. Log the sync as its own turn in the fork's `projects/system/session-log.md`. Update the sync marker's date, and rewrite the baseline with the upstream's hash (U) for every path synced — the upstream's version, not the fork's result, so that a hand-fitted file next reads as "fork only" rather than as changed upstream. A path whose upstream change was deferred keeps its old baseline line, so the next check offers it again; one declined for good takes U, and the log says why.
 
+### Mechanisms a fork has not adopted
+
+The template describes some mechanisms that only certain forks use, such as external review flags or the restricted tier, sometimes inside a file every session loads. A fork that will not use one may collapse its section to a short pointer, and mark it **directly under the section's heading**:
+
+```
+> **Inert in this fork:** <the mechanism>, not adopted (YYYY-MM-DD). Collapsed from the upstream's
+> <path> §<n> (<section name>); the full text is there. Adopting it means restoring that text.
+```
+
+A fork that already marks a collapsed section with its own blockquote directly under the heading keeps it; the prefix above is what a session searches for, so use it when the marker is next touched.
+
+The marker makes the divergence deliberate, which is what a sync needs to know:
+- **The check** (§4) sees the file as changed on both sides, or fork only. That is correct, and not drift.
+- **The apply** keeps the section collapsed, whatever the upstream changed in it. A sync never re-expands an inert section on its own: re-expanding is adopting the mechanism, a decision for the human, made in its own turn. Changes elsewhere in the file are hand-fitted as usual; if the upstream renamed or renumbered the section, update the marker's reference.
+- **Whole files** a fork does not use, such as `knowledge/flow/restricted-tier.md`, are left as they are. They load only on demand, so they cost nothing, and a sync keeps them current in case the fork adopts them later.
 ---
 
 ## 6. When to Run This
@@ -211,3 +226,4 @@ Don't re-relay an entry still marked `Relayed` without checking with the human f
 | 1.1 | 2026-10-27 | §3: `.gitignore` is a tracked path, so the `incoming/` ignore rule reaches forks, with the triage a fork does first. |
 | 1.2 | 2026-10-27 | §2, §4, §5: the sync compares contents against a per-file baseline of blob hashes that survives a rewritten or rebuilt upstream, with a classification for every tracked file and the first sync from a new upstream defined. |
 | 1.3 | 2026-10-27 | §7: a `Landed` status cites the path and section where the fix lives, which survive a rewrite, with a commit or turn optional. |
+| 1.4 | 2026-10-27 | §5: how a fork marks an upstream mechanism it has not adopted as inert, and how a sync treats the collapsed section. |

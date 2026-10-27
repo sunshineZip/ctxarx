@@ -233,3 +233,27 @@ Completed: Entry 5 applied.
 Next: Entry 6, flag types a fork never uses.
 Waiting for: The owner.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [HUMAN] — Turn 16 | 2026-10-27
+
+Go ahead with entry 6.
+
+STATUS: CHECKPOINT
+
+---
+
+## [Claude] — Turn 17 | 2026-10-27
+
+**Entry 6 — every fork pays, every session, for flag types it never uses.** Verified: `knowledge/flow/operating-principles.md` §5 still carries the full external review block, 1,179 characters, 12% of a file loaded at Step 1. The mechanics are in `knowledge/flow/external-review.md`, loaded on demand. Nothing defined how a fork marks an upstream mechanism it has not adopted.
+
+**Chosen:** option 2, as the fork itself suggested may be better. §5 stays as it is, and the template defines the divergence instead. It also covers the restricted tier and any later optional mechanism, which option 1 would have handled one section at a time.
+
+**What changed** (`knowledge/flow/upstream-sync.md` 1.4, §5, "Mechanisms a fork has not adopted"): a fork may collapse a section it will not use to a pointer, marked directly under the heading with a blockquote beginning `> **Inert in this fork:**`, naming the mechanism, the date and the upstream path and section. A fork that already marks a collapsed section with its own blockquote under the heading keeps it, and takes the standard prefix when the marker is next touched. A sync treats the file as an expected divergence, keeps the section collapsed whatever the upstream changed in it, and never re-expands it: that is adopting the mechanism, the human's decision. Unused whole files are left as they are, since they load only on demand.
+
+STATUS: CHECKPOINT
+Completed: Entry 6 applied.
+Next: Entry 7, recorded as deferred.
+Waiting for: The owner.
+Push status: Pending — pushing to `main` immediately after this turn.
