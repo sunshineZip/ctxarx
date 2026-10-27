@@ -257,3 +257,31 @@ Completed: Entry 6 applied.
 Next: Entry 7, recorded as deferred.
 Waiting for: The owner.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [HUMAN] — Turn 18 | 2026-10-27
+
+Go ahead with entry 7. (In Turn 4's exchange the owner had answered the entry's question: the fork has run the pattern for about two weeks, not long enough; record it as deferred, not ported, and re-raise after the fork's first year-end use, early 2027 at the soonest.)
+
+STATUS: CHECKPOINT
+
+---
+
+## [Claude] — Turn 19 | 2026-10-27
+
+**Entry 7 — structured records have no home.** Deferred, as the owner decided; nothing ported. Recorded in `TODO.md` under a new "Deferred findings" heading: the finding, the proposed `data/` pattern, what two weeks in one fork have shown and not yet shown, the re-raise point, and that a port ships the convention and a validator skeleton, never a data set. The entry stays open in the fork's own log.
+
+### Session close
+
+All seven relayed entries are handled: 1 to 6 applied, 7 deferred. Two further changes came from the owner in this session: the hooks are stored executable, with a check, and the setup steps no longer prescribe a fork's name. The session-start hook ran on its own at the session's resume, the first time in this repository's new history.
+
+Knowledge candidates: None identified.
+Open flags: None.
+Still owed: a run of `scripts/commit-sync-test.ps1` under Windows PowerShell 5.1 (`TODO.md`). The relaying fork's log can now mark entries 1 to 6 as landed, at `Architecture.md` §2, `upstream-sync.md` §2/§4/§5, `upstream-sync.md` §7, `scripts/commit-sync-test.ps1`, `MarkdownConventions.md` §2 and `upstream-sync.md` §5 respectively; relaying that is the owner's choice.
+
+STATUS: CHECKPOINT
+Completed: Entry 7 deferred; all seven entries handled.
+Next: The open items in `TODO.md`.
+Waiting for: The owner.
+Push status: Pending — pushing to `main` immediately after this turn.

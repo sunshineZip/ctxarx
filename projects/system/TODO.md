@@ -66,6 +66,10 @@ Each item below is enough to start from. They are system-layer work, logged in `
 - [ ] **Conventions that tell forks to keep a copy of template text,** such as the feedback-log rules in `upstream-sync.md` §7, go stale with nothing to refresh them. Worth a harder look than one sentence.
 - [ ] **Whether `projects/[name]/context/` gets a template,** as domains have.
 
+### Deferred findings
+
+- [ ] **A home for structured records** (relayed from a fork, deferred on 2026-10-27; re-raise after the fork's first year-end use, early 2027 at the soonest). Figures that change often and are calculated over (amounts, balances, quantities, dates) fit neither the knowledge layer nor the project layer, so forks keep them as Markdown tables in knowledge documents, where they drift, get totalled by hand and go stale under per-edit approval. The proposed pattern: an optional top-level `data/` folder, one subfolder per data set with a README, a specification, a Frictionless Table Schema and one CSV per table; its own change rule (rows change without approval when a source backs them and are reported in the same turn, the schema only with approval); a validator per data set called from `validate.ps1`; totals computed by script, never in context; a line-ending rule for the data CSVs only. After about two weeks in one fork it had held up: about 30 tables and 11,000 rows, six minor schema versions without a breaking change, about 40 validator rules, a second project adopting it unchanged, documents repointed to the tables, script-computed totals in place of typed ones, and calculations reproducing past official figures in tests. Not yet shown: months of maintenance under unapproved row changes, a first real decision made from the tables, and the change rule holding for anyone but its first owner. When ported, the template ships the folder convention, the change rule and a validator skeleton, never a data set.
+
 ### Only if the template goes public
 
 - [ ] A licence; a "this repository is public" Hard Constraint; a final full read and scan; the public commit's identity, date and timezone; and a check of the repository's features and settings on GitHub.
