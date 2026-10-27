@@ -199,13 +199,13 @@ try {
 
     # ------------------------------------------------------------- commit-push.ps1
 
-    Write-Utf8 (Join-Path $a 'incoming/note-1.md') "A first note.`n"
+    Write-Utf8 (Join-Path $a 'notes/note-1.md') "A first note.`n"
     $r = Invoke-CommitPush $a 'Add a first note'
     Assert-Result 'push: a clean commit with nothing to rebase is pushed' $r 0 @('Done\.') @() @(Test-RemoteAt (Get-Head $a) 'the new commit')
 
     Update-Clone $b
-    Add-Commit $b 'incoming/note-2.md' "Another writer's note.`n" 'Add a second note' -Push
-    Write-Utf8 (Join-Path $a 'incoming/note-3.md') "A third note.`n"
+    Add-Commit $b 'notes/note-2.md' "Another writer's note.`n" 'Add a second note' -Push
+    Write-Utf8 (Join-Path $a 'notes/note-3.md') "A third note.`n"
     $r = Invoke-CommitPush $a 'Add a third note'
     Assert-Result 'push: a commit that needs a rebase is rebased, validated and pushed' $r 0 @('Rebase completed cleanly', 'Done\.') @() @(Test-RemoteAt (Get-Head $a) 'the rebased commit')
 
@@ -214,14 +214,14 @@ try {
     Update-Clone $b
     Set-DomainField $b 'description.md' 'wrong-domain'
     Add-Commit $b '' '' 'Change a domain field' -Push
-    Write-Utf8 (Join-Path $a 'incoming/note-4.md') "A fourth note.`n"
+    Write-Utf8 (Join-Path $a 'notes/note-4.md') "A fourth note.`n"
     $r = Invoke-CommitPush $a 'Add a fourth note'
     Assert-Result 'push: an error already on the remote does not block a push that adds none' $r 0 @('already on origin/main', 'Done\.') @() @(Test-RemoteAt (Get-Head $a) 'the rebased commit')
 
     # A push that adds an error. Under PowerShell 7 this is also the test that the
     # validator runs at all: when it could not start, this push went through.
     Update-Clone $b
-    Add-Commit $b 'incoming/note-5.md' "A fifth note.`n" 'Add a fifth note' -Push
+    Add-Commit $b 'notes/note-5.md' "A fifth note.`n" 'Add a fifth note' -Push
     $remoteBefore = Get-Head $remotePath
     Set-DomainField $a 'knowledge.md' 'other-domain'
     $r = Invoke-CommitPush $a 'Change another domain field'
@@ -234,7 +234,7 @@ try {
     $r = Invoke-CommitPush $a 'Restore the domain field'
     Assert-Result 'push: once the error is fixed, the waiting commit and the fix are pushed' $r 0 @('Done\.') @() @(Test-RemoteAt (Get-Head $a) 'both commits')
 
-    Add-Commit $a 'incoming/note-6.md' "A sixth note.`n" 'Add a sixth note'
+    Add-Commit $a 'notes/note-6.md' "A sixth note.`n" 'Add a sixth note'
     $r = Invoke-CommitPush $a 'Push the waiting note'
     Assert-Result 'push: a commit made earlier and never pushed is pushed by a run with nothing new' $r 0 @('waiting to be pushed', 'Done\.') @() @(Test-RemoteAt (Get-Head $a) 'the waiting commit')
 
@@ -268,7 +268,7 @@ try {
     Assert-Result 'sync: an up-to-date clone on main says so' $r 0 @('up to date with origin/main') @('DIVERGED', 'SHARES NO HISTORY', 'NOT FOUND')
 
     Update-Clone $b
-    Add-Commit $b 'incoming/note-7.md' "A seventh note.`n" 'Add a seventh note' -Push
+    Add-Commit $b 'notes/note-7.md' "A seventh note.`n" 'Add a seventh note' -Push
     $r = Invoke-SyncCheck $c
     $notForwarded = $null
     if ((Get-Head $c) -ne (Get-Head $remotePath)) { $notForwarded = 'the clone was not fast-forwarded' }
@@ -277,14 +277,14 @@ try {
     # A hosted session starts on a branch the remote does not have. Fetching only that
     # branch would check nothing at all.
     $d = New-Clone 'session-d'
-    Add-Commit $d 'incoming/local-d.md' "Local work.`n" 'Add local work'
-    Add-Commit $b 'incoming/note-8.md' "An eighth note.`n" 'Add an eighth note' -Push
+    Add-Commit $d 'notes/local-d.md' "Local work.`n" 'Add local work'
+    Add-Commit $b 'notes/note-8.md' "An eighth note.`n" 'Add an eighth note' -Push
     Invoke-Git $d @('checkout', '-b', 'session-branch') | Out-Null
     $r = Invoke-SyncCheck $d
     Assert-Result 'sync: from a branch the remote lacks, a diverged local main is reported' $r 0 @("LOCAL 'main' HAS DIVERGED") @('skipping', 'SHARES NO HISTORY')
 
     $e = New-Clone 'session-e'
-    Add-Commit $e 'incoming/local-e.md' "Local work.`n" 'Add local work'
+    Add-Commit $e 'notes/local-e.md' "Local work.`n" 'Add local work'
     Invoke-Git $e @('checkout', '-b', 'session-branch') | Out-Null
     $r = Invoke-SyncCheck $e
     Assert-Result 'sync: from such a branch, a local main that is only ahead is not reported' $r 0 @("checked 'main' only") @('DIVERGED', 'SHARES NO HISTORY', 'NOT FOUND', 'skipping')

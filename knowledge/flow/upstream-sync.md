@@ -1,6 +1,6 @@
 # Upstream Template Sync
 
-Version 1.0 | 2026-10-20 | Production
+Version 1.1 | 2026-10-27 | Production
 
 ---
 
@@ -73,6 +73,7 @@ Only these paths count as template content. A sync — check or apply — never 
 - `scripts/*`
 - `.claude/*`
 - `.githooks/*`
+- `.gitignore` — usually hand-fitted, since a fork adds its own lines. **The sync that brings in the `incoming/` ignore rule** (`Architecture.md` §2) is preceded by triaging every file in the fork's own `incoming/`: the rule hides new files from git but leaves already-tracked ones tracked, and leaves their history in place
 
 **Never touched by a sync** (fork-owned content):
 - `TEMPLATE.md` (marks the template itself; a fork deletes it when it is created, and a sync must never bring it back, or the template's no-personal-content rule would apply in the fork)
@@ -177,3 +178,4 @@ Don't re-relay an entry still marked `Relayed` without checking with the human f
 | Version | Date | Summary |
 |---|---|---|
 | 1.0 | 2026-10-20 | Initial version. |
+| 1.1 | 2026-10-27 | §3: `.gitignore` is a tracked path, so the `incoming/` ignore rule reaches forks, with the triage a fork does first. |

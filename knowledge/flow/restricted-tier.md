@@ -1,6 +1,6 @@
 # Restricted Tier
 
-Version 1.0 | 2026-10-20 | Production
+Version 1.1 | 2026-10-27 | Production
 
 ---
 
@@ -103,16 +103,16 @@ A flat file list stops being navigable as it grows. Group by function:
 
 ## 6. Untriaged Intake, and Why It Needs Its Own Gate
 
-The base template already has a generic `incoming/` folder (`Architecture.md` §2) — a git-tracked landing zone for sharing files with a session, for raw files pushed directly via git rather than through whatever upload mechanism a session normally uses (which may have its own size caps). Adopting the restricted tier means giving the **companion repo** its own copy of that same pattern — not routing untriaged material through the public repo's `incoming/` instead. This is the single most important lesson behind this whole document.
+The base template already has a generic `incoming/` folder (`Architecture.md` §2) — a local drop zone for handing files to a session, git-ignored so that nothing in it is committed unless someone force-adds it deliberately. Adopting the restricted tier means giving the **companion repo** its own copy of that same pattern — not routing untriaged material through the public repo's `incoming/` instead. This is the single most important lesson behind this whole document.
 
-**The failure mode this avoids:** "commit to the public repo first, assess and redact later." Redaction gets applied to *derived* content once someone actually reads the source — but the raw source itself sits in the public repo, fully unredacted, for as long as it remains unprocessed. Untriaged material is unaudited *by definition*; there is no way to know whether it's sensitive until someone has looked at it, and "looked at it" cannot be a precondition for "public," because that ordering is exactly what fails. This is why `incoming/` gets the one Hard Constraint exception (§4): its entire purpose is holding material nobody has classified yet, so gating it behind "only open when named" would defeat the point of moving it there — a session needs to see what's waiting, every session, to actually triage it.
+**The failure mode this avoids:** "commit to the public repo first, assess and redact later." The base template's `incoming/` used to be git-tracked and had exactly this failure by default: any commit that staged everything took untriaged files along, and they stayed in history after triage deleted them. Its ignore rule now closes that for files nobody force-adds; a companion repo's `incoming/` is tracked on purpose, because that repo is the restricted one. Redaction gets applied to *derived* content once someone actually reads the source — but the raw source itself sits in the public repo, fully unredacted, for as long as it remains unprocessed. Untriaged material is unaudited *by definition*; there is no way to know whether it's sensitive until someone has looked at it, and "looked at it" cannot be a precondition for "public," because that ordering is exactly what fails. This is why `incoming/` gets the one Hard Constraint exception (§4): its entire purpose is holding material nobody has classified yet, so gating it behind "only open when named" would defeat the point of moving it there — a session needs to see what's waiting, every session, to actually triage it.
 
 **Triage procedure**, for each file in `incoming/`, in a subsequent session:
 
 1. Update whatever intake/status tracker the fork uses.
 2. Assess for living-or-plausibly-living-person content — explicitly including any embedded media, not just prose. "No problem flagged by the source's own author" is not evidence of safety; the person who wrote or sent the material is frequently not thinking about it as sensitive at all.
 3. Decide the file's permanent home: confirmed-safe material goes to its real place in the public repo; confirmed-or-unresolved-sensitive material stays in the companion repo permanently.
-4. **Remove the file from `incoming/`** as part of *finishing* triage, not a separate later cleanup step. A validation check should warn if anything sits in `incoming/` across commits without progress.
+4. **Remove the file from `incoming/`** as part of *finishing* triage, not a separate later cleanup step. In the base repo, `scripts/validate.ps1` warns about every file still in `incoming/`, reading the folder itself rather than git, so ignored files are seen too. A companion repo needs the same warning in its own tooling (§13).
 
 ---
 
@@ -209,3 +209,4 @@ Use this alternative for the occasional-secret case, or a fork that's confident 
 | Version | Date | Summary |
 |---|---|---|
 | 1.0 | 2026-10-20 | Initial version. |
+| 1.1 | 2026-10-27 | §6: the base `incoming/` is now git-ignored, the failure it had by default is named, and the leftover-file warning that §6 asked for now exists in `validate.ps1`. |

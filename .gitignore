@@ -1,3 +1,8 @@
 temp/
+# incoming/ is a local drop zone: nothing in it is committed unless force-added
+# deliberately (git add -f incoming/<file>). Only .gitkeep is tracked, so the folder
+# exists in every clone (Architecture.md section 2)
+incoming/*
+!incoming/.gitkeep
 # Claude Code's per-machine settings, such as a pre-approved push (Architecture.md section 6, step 11)
 .claude/settings.local.json

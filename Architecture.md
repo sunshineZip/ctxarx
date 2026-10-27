@@ -1,6 +1,6 @@
 # ctxarx — System Design
 
-Version 1.0 | 2026-10-20 | Production
+Version 1.1 | 2026-10-27 | Production
 
 ---
 
@@ -115,7 +115,7 @@ The session log only ever grows — no entries are deleted or edited after the f
     commit-push.ps1
     validate.ps1
 
-  incoming/                           ← Git-tracked landing zone for sharing files with a session — see below
+  incoming/                           ← Git-ignored local drop zone for handing files to a session — see below
   temp/                               ← .gitignored transient artifacts — not the same thing, see below
 ```
 
@@ -123,10 +123,16 @@ The session log only ever grows — no entries are deleted or edited after the f
 
 Both are landing zones, but for different purposes — don't conflate them:
 
-- **`incoming/`** — git-tracked, durable. Drop a real file here (a config export, a log, a screenshot, a document — anything easier to hand over as a file than paste inline) for a session to read and act on. Not a permanent home: a session that picks up a file here should either delete it once its purpose is served, or move it to where it actually belongs (a project's `context/` or `outputs/`, a domain's `sources/` — wherever the content's real home is per this document). Files shouldn't accumulate here indefinitely.
-- **`temp/`** — gitignored, ephemeral. For momentary handoff between tools or within a single session only; nothing here survives a fresh clone or persists across sessions. The `ROUTING.md` Hard Constraint against starting substantive work in `temp/` is about `temp/` specifically — it does not apply to `incoming/`, which exists precisely because a fork needs somewhere durable for this.
+- **`incoming/`** — a local drop zone, git-ignored apart from its `.gitkeep`. Drop a real file here (a config export, a log, a screenshot, a document — anything easier to hand over as a file than paste inline) for a session to read and act on. Not a permanent home: a session that picks up a file here either deletes it once its purpose is served, or moves it to where it actually belongs (a project's `context/` or `outputs/`, a domain's `sources/` — wherever the content's real home is per this document). `scripts/validate.ps1` warns about every file still here, in subfolders too.
 
-A fork that has also adopted the optional restricted-tier pattern (`knowledge/flow/restricted-tier.md`) gets a second `incoming/`, inside its companion repo, gated by that pattern's Hard Constraint. That one is specifically for material that might carry third-party sensitivity and hasn't been triaged yet. This repo's own `incoming/` carries no such gate — use it for anything you already know is fine to have here.
+  **Why it is ignored.** Triage decides whether a file deserves a home, and often that only the information in it should be kept, not the file. A tracked `incoming/` defeats that: the next commit — `scripts/commit-push.ps1` stages everything — pushes whatever sits here, and a file deleted after triage stays in history, where removing it needs a history rewrite and a force-push. The two mistakes are not equal: a file wrongly ignored is missed by a session at once and fixed in seconds; a file wrongly committed is permanent, and often carries other people's data. So the safe behaviour is the default and the risky one is deliberate.
+
+  **When a file must reach a session on another machine** — a cloud session sees only what has been pushed — attach it in that session directly, or force-add it on purpose: `git add -f incoming/<file>`. That commits it like any other file, history included, so do it only for a file you already know is fine to keep in this repo.
+
+  **The ignore rule changes nothing already committed.** A file that was tracked in `incoming/` before the rule existed stays tracked, and every earlier version of it stays in history. A fork adopting the rule from an upstream sync triages what sits in its `incoming/` first, then untracks any file still waiting for triage with `git rm --cached`, which keeps it on disk. Removing a file from history is a separate decision: it needs a history rewrite and the force-push authorisation the `ROUTING.md` Hard Constraints require.
+- **`temp/`** — gitignored, ephemeral. For momentary handoff between tools or within a single session only; nothing here survives a fresh clone or persists across sessions. The `ROUTING.md` Hard Constraint against starting substantive work in `temp/` is about `temp/` specifically — it does not apply to `incoming/`, whose files a session reads and triages, and which persist on the machine where they were dropped until triage moves or deletes them.
+
+A fork that has also adopted the optional restricted-tier pattern (`knowledge/flow/restricted-tier.md`) gets a second `incoming/`, inside its companion repo, gated by that pattern's Hard Constraint. That one is specifically for material that might carry third-party sensitivity and hasn't been triaged yet. This repo's own `incoming/` carries no such gate. Its ignore rule keeps untriaged files out of history only until someone force-adds one, so material that may carry third-party sensitivity at volume still belongs in the companion repo's.
 
 ---
 
@@ -280,3 +286,4 @@ An alternative, per-domain staleness dates with a session-start nudge, remains a
 | Version | Date | Summary |
 |---|---|---|
 | 1.0 | 2026-10-20 | Initial version. |
+| 1.1 | 2026-10-27 | §2: `incoming/` is a git-ignored local drop zone, with why, how to force-add a file deliberately, and what the ignore rule leaves in history. |

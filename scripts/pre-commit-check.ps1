@@ -121,7 +121,8 @@ $systemLayerPatterns = @(
     '^knowledge/flow/',
     '^scripts/',
     '^\.claude/',
-    '^\.githooks/'
+    '^\.githooks/',
+    '^\.gitignore$'
 )
 
 $sessionLogPath = "projects/system/session-log.md"

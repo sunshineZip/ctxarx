@@ -43,3 +43,30 @@ Completed: Both defects fixed, each with a test.
 Next: The open items in `TODO.md`.
 Waiting for: The owner.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [Claude] — Turn 3 | 2026-10-27
+
+**Request.** A fork relayed seven findings for judgement, to be verified against this repository, worked one at a time with a checkpoint after each, and logged here. The owner approved the plan: commits use the owner's GitHub username and noreply address; the recommended option is taken for each entry; entry 7 is recorded as deferred (see its own turn). The session was launched on a harness-assigned branch; under `.branch-authorization` the work lands on `main`.
+
+**Baseline.** `scripts/validate.ps1`: no issues. `scripts/commit-sync-test.ps1`: 16 of 16 pass under PowerShell 7 on Linux.
+
+**Entry 1 — `incoming/` was tracked while `commit-push.ps1` stages everything.** Verified: `.gitignore` had no `incoming/` rule, `incoming/.gitkeep` was tracked, `commit-push.ps1` stages with `git add -A`, and nothing warned about files left in `incoming/`. Option 1 taken: `incoming/` is git-ignored by default, and a file that must reach another machine is attached in that session or force-added deliberately. The asymmetry decides it: a wrongly ignored file is noticed at once, a wrongly committed one is permanent.
+
+**What changed.**
+- `.gitignore`: `incoming/*` with `!incoming/.gitkeep`.
+- `scripts/validate.ps1`: a warning listing every file in `incoming/`, read recursively from the filesystem rather than git, since git cannot see ignored files. `.gitkeep` and operating-system clutter files are not counted. Tried with a file at the top level, one in a subfolder and a clutter file: the first two are reported, the third is not, and git shows all three as ignored.
+- `Architecture.md` §2 (1.1): `incoming/` described as a git-ignored drop zone, why, how to force-add deliberately, and that the rule untracks nothing already committed and removes nothing from history; a fork triages its `incoming/` before adopting the rule.
+- `knowledge/flow/restricted-tier.md` §6 (1.1): the base `incoming/` described as ignored, the default failure it had named, and the warning §6 asked for pointed at.
+- `knowledge/flow/upstream-sync.md` §3 (1.1) and its mirror in `scripts/pre-commit-check.ps1`: `.gitignore` is a tracked path, otherwise the rule would never reach a fork. Partly closes the open item on tracked paths.
+- `README.md` folder diagram (1.1).
+- `scripts/commit-sync-test.ps1`: its test commits go to `notes/` instead of `incoming/`, which can no longer be committed. 16 of 16 still pass.
+
+**Not yet changed: `ROUTING.md`.** Its Quick Task Guide intake entry and the `temp/` Hard Constraint still call `incoming/` git-tracked. The new wording is shown to the owner first, as `ROUTING.md` requires, and lands in the next turn.
+
+STATUS: CHECKPOINT
+Completed: Entry 1 verified and applied, except `ROUTING.md`.
+Next: The `ROUTING.md` wording for entry 1, once approved; then entry 2.
+Waiting for: The owner's approval of the `ROUTING.md` wording.
+Push status: Pending — pushing to `main` immediately after this turn.

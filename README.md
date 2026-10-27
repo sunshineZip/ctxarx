@@ -89,7 +89,7 @@ For domain authoring standards: see [knowledge/domains/authoring-guidelines.md](
     commit-push.ps1                   ← Stage, commit, and push all changes
     validate.ps1                      ← Structural integrity check
 
-  incoming/                           ← Git-tracked landing zone for sharing files with a session (see Architecture.md §2)
+  incoming/                           ← Git-ignored local drop zone for handing files to a session (see Architecture.md §2)
   temp/                               ← Transient handoff artifacts (.gitignored) — not the same thing as incoming/
 ```
 
@@ -100,3 +100,4 @@ For domain authoring standards: see [knowledge/domains/authoring-guidelines.md](
 | Version | Date | Summary |
 |---|---|---|
 | 1.0 | 2026-10-20 | Initial version. |
+| 1.1 | 2026-10-27 | Folder diagram: `incoming/` is git-ignored. |

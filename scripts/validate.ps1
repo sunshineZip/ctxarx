@@ -1234,6 +1234,26 @@ foreach ($target in $openWorkTargets) {
     }
 }
 
+# --- Files left in incoming/ (warning only). incoming/ is git-ignored apart from
+#     its .gitkeep (Architecture.md section 2), so git status cannot see what sits
+#     there: this reads the filesystem, recursively, since a file dropped in a
+#     subfolder is as untriaged as one at the top. Files a fork committed there
+#     before adopting the ignore rule are still on disk, so they are reported too.
+#     Desktop clutter the operating system writes on its own is not counted. ---
+$incomingPath = Join-Path $repoRoot "incoming"
+if (Test-Path -LiteralPath $incomingPath) {
+    $osClutter = @('.DS_Store', 'Thumbs.db', 'desktop.ini')
+    $leftovers = @(Get-ChildItem -LiteralPath $incomingPath -File -Recurse -Force -ErrorAction SilentlyContinue | Where-Object {
+        $rel = Get-RepoRelativePath -FullPath $_.FullName
+        ($rel -ne 'incoming/.gitkeep') -and ($osClutter -notcontains $_.Name)
+    } | ForEach-Object { Get-RepoRelativePath -FullPath $_.FullName } | Sort-Object)
+    if ($leftovers.Count -gt 0) {
+        $shown = ($leftovers | Select-Object -First 10) -join ', '
+        if ($leftovers.Count -gt 10) { $shown += (", and " + ($leftovers.Count - 10) + " more") }
+        Add-ValidationWarning ("incoming/ holds " + $leftovers.Count + " file(s) not yet triaged: " + $shown + " -- move each to its real home or delete it (Architecture.md section 2). incoming/ is git-ignored, so these reach no other machine unless force-added")
+    }
+}
+
 # --- Scripts and hooks must contain no non-ASCII characters.
 #
 #     WHY THIS EXISTS, because it looks like pointless pedantry and is not:
