@@ -1,6 +1,6 @@
 # Convention Enforcement
 
-Version 1.1 | 2026-10-27 | Production
+Version 1.2 | 2026-10-27 | Production
 
 ---
 
@@ -62,6 +62,8 @@ Source: `MarkdownConventions.md`.
 | Version and date updated on every edit | §2 | Checked | Indirectly — header version must match the latest Version History row |
 | Version History rows are append-only | §2 | Checked | Error, compared against the last commit. Rows relocated to a paired `<basename>-history.md` are accepted, but only when archive and live table together still reconstruct what was committed — relocation passes, deletion and edits to archived rows do not |
 | Version History required | §2 | Checked | Warning, scoped to root, knowledge and library documents |
+| Version History kept small in the files nearly every session loads | §2 | Checked | Warning on four named files over 6,000 characters, or over 25% and 2,000 characters; long rows counted only inside it |
+| Version History rows under 300 characters | §2 | Checked | Only inside the size warning above, by design |
 | Version History is always the last section | §2 | Gap | Position is not checked, only presence |
 | Index required over four sections | §3 | Checked | Warning. Domain description files are §3's own exception |
 | Heading levels never skip | §3 | Gap | Mechanical and unchecked |
@@ -169,3 +171,4 @@ Highest value first. Ranked by whether the rule is mechanically decidable, how b
 |---|---|---|
 | 1.0 | 2026-10-20 | Initial version. |
 | 1.1 | 2026-10-27 | §5: the hooks' executable bit and files left in `incoming/` are checked. |
+| 1.2 | 2026-10-27 | §2: the Version History size warning and the row-length guidance it carries. |

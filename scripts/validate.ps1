@@ -878,6 +878,26 @@ foreach ($mdFile in $allMdFiles) {
         }
     }
 
+    # --- Version History size, for the few files nearly every session loads
+    #     (MarkdownConventions.md section 2, Version History archival). Their
+    #     changelog is paid for on every load and tells a session nothing about how
+    #     to behave. Size, not rows, is the trigger: twenty prose rows can still run
+    #     past 10,000 characters. One warning per file, naming the remedy; moving
+    #     rows to the paired archive clears it. Long rows are counted only inside
+    #     that warning, so the row guidance never fires on its own. ---
+    if (@('ROUTING.md', 'knowledge/domains/index.md', 'knowledge/flow/operating-principles.md', 'knowledge/flow/turn-protocol.md') -contains $relPath) {
+        $historyMatch = [regex]::Match($rawText, '(?ms)^## (?:\d+\.\s*)?Version History[^\n]*\n.*?(?=^## |\z)')
+        if ($historyMatch.Success -and $rawText.Length -gt 0) {
+            $historyChars = $historyMatch.Value.Length
+            $historyShare = [math]::Round(100 * $historyChars / $rawText.Length)
+            if ($historyChars -gt 6000 -or ($historyShare -gt 25 -and $historyChars -gt 2000)) {
+                $longRows = @($rows | Where-Object { $_.Length -gt 300 }).Count
+                $longNote = if ($longRows -gt 0) { " $longRows of its $($rows.Count) rows are over 300 characters; keep new rows to one short sentence." } else { "" }
+                Add-ValidationWarning ("'$relPath': its Version History is $historyChars characters, $historyShare% of a file nearly every session loads. Move the oldest rows verbatim into the paired archive, $([System.IO.Path]::GetFileNameWithoutExtension($relPath))-history.md, until it is under 6,000 characters and 25% (MarkdownConventions.md section 2).$longNote")
+            }
+        }
+    }
+
     # --- Dates that have not happened yet. A session has no reliable sense of the
     #     current date unless something tells it (see sync-check.ps1), and the header
     #     line and Version History rows are permanent append-only records -- a wrong

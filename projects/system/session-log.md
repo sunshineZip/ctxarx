@@ -203,3 +203,33 @@ Completed: Entry 4 applied.
 Next: Entry 5, Version History size.
 Waiting for: The owner.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [HUMAN] — Turn 14 | 2026-10-27
+
+Go ahead with entry 5.
+
+STATUS: CHECKPOINT
+
+---
+
+## [Claude] — Turn 15 | 2026-10-27
+
+**Entry 5 — Version History archival never warned.** Measured first. The live Version History of `ROUTING.md` is 223 characters (0.5% of 42,248) with 2 rows; of `knowledge/domains/index.md`, 104 characters (2.1%) with 1 row; of `operating-principles.md`, 104 characters (1.1%). The rebuild reset them, so nothing fires today. Verified the rule: `MarkdownConventions.md` §2 permitted moving rows past the latest 20 and said nothing should warn.
+
+**Chosen:** options 1 and 2. Size, not rows, triggers, and only for the files nearly every session loads.
+
+**What changed.**
+- `scripts/validate.ps1`: one warning per file for `ROUTING.md`, `knowledge/domains/index.md`, `knowledge/flow/operating-principles.md` and `knowledge/flow/turn-protocol.md`, when the live Version History passes 6,000 characters, or 25% of the file once over 2,000 characters. The 2,000 floor is added to the fork's triggers so a short file is not warned about for a few rows. It names the paired archive, and counts rows over 300 characters only inside that warning.
+- `MarkdownConventions.md` §2 (1.1): the size trigger and its scope; archival permitted until the table is back under both triggers, keeping at least the latest five rows, since moving only the rows past the latest 20 may not clear it; rows under 300 characters.
+- `knowledge/flow/convention-enforcement.md` §2 (1.2): two rows for the new check.
+- `TODO.md`: the session-start-load item's "archive by size" part marked landed.
+
+**Checked.** With 30 long rows appended to `ROUTING.md`, the warning fires once, at 11,644 characters, and counts 30 of 32 rows over 300. In a scratch clone where that table was committed, moving all but the latest five rows verbatim into `ROUTING-history.md` clears the warning, and the append-only check accepts the move.
+
+STATUS: CHECKPOINT
+Completed: Entry 5 applied.
+Next: Entry 6, flag types a fork never uses.
+Waiting for: The owner.
+Push status: Pending — pushing to `main` immediately after this turn.

@@ -48,7 +48,7 @@ Each item below is enough to start from. They are system-layer work, logged in `
 
 - [ ] **`ROUTING.md`'s opening line says not to log or emit STATUS unless asked,** which every later rule contradicts. Scope it to the time before routing is confirmed. *Judgement.*
 - [ ] **Step 3's resume rule fires for every System-project request,** since the System project never completes. Define resuming by the request, not by the project's last STATUS. *Judgement.*
-- [ ] **The session-start load is large.** `ROUTING.md` and `operating-principles.md` come to about 66,000 characters, and the Hard Constraints are close to a third of `ROUTING.md`. Move explanatory narrative out of the constraints, keep Version History rows to one sentence, and archive by size rather than row count. *Judgement.*
+- [ ] **The session-start load is large.** `ROUTING.md` and `operating-principles.md` come to about 66,000 characters, and the Hard Constraints are close to a third of `ROUTING.md`. Move explanatory narrative out of the constraints, and keep Version History rows to one sentence. Archiving by size landed on 2026-10-27 (`MarkdownConventions.md` §2, Version History archival). *Judgement.*
 - [ ] **`convention-enforcement.md` overstates four claims and has no `ROUTING.md` section.** The overstated rows: knowledge-layer edits "checked indirectly" by the hook, the two append-only rows, "flow files" in §5 where only the core ones are required, and "version and date" where only the version is compared. Separately, the logging hook's scope is narrower than the rule: a new domain, or an edit to a `description.md` or `index.md`, commits without a log entry. Correct the rows, add the section, and decide whether the hook gets its own list. *Partly judgement.*
 
 **Checker noise:**

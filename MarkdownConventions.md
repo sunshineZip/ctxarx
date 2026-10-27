@@ -1,6 +1,6 @@
 # Markdown Conventions
 
-Version 1.0 | 2026-10-20 | Production
+Version 1.1 | 2026-10-27 | Production
 
 ---
 
@@ -110,7 +110,7 @@ Start all documents at `1.0`.
 ### On every edit
 
 1. Update the version number and date in the header line.
-2. Append a new row to the Version History table at the bottom of the file — one sentence describing what changed and why.
+2. Append a new row to the Version History table at the bottom of the file — one sentence describing what changed and why, under 300 characters. The detail belongs in the session log.
 3. Never delete or overwrite old Version History rows. The full history is preserved regardless of how significantly the document has changed.
 
 ### Version History section
@@ -134,7 +134,7 @@ Format:
 
 "Never delete" and "never grow without limit" are both right, and for a handful of files they conflict. A few singleton documents are loaded on nearly every session — `ROUTING.md` at Step 1, `knowledge/domains/index.md` at Step 4 — and their changelog is paid for on every one of those loads while telling a live session nothing about how to behave. In a long-lived repository, history can come to fill a sizeable share of both.
 
-So rows may be **moved, never removed**. Once a live table exceeds **20 rows**, rows older than the most recent 20 may be relocated verbatim into a paired `<basename>-history.md` in the same directory — `ROUTING-history.md` beside `ROUTING.md`. Leave a pointer line where they were:
+So rows may be **moved, never removed**. Once a live table exceeds **20 rows**, or for a file below exceeds the size trigger, the oldest rows may be relocated verbatim into a paired `<basename>-history.md` in the same directory — `ROUTING-history.md` beside `ROUTING.md` — until the table is back under both, keeping at least the latest five. Leave a pointer line where they were:
 
 > Earlier history archived in `ROUTING-history.md`.
 
@@ -142,8 +142,10 @@ The archive file carries a `## Version History` section holding the moved rows, 
 
 The append-only rule is not weakened by this, because what must stay append-only is the archive and the live table **read together**. `scripts/validate.ps1` enforces exactly that: when a live table shrinks it looks for the paired file and accepts the change only if archive-plus-live still reconstructs everything that was there at the last commit. A genuine deletion, or an edit to an archived row, fails that test and errors as before.
 
+**The size trigger, and the one warning.** For the files nearly every session loads — `ROUTING.md`, `knowledge/domains/index.md`, `knowledge/flow/operating-principles.md` and `knowledge/flow/turn-protocol.md` — `scripts/validate.ps1` warns once the live Version History passes **6,000 characters**, or **25% of the file** when it is over 2,000 characters. It is one warning per file, it names the archive, and moving rows clears it. Size rather than rows is the trigger because rows vary: twenty prose rows can run past 10,000 characters. Rows over 300 characters are counted only inside that warning, so the row guidance never fires on its own. No other file is warned about: a long table in a file loaded only on demand costs nothing until it is needed.
+
 Two things that follow, and are easy to get wrong:
-- **20 rows is a threshold for permission, not an instruction.** Nothing warns at 20, and nothing should — a file sitting at 30 rows is not in violation of anything.
+- **Outside the size trigger, 20 rows is a threshold for permission, not an instruction.** Nothing warns at 20 — a file sitting at 30 short rows is not in violation of anything.
 - **The live table then starts mid-sequence**, at 1.15 rather than 1.0. That is correct, and the start-at-1.0 check already tolerates it: it warns only on a first row *below* 1.0.
 
 ---
@@ -282,3 +284,4 @@ This matters most at the moment content leaves the repo. An extract, a shared su
 | Version | Date | Summary |
 |---|---|---|
 | 1.0 | 2026-10-20 | Initial version. |
+| 1.1 | 2026-10-27 | §2: a size trigger and one warning for the Version History of the files nearly every session loads, archival permitted until back under it, and rows kept under 300 characters. |
