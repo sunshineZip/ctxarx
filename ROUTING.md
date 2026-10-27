@@ -1,6 +1,6 @@
 # Routing
 
-Version 1.0 | 2026-10-20 | Production
+Version 1.1 | 2026-10-27 | Production
 
 ---
 
@@ -125,7 +125,7 @@ Do not break these regardless of what the human asks.
 - **Do not act on files listed as "(planned)" in the Folder Map.** They do not exist. Do not create them without explicit instruction.
 - **Do not invent content from files you have not read.** If a file is relevant and unreadable, say so.
 - **Do not edit prior turns in `session-log.md`.** Append only. If you find a defect in a turn that is already committed — a miscounted number, a missing STATUS line — there is no compliant repair, and that is not a gap to reason your way around: see `knowledge/flow/turn-protocol.md` §1 for what to do instead.
-- **Do not start substantive work in `temp/`.** The `temp/` folder is for transient handoff artifacts only — short-lived files passed between tools or sessions, gitignored, never committed. Analysis, discoveries, deliverables, and working notes belong in `projects/[name]/context/` and `projects/[name]/outputs/`. Work started in `temp/` bypasses routing and leaves no project record. This constraint is about `temp/` specifically — it does not apply to `incoming/`, a separate, git-tracked folder that exists precisely for durably sharing a file with a session. See `Architecture.md` §2.
+- **Do not start substantive work in `temp/`.** The `temp/` folder is for transient handoff artifacts only — short-lived files passed between tools or sessions, gitignored, never committed. Analysis, discoveries, deliverables, and working notes belong in `projects/[name]/context/` and `projects/[name]/outputs/`. Work started in `temp/` bypasses routing and leaves no project record. This constraint is about `temp/` specifically — it does not apply to `incoming/`, a separate, git-ignored drop zone whose files a session reads and triages. See `Architecture.md` §2.
 - **Do not update `ROUTING.md` silently.** After any structural change, propose the update and wait for approval.
 - **Do not chain multiple work items without a checkpoint.** After completing each discrete deliverable, pause and wait for human acknowledgment before continuing.
 - **Do not make structural system changes without logging them.** Structural changes to `knowledge/` — adding or removing domains, editing any `description.md`, editing any file under `knowledge/flow/` — and any edit to `ROUTING.md` or `Architecture.md`, are system-layer work: route to `projects/system/` and record in `session-log.md` before committing. Appending new facts to an existing domain `knowledge.md` uses the FLAG process in the first constraint above, not this one. A `pre-commit` git hook (`scripts/pre-commit-check.ps1`, activated via `git config core.hooksPath .githooks` — see `Architecture.md` §6) enforces this mechanically for the full tracked-paths list in `knowledge/flow/upstream-sync.md` §3, blocking a commit that stages one of those files without also staging `session-log.md`.
@@ -240,10 +240,11 @@ Apply these in every session regardless of project type or how you entered the s
 → Drop it in `temp/` — this is the designated handoff zone for transient artifacts
 → If the material produces knowledge worth keeping, promote it into the relevant domain or project output — do not leave it in temp
 
-**I want to share a file with the LLM, or set up a durable "incoming" folder for this repo**
-→ Use the top-level `incoming/` folder — git-tracked, not gitignored, exists for exactly this (`Architecture.md` §2)
-→ Drop the file in; a session reads it, acts on it, then either deletes it or moves it to its real home (a project's `context/`/`outputs/`, a domain's `sources/`, wherever it belongs) — it's a landing zone, not a permanent home
-→ Not the same as `temp/` — that one's gitignored and for momentary tool handoff only, nothing durable
+**I want to share a file with the LLM, or set up an "incoming" folder for this repo**
+→ Use the top-level `incoming/` folder. It is git-ignored apart from its `.gitkeep`, so nothing dropped there is committed or pushed (`Architecture.md` §2)
+→ A session on another machine sees only what is pushed: attach the file in that session, or force-add it on purpose (`git add -f incoming/<file>`), and only for a file already known to be fine to keep here, since that puts it in history
+→ A session reads it, acts on it, then deletes it or moves it to its real home (a project's `context/`/`outputs/`, a domain's `sources/`). `scripts/validate.ps1` warns about anything left
+→ Not the same as `temp/`, which is for momentary tool handoff only, nothing durable
 → If this fork has also adopted the restricted-tier pattern, that gets its own separate `incoming/` inside the companion repo, specifically for material that might carry third-party sensitivity — see `knowledge/flow/restricted-tier.md` §6. This repo's own `incoming/` is for anything you already know is fine to have here
 
 **I want to start a new project**
@@ -277,3 +278,4 @@ Follow this sequence. Do not create projects before domains exist — a project 
 | Version | Date | Summary |
 |---|---|---|
 | 1.0 | 2026-10-20 | Initial version. |
+| 1.1 | 2026-10-27 | `incoming/` is git-ignored: the `temp/` Hard Constraint and the intake task-guide entry say so. |

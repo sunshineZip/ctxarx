@@ -70,3 +70,23 @@ Completed: Entry 1 verified and applied, except `ROUTING.md`.
 Next: The `ROUTING.md` wording for entry 1, once approved; then entry 2.
 Waiting for: The owner's approval of the `ROUTING.md` wording.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [HUMAN] — Turn 4 | 2026-10-27
+
+Approved the `ROUTING.md` wording for entry 1, and asked for the hooks' executable bit to be fixed before entry 2. Relayed a further finding from another fork: `Architecture.md` still tells a fork how to name itself. Forks' names should not be set by this repository.
+
+STATUS: CHECKPOINT
+
+---
+
+## [Claude] — Turn 5 | 2026-10-27
+
+**Entry 1, completed.** `ROUTING.md` (1.1): the `temp/` Hard Constraint calls `incoming/` a git-ignored drop zone, and the intake task-guide entry says nothing dropped there is committed, how to force-add a file deliberately, and that the validator warns about leftovers. The wording is the one shown to the owner in Turn 3's checkpoint. The fork's Standing Rule to check `incoming/` every session was not ported: the validator warning does the same job without adding to a file every session loads. `knowledge/flow/restricted-tier.md` §6 (1.2): the note added in Turn 3 moved to the end of its paragraph, where it no longer interrupts the explanation it follows.
+
+STATUS: CHECKPOINT
+Completed: Entry 1 fully applied.
+Next: The hooks' executable bit, then the naming finding, then entry 2.
+Waiting for: Nothing — proceeding as the owner directed.
+Push status: Pending — pushing to `main` immediately after this turn.
