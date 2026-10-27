@@ -90,3 +90,23 @@ Completed: Entry 1 fully applied.
 Next: The hooks' executable bit, then the naming finding, then entry 2.
 Waiting for: Nothing — proceeding as the owner directed.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [Claude] — Turn 6 | 2026-10-27
+
+**Hooks stored without the executable bit.** Found while committing Turn 3: git printed that the pre-commit, commit-msg and pre-push hooks were ignored because they are not executable. All three, and `.claude/hooks/session-start.sh`, were stored as `100644`. On Linux and macOS this leaves every git hook inert, and running the session-start hook the way Claude Code does fails with "Permission denied", so the automatic sync at session start never ran. `scripts/commit-push.ps1` runs its own checks either way, so the commits so far were still checked. The likely cause is that the single-commit rebuild was made where git records no file modes.
+
+**What changed.**
+- The four files are stored as `100755` (`git update-index --chmod=+x`).
+- `scripts/validate.ps1`: an error for any of the four stored without the bit, read from git's index so it reads the same on every platform. Tried by clearing the bit on one hook: the error names it and the fix.
+- `scripts/commit-sync-test.ps1`: the seed copy takes each file's executable bit from the source's index. Where git records no file modes, as on Windows, a copy would otherwise lose it, fail the new check and stop the test. Checked in a scratch repository with file modes off: the mode set this way survives a later `git add -A` and a clone. 16 of 16 pass under PowerShell 7; Windows PowerShell 5.1 is not available in this session.
+- `Architecture.md` §6, Script portability (1.2), and `knowledge/flow/convention-enforcement.md` §5 (1.1): the rule, and both new validator checks, including Turn 3's `incoming/` warning, which the map did not yet list.
+
+This commit is the first in this repository's new history to run through the hooks.
+
+STATUS: CHECKPOINT
+Completed: Hooks stored executable, with a check.
+Next: The naming finding, then entry 2.
+Waiting for: Nothing — proceeding as the owner directed.
+Push status: Pending — pushing to `main` immediately after this turn.

@@ -193,6 +193,17 @@ if ($isGitRepo) {
     if ($hooksPath -ne ".githooks") {
         Add-ValidationWarning "core.hooksPath is not set to '.githooks' in this clone -- the pre-commit, commit-msg and pre-push hooks are all inactive here. Run: git config core.hooksPath .githooks"
     }
+    # The executable bit, as git stores it. On Linux and macOS git skips a hook
+    # that is not executable, printing only a hint, and Claude Code cannot start
+    # the session-start hook at all. A commit made where file modes are not
+    # recorded (core.fileMode false, as on Windows) keeps whatever the index
+    # says, so the index is what is checked, and it reads the same everywhere.
+    foreach ($hookFile in @(".githooks/pre-commit", ".githooks/commit-msg", ".githooks/pre-push", ".claude/hooks/session-start.sh")) {
+        $staged = "$(& $gitExe -C $repoRoot ls-files -s -- $hookFile 2>$null)"
+        if ($staged -and $staged -notmatch '^100755 ') {
+            Add-ValidationError "'$hookFile' is stored without the executable bit, so it never runs on Linux or macOS. Run: git update-index --chmod=+x $hookFile"
+        }
+    }
 }
 
 # --- knowledge/flow/ ---

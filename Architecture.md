@@ -1,6 +1,6 @@
 # ctxarx — System Design
 
-Version 1.1 | 2026-10-27 | Production
+Version 1.2 | 2026-10-27 | Production
 
 ---
 
@@ -248,6 +248,7 @@ The scripts and hooks are expected to run from more than one environment — typ
 - **Scripts and hooks contain no non-ASCII characters.** Windows PowerShell 5.1 decodes a BOM-less `.ps1` using the ANSI codepage, which turns an em dash into something its tokenizer treats as a string delimiter — the file then fails to parse entirely. `scripts/validate.ps1` enforces this as an error. Where a script genuinely needs a non-ASCII character in a pattern, write it as an escape rather than a literal. A UTF-8 BOM fixes the parse too and was rejected deliberately: PowerShell 7 writes `-Encoding utf8` without a BOM, so one session on Linux strips it invisibly and the breakage returns on Windows only. Markdown is unaffected and keeps its typography — it is never parsed by PowerShell.
 - **Scripts locate `git` rather than assuming it is on `PATH`** — `PATH` first, then GitHub Desktop's bundled copy, then a standard Git for Windows install — and say so loudly when none is found. A script that proceeds without git does not fail cleanly; it reports confident, wrong results.
 - **The hooks resolve their interpreter** — `pwsh`, then `powershell.exe` — and fail with an explanation naming the deliberate `--no-verify` bypass, rather than exiting 127 on a machine that simply lacks PowerShell 7. Windows PowerShell also gets `-ExecutionPolicy Bypass` for that one process: its default policy on Windows client editions refuses every script, so without it the hooks would fail on every commit made from Git Bash, GitHub Desktop or an editor's git panel — anywhere that has not already set a bypass of its own.
+- **The hooks are stored executable.** On Linux and macOS git skips a hook without the executable bit, printing only a hint, and Claude Code cannot start `.claude/hooks/session-start.sh` at all. A commit made where git records no file modes (`core.fileMode` false, as on Windows) keeps whatever the index already holds, so a new hook file is added with `git update-index --chmod=+x <file>`. `scripts/validate.ps1` checks the stored mode of the three git hooks and the session-start hook as an error.
 
 `.gitattributes` pins `*.sh` and `.githooks/*` to LF for the same reason: line endings otherwise depend on each machine's untracked `core.autocrlf`, and a CRLF shebang makes a hook unrunnable on Linux.
 
@@ -287,3 +288,4 @@ An alternative, per-domain staleness dates with a session-start nudge, remains a
 |---|---|---|
 | 1.0 | 2026-10-20 | Initial version. |
 | 1.1 | 2026-10-27 | §2: `incoming/` is a git-ignored local drop zone, with why, how to force-add a file deliberately, and what the ignore rule leaves in history. |
+| 1.2 | 2026-10-27 | §6 Script portability: the hooks are stored executable, and the validator checks it. |

@@ -183,6 +183,13 @@ try {
     Copy-TrackedFiles $seed
     Invoke-Git $tmpRoot @('init', '-b', 'main', $seed) | Out-Null
     Set-Identity $seed
+    # Where file modes are not recorded, as on Windows, a copy loses the
+    # executable bit, which validate.ps1 checks on the hooks. Take it from the
+    # source's index instead.
+    Invoke-Git $seed @('add', '-A') | Out-Null
+    foreach ($entry in (& $gitExe -C $sourceRoot ls-files -s)) {
+        if ($entry -match '^100755 \S+ \d+\t(.+)$') { Invoke-Git $seed @('update-index', '--chmod=+x', '--', $Matches[1]) | Out-Null }
+    }
     Add-Commit $seed '' '' 'Start from a copy of the template'
     Invoke-Git $tmpRoot @('init', '--bare', '-b', 'main', $remotePath) | Out-Null
     Invoke-Git $seed @('remote', 'add', 'origin', $remotePath) | Out-Null

@@ -1,6 +1,6 @@
 # Convention Enforcement
 
-Version 1.0 | 2026-10-20 | Production
+Version 1.1 | 2026-10-27 | Production
 
 ---
 
@@ -138,6 +138,8 @@ These run but map to no rule in the convention documents. They are structural pr
 - Required root files, entry point, flow files and git hook scripts all exist.
 - `core.hooksPath` is actually set to `.githooks` in this clone — warning, because a fresh clone does not inherit it and the hooks are inert until it is.
 - Nothing under `scripts/` or `.githooks/` contains a non-ASCII character — error. Stated in `Architecture.md` §6 (Script portability) rather than in a convention document, because it is a property of executable files rather than of authored prose. A single em dash stops a `.ps1` parsing under Windows PowerShell 5.1, which takes the validator down with it: this is the one check whose failure disables every other check in this file, so it is an error rather than a warning. The rationale sits in full above the check itself in `scripts/validate.ps1`, on the assumption that whoever trips it will be reading the script, not this map.
+- The three git hooks and `.claude/hooks/session-start.sh` are stored with the executable bit — error. Stated in `Architecture.md` §6 (Script portability). Without it, git on Linux and macOS skips the hook with only a hint, and the session-start hook cannot run, so the layers they carry go quiet with nothing visibly wrong. It reads the mode from git's index, which is the same on every platform.
+- No file sits in `incoming/` other than its `.gitkeep` — warning. Stated in `Architecture.md` §2. It reads the folder itself, recursively, because the folder is git-ignored and git cannot see what is in it.
 - No header line or Version History row carries a date in the future — warning. The first check in this repo that compares a date against *today* rather than against another date in the repo. Both are permanent append-only records, so a wrong date written into one cannot be corrected cleanly afterwards.
 - No unchecked item in a project `TODO.md`, or in a domain's optional Open Items / Next Actions section, states a deadline that has already passed — warning. Deliberately narrow: most past dates in open items record when an item was *raised*, not a deadline, so an unscoped check is mostly noise. Requiring a deadline cue word and excluding dates that follow a recording verb leaves close to only the real ones. Its cue list is English and a fork working in another language will need to extend it.
 - Every domain has a description and a knowledge file.
@@ -166,3 +168,4 @@ Highest value first. Ranked by whether the rule is mechanically decidable, how b
 | Version | Date | Summary |
 |---|---|---|
 | 1.0 | 2026-10-20 | Initial version. |
+| 1.1 | 2026-10-27 | §5: the hooks' executable bit and files left in `incoming/` are checked. |
