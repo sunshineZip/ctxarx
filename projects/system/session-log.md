@@ -387,3 +387,23 @@ Completed: Entry 2 fully applied.
 Next: Entry 3, the scope of the ASCII check.
 Waiting for: Nothing; the owner asked for entry 3 to follow.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [Claude] — Turn 27 | 2026-10-28
+
+**Entry 3 — the ASCII check scanned every file under `scripts/`.** Verified: the check in `scripts/validate.ps1` walked every file under `scripts/` and `.githooks/`, though its rationale is that Windows PowerShell 5.1 decodes a BOM-less `.ps1` with the ANSI codepage. Reproduced: a scratch `.py` file under `scripts/` with a non-ASCII letter in a pattern failed validation with an error, as did the same letter in a scratch `.ps1`.
+
+**What changed.**
+- `scripts/validate.ps1`: the check scans only `.ps1`, `.psm1`, `.psd1` and `.sh` files and files without an extension (the git hooks), and says why above the check. Its heading and error message name PowerShell and shell scripts and the hooks.
+- `Architecture.md` §6 Script portability (1.4): the rule names PowerShell and shell scripts and the hooks, and says that other kinds of script a fork keeps under `scripts/`, such as Python, are not covered, and which files the check scans.
+- `knowledge/flow/convention-enforcement.md` §5 (1.3): the check's row says which files it scans and why others are not.
+- `TODO.md`: the open item on the rule's scope (`.claude/hooks/session-start.sh`) reflects the new wording and stays open as a judgement; the retrieval note's "new scripts follow the ASCII-only rule" now says PowerShell and shell scripts, with Python outside it.
+
+**Checked.** With the narrower scan, the scratch `.py` passes and the scratch `.ps1` still fails. Scratch `.sh`, `.psm1` and extensionless `.githooks/` files holding an em dash each still fail. With the scratch files removed, `scripts/validate.ps1` reports no issues.
+
+STATUS: CHECKPOINT
+Completed: Entry 3 applied.
+Next: Entry 4, the sync's tracked paths.
+Waiting for: The owner.
+Push status: Pending — pushing to `main` immediately after this turn.

@@ -1285,7 +1285,7 @@ if (Test-Path -LiteralPath $incomingPath) {
     }
 }
 
-# --- Scripts and hooks must contain no non-ASCII characters.
+# --- PowerShell and shell scripts, and the hooks, must contain no non-ASCII characters.
 #
 #     WHY THIS EXISTS, because it looks like pointless pedantry and is not:
 #
@@ -1307,18 +1307,24 @@ if (Test-Path -LiteralPath $incomingPath) {
 #     Markdown is deliberately not scanned. Prose keeps its em dashes and section signs;
 #     markdown is never parsed by PowerShell. Where a script genuinely needs a non-ASCII
 #     character in a pattern, write it as an escape (see the \u2014 turn-header regex
-#     above), not as a literal. ---
+#     above), not as a literal.
+#
+#     Only files that PowerShell or /bin/sh runs are scanned: .ps1, .psm1, .psd1, .sh,
+#     and files without an extension (the git hooks). A fork may keep other kinds of
+#     script under scripts/, such as Python, which nothing parses as PowerShell and
+#     which may genuinely need non-ASCII letters in its patterns. ---
 $asciiScanRoots = @((Join-Path $repoRoot "scripts"), (Join-Path $repoRoot ".githooks"))
+$asciiScanExtensions = @('.ps1', '.psm1', '.psd1', '.sh', '')
 foreach ($asciiScanRoot in $asciiScanRoots) {
     if (-not (Test-Path $asciiScanRoot)) { continue }
-    foreach ($scriptFile in (Get-ChildItem -Path $asciiScanRoot -File -Recurse)) {
+    foreach ($scriptFile in (Get-ChildItem -Path $asciiScanRoot -File -Recurse | Where-Object { $_.Extension -in $asciiScanExtensions })) {
         $scriptText = [System.Text.Encoding]::UTF8.GetString([System.IO.File]::ReadAllBytes($scriptFile.FullName))
         $nonAscii = [regex]::Match($scriptText, '[^\x00-\x7F]')
         if ($nonAscii.Success) {
             $lineNo = ($scriptText.Substring(0, $nonAscii.Index) -split "`n").Count
             $codePoint = "U+{0:X4}" -f [int]$nonAscii.Value[0]
             $relScriptPath = Get-RepoRelativePath -FullPath $scriptFile.FullName
-            Add-ValidationError "'$relScriptPath' line $lineNo contains the non-ASCII character $codePoint -- scripts and hooks must be pure ASCII or they fail to parse under Windows PowerShell 5.1 (see the rationale above this check in validate.ps1)"
+            Add-ValidationError "'$relScriptPath' line $lineNo contains the non-ASCII character $codePoint -- PowerShell and shell scripts, and the hooks, must be pure ASCII or they fail to parse under Windows PowerShell 5.1 (see the rationale above this check in validate.ps1)"
         }
     }
 }

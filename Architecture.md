@@ -1,6 +1,6 @@
 # ctxarx — System Design
 
-Version 1.3 | 2026-10-27 | Production
+Version 1.4 | 2026-10-28 | Production
 
 ---
 
@@ -245,7 +245,7 @@ A cloud environment is a machine too. It needs PowerShell and active hooks in ev
 
 The scripts and hooks are expected to run from more than one environment — typically a Linux container with PowerShell 7 alongside Windows machines that may have only the built-in Windows PowerShell 5.1. Three rules keep that true. Break all three at once and the validator, the session-start sync notice, the commit guard and the branch guard are all silently inert, while the session looks normal from the inside.
 
-- **Scripts and hooks contain no non-ASCII characters.** Windows PowerShell 5.1 decodes a BOM-less `.ps1` using the ANSI codepage, which turns an em dash into something its tokenizer treats as a string delimiter — the file then fails to parse entirely. `scripts/validate.ps1` enforces this as an error. Where a script genuinely needs a non-ASCII character in a pattern, write it as an escape rather than a literal. A UTF-8 BOM fixes the parse too and was rejected deliberately: PowerShell 7 writes `-Encoding utf8` without a BOM, so one session on Linux strips it invisibly and the breakage returns on Windows only. Markdown is unaffected and keeps its typography — it is never parsed by PowerShell.
+- **PowerShell and shell scripts, and the hooks, contain no non-ASCII characters.** Windows PowerShell 5.1 decodes a BOM-less `.ps1` using the ANSI codepage, which turns an em dash into something its tokenizer treats as a string delimiter — the file then fails to parse entirely. `scripts/validate.ps1` enforces this as an error. Where a script genuinely needs a non-ASCII character in a pattern, write it as an escape rather than a literal. A UTF-8 BOM fixes the parse too and was rejected deliberately: PowerShell 7 writes `-Encoding utf8` without a BOM, so one session on Linux strips it invisibly and the breakage returns on Windows only. Markdown is unaffected and keeps its typography — it is never parsed by PowerShell. So are other kinds of script a fork keeps under `scripts/`, such as Python, which may genuinely need non-ASCII letters in their patterns: the check scans only `.ps1`, `.psm1`, `.psd1` and `.sh` files and files without an extension, as the hooks are.
 - **Scripts locate `git` rather than assuming it is on `PATH`** — `PATH` first, then GitHub Desktop's bundled copy, then a standard Git for Windows install — and say so loudly when none is found. A script that proceeds without git does not fail cleanly; it reports confident, wrong results.
 - **The hooks resolve their interpreter** — `pwsh`, then `powershell.exe` — and fail with an explanation naming the deliberate `--no-verify` bypass, rather than exiting 127 on a machine that simply lacks PowerShell 7. Windows PowerShell also gets `-ExecutionPolicy Bypass` for that one process: its default policy on Windows client editions refuses every script, so without it the hooks would fail on every commit made from Git Bash, GitHub Desktop or an editor's git panel — anywhere that has not already set a bypass of its own.
 - **The hooks are stored executable.** On Linux and macOS git skips a hook without the executable bit, printing only a hint, and Claude Code cannot start `.claude/hooks/session-start.sh` at all. A commit made where git records no file modes (`core.fileMode` false, as on Windows) keeps whatever the index already holds, so a new hook file is added with `git update-index --chmod=+x <file>`. `scripts/validate.ps1` checks the stored mode of the three git hooks and the session-start hook as an error.
@@ -290,3 +290,4 @@ An alternative, per-domain staleness dates with a session-start nudge, remains a
 | 1.1 | 2026-10-27 | §2: `incoming/` is a git-ignored local drop zone, with why, how to force-add a file deliberately, and what the ignore rule leaves in history. |
 | 1.2 | 2026-10-27 | §6 Script portability: the hooks are stored executable, and the validator checks it. |
 | 1.3 | 2026-10-27 | §6 step 1: a fork's name is its owner's choice; the template no longer prescribes one. |
+| 1.4 | 2026-10-28 | §6 Script portability: the ASCII rule covers PowerShell and shell scripts and the hooks, not other kinds of script a fork keeps in `scripts/`. |
