@@ -5,9 +5,10 @@ param()
 # ROUTING.md, session-log.md, or anything else -- so decisions are never
 # made against a stale local checkout. Complements, and is distinct from,
 # the fetch/rebase-before-push logic already in commit-push.ps1
-# (knowledge/flow/git-collaboration.md section 2-3): that one catches staleness
-# right before a push, after work has already been done against whatever
-# was locally current; this one catches it before any work begins at all,
+# (knowledge/flow/git-collaboration.md sections 3-4, Fetch Before Every Push
+# and Integrating Remote Changes): that one catches staleness right before a
+# push, after work has already been done against whatever was locally
+# current; this one catches it before any work begins at all,
 # which is what actually prevents wasted effort and late-discovered
 # conflicts when jumping between environments (Claude Code web, VS Code +
 # Copilot, another session) that don't automatically share state.
@@ -339,7 +340,8 @@ if ($behindCount -gt 0 -and $hasLocalChanges) {
 
 if ($behindCount -gt 0 -and $aheadCount -gt 0) {
     Write-Host "sync-check: DIVERGED from origin/$branch -- $aheadCount local commit(s), $behindCount remote commit(s) not in either." -ForegroundColor Red
-    Write-Host "Do not push as-is. See knowledge/flow/git-collaboration.md section 3-4 for the rebase" -ForegroundColor Yellow
-    Write-Host "and append-only-safe resolution procedure before doing anything else here." -ForegroundColor Yellow
+    Write-Host "Do not push as-is. See knowledge/flow/git-collaboration.md sections 4-5" -ForegroundColor Yellow
+    Write-Host "(Integrating Remote Changes, Resolution by File Type) for the rebase and" -ForegroundColor Yellow
+    Write-Host "append-only-safe resolution procedure before doing anything else here." -ForegroundColor Yellow
     exit 0
 }

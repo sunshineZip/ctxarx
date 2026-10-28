@@ -304,7 +304,7 @@ if ($remoteBranchExists) {
                 Write-Host "Conflicted file(s):" -ForegroundColor Red
                 $conflicted | ForEach-Object { Write-Host "  - $_" -ForegroundColor Red }
                 Write-Host ""
-                Write-Host "See knowledge/flow/git-collaboration.md section 4 for how to resolve this by file type." -ForegroundColor Yellow
+                Write-Host "See knowledge/flow/git-collaboration.md section 5 (Resolution by File Type) for how to resolve this." -ForegroundColor Yellow
             } else {
                 Write-Host "REBASE FAILED for a reason other than a content conflict (no unmerged files" -ForegroundColor Red
                 Write-Host "found) -- aborted, nothing pushed. Working tree is back to a clean state." -ForegroundColor Red

@@ -340,3 +340,28 @@ Completed: The project-type vocabulary item closed.
 Next: Entry 2, the `git-collaboration.md` section citations.
 Waiting for: Nothing; the owner asked for entry 2 to follow.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [Claude] — Turn 24 | 2026-10-28
+
+**Entry 2 — wrong `git-collaboration.md` section citations.** Verified: the file has §2 Sync at Session Start, §3 Fetch Before Every Push, §4 Integrating Remote Changes and §5 Resolution by File Type. A search of the repository for every `git-collaboration` citation found six wrong, not the seven `TODO.md` counted; the other five citations (§7 three times, sections 4 and 5, section 5) are right.
+
+| Where | Cites | Content is in |
+|---|---|---|
+| `ROUTING.md` Step 1, a divergence | §3-4 | §4-5 |
+| `ROUTING.md` Quick Task Guide, diverged | §3-4 | §4-5 |
+| `ROUTING.md` Quick Task Guide, the fetch and rebase before a push (the fork's first reference) | §2-3 | §3-4 |
+| `scripts/sync-check.ps1` header (the fork's second reference) | 2-3 | 3-4 |
+| `scripts/sync-check.ps1` diverged message | 3-4 | 4-5 |
+| `scripts/commit-push.ps1` rebase-conflict message | 4 | 5 |
+
+**What changed.** The three script citations now give the right numbers with the section names, as the TODO item asked. Both scripts still parse and remain ASCII-only.
+
+**Not yet changed: `ROUTING.md`.** Its three citations are shown to the owner first, as `ROUTING.md` requires.
+
+STATUS: CHECKPOINT
+Completed: Entry 2's script citations corrected.
+Next: The `ROUTING.md` wording for entry 2, once approved.
+Waiting for: The owner's approval of the `ROUTING.md` wording.
+Push status: Pending — pushing to `main` immediately after this turn.
