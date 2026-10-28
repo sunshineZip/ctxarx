@@ -41,7 +41,7 @@ Each item below is enough to start from. They are system-layer work, logged in `
 - [ ] **`Architecture.md` §2's file tree is incomplete:** it lists 2 of the 14 scripts and omits `.githooks/`, `.claude/`, `.github/workflows/`, `.gitattributes` and `.branch-authorization`. Complete it, and consider a check against `git ls-files`.
 - [ ] **The example domain lacks the template's structure** (no `## Declarations`). Bring it up to `_template/`, or retire it now that `_template/` exists. *Judgement.*
 - [ ] **`repo-mixing.md` does not fully reflect the `Mixable into other forks` declaration:** §6, §11, §12 step 2 and §13 speak of a registry or of Working Constraints, and §2 cites a "copy `example-domain/`" step where the rest of the template says `_template/`.
-- [ ] **The project-type vocabulary disagrees.** `projects/_template/session-log.md` offers "Migration" and omits "Multi-phase delivery"; `project-types.md`'s summary table omits Operational, and its Index numbering is off by one from its sections.
+- [ ] **The project-type vocabulary disagrees.** `projects/_template/session-log.md` offers "Migration" and omits "Multi-phase delivery"; `project-types.md`'s Index numbering is off by one from its sections. The summary table's missing Operational row landed on 2026-10-28.
 - [ ] **Routing inputs are described twice, and the two descriptions disagree** (`Architecture.md` §4 and `knowledge/flow/routing-rules.md`). Keep one owner, and have the other point to it.
 
 **Rules and claims:**

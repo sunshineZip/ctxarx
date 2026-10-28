@@ -285,3 +285,33 @@ Completed: Entry 7 deferred; all seven entries handled.
 Next: The open items in `TODO.md`.
 Waiting for: The owner.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [HUMAN] — Turn 20 | 2026-10-28
+
+Relayed four further findings from the same fork, found during its first sync from this repository, for judgement: verified against this repository first, worked one at a time with a checkpoint after each, and logged here. Approved the plan shown in the session's first checkpoint, with its recommendations: commits use the owner's GitHub username and noreply address; entry 2 corrects every wrong `git-collaboration.md` citation, not only the two the fork named; entry 4 also adds the other tracked paths the open TODO item lists.
+
+STATUS: CHECKPOINT
+
+---
+
+## [Claude] — Turn 21 | 2026-10-28
+
+The session was launched on a harness-assigned branch; under `.branch-authorization` the work lands on `main`.
+
+**Baseline.** `scripts/validate.ps1`: no issues.
+
+**Entry 1 — the Project Types table had no Operational row.** Verified: `knowledge/flow/project-types.md` defines five types in §1 to §5, and the table that the file says is where the choice is made listed four, without Operational (§5). Nothing else in the file assumes four types: the Index lists all five templates.
+
+**What changed.**
+- `knowledge/flow/project-types.md` (1.1): an Operational row after General, in section order, with the typical use and execution model §5 describes.
+- `TODO.md`: the project-type vocabulary item keeps its two remaining parts, the type list in `projects/_template/session-log.md` and the Index numbering.
+
+**Checked.** `scripts/validate.ps1`: no issues.
+
+STATUS: CHECKPOINT
+Completed: Entry 1 applied.
+Next: Entry 2, the `git-collaboration.md` section citations.
+Waiting for: The owner.
+Push status: Pending — pushing to `main` immediately after this turn.

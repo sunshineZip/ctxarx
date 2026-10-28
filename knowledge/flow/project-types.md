@@ -1,6 +1,6 @@
 # Project Types
 
-Version 1.0 | 2026-10-20 | Production
+Version 1.1 | 2026-10-28 | Production
 
 ---
 
@@ -36,6 +36,7 @@ Defines the standard project types and their default phase templates. Use these 
 | Development | New feature or capability delivery | Iterative build-review-test loop |
 | Documentation | Knowledge capture, standards writing, domain authoring | Draft-review-approve-publish |
 | General | Incidents, operational support, ad-hoc analysis | Flexible routing with lightweight intake |
+| Operational | Recurring operational tasks, health checks, status reviews | Assess-execute-verify-archive loop |
 
 ---
 
@@ -129,3 +130,4 @@ Use for recurring operational tasks: health checks, maintenance verification, st
 | Version | Date | Summary |
 |---|---|---|
 | 1.0 | 2026-10-20 | Initial version. |
+| 1.1 | 2026-10-28 | The Project Types table lists the Operational type, as §5 defines it. |
