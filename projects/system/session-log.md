@@ -407,3 +407,31 @@ Completed: Entry 3 applied.
 Next: Entry 4, the sync's tracked paths.
 Waiting for: The owner.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [HUMAN] — Turn 28 | 2026-10-28
+
+Asked for the open item on the session-start hook's non-ASCII lines to be fixed in whichever way is judged best, then entry 4.
+
+STATUS: CHECKPOINT
+
+---
+
+## [Claude] — Turn 29 | 2026-10-28
+
+**The session-start hook and the ASCII rule.** Option taken: extend the check and fix the file, rather than narrow the rule. The rule now names PowerShell and shell scripts and the hooks; narrowing it to two folders would leave the one hook every Claude Code session runs as the only shell script it does not cover, and the fix is four characters of comment.
+
+**What changed.**
+- `.claude/hooks/session-start.sh`: four em dashes in comments written as `--`; it is now ASCII-only. Nothing else changed; it keeps its executable bit.
+- `scripts/validate.ps1`: the ASCII check scans `.claude/hooks/` as well as `scripts/` and `.githooks/`.
+- `Architecture.md` §6 Script portability (1.5) and `knowledge/flow/convention-enforcement.md` §5 (1.4): the folders the check scans.
+- `TODO.md`: the item is closed.
+
+**Checked.** `bash -n` passes on the hook, and running it prints the session-start notices and exits 0. A scratch `.sh` under `.claude/hooks/` holding an em dash fails validation; with it removed, `scripts/validate.ps1` reports no issues.
+
+STATUS: CHECKPOINT
+Completed: The non-ASCII scope item closed.
+Next: Entry 4, the sync's tracked paths.
+Waiting for: Nothing; the owner asked for entry 4 to follow.
+Push status: Pending — pushing to `main` immediately after this turn.

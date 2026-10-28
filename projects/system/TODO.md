@@ -57,7 +57,7 @@ Each item below is enough to start from. They are system-layer work, logged in `
 - [ ] **The reference-work registry trips the Index warning by construction** once it has two entries. Exempt it, as `description.md` is.
 - [ ] **A malformed turn header escapes every turn check.** Warn on any `## ` line in a session log that mentions `Turn <n>` but does not match the format.
 - [ ] **"Title matches filename" (`convention-enforcement.md`, gap 7) would only make noise:** `MarkdownConventions.md` §1 and the templates disagree about titles. Settle the rule first. *Judgement.*
-- [ ] **The non-ASCII rule is stated more broadly than its check:** `Architecture.md` §6 covers PowerShell and shell scripts and the hooks wherever they are, the check covers only `scripts/` and `.githooks/`, and `.claude/hooks/session-start.sh` has non-ASCII lines. Scope the rule, or extend the check and fix the file. (Since 2026-10-28 the rule and check leave other kinds of script, such as Python, alone.) *Judgement.*
+- [x] **The non-ASCII rule was stated more broadly than its check:** the check missed `.claude/hooks/`, and `.claude/hooks/session-start.sh` had non-ASCII lines. On 2026-10-28 the check was extended to `.claude/hooks/` and the file fixed.
 
 ### Decisions waiting on the owner
 

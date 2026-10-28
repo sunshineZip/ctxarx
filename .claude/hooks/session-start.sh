@@ -5,14 +5,14 @@ REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || true)"
 
 # PowerShell is only missing in Claude Code on the web / remote sessions.
 # Local VS Code + Copilot sessions run on Windows, where PowerShell is
-# already native — nothing to install there. Idempotent — skip if pwsh is
+# already native -- nothing to install there. Idempotent -- skip if pwsh is
 # already on PATH (e.g. a cached container).
 #
 # The install block below is an `if`, not an early `exit 0`, because the
 # session-start sync check (below) needs to run on every path through this
 # script, not just the one where PowerShell needs installing. An early exit
 # here would silently skip that sync on every local session and every cached
-# remote container — i.e. almost always.
+# remote container -- i.e. almost always.
 #
 # `|| true` on the install: a failed install must not abort this script
 # under `set -e`, because the hook-activation step below now depends on
@@ -59,11 +59,11 @@ else
   echo "session-start: commits will not be checked. See Architecture.md section 6." >&2
 fi
 
-# Sync local main with origin before any work begins — see
+# Sync local main with origin before any work begins -- see
 # scripts/sync-check.ps1 and ROUTING.md Step 1. Safe: only ever
 # fast-forwards, and only when there are no local uncommitted changes and
 # no local-only commits; anything else is reported, not acted on. This is
-# what actually closes the gap that motivated it — jumping between Claude
+# what actually closes the gap that motivated it -- jumping between Claude
 # Code web and VS Code + Copilot on the same fork, where the newly-started
 # side has no automatic way to know the other one already pushed.
 if [ -n "$REPO_ROOT" ] && [ -f "$REPO_ROOT/scripts/sync-check.ps1" ] && command -v pwsh >/dev/null 2>&1; then

@@ -1310,10 +1310,11 @@ if (Test-Path -LiteralPath $incomingPath) {
 #     above), not as a literal.
 #
 #     Only files that PowerShell or /bin/sh runs are scanned: .ps1, .psm1, .psd1, .sh,
-#     and files without an extension (the git hooks). A fork may keep other kinds of
-#     script under scripts/, such as Python, which nothing parses as PowerShell and
-#     which may genuinely need non-ASCII letters in its patterns. ---
-$asciiScanRoots = @((Join-Path $repoRoot "scripts"), (Join-Path $repoRoot ".githooks"))
+#     and files without an extension (the git hooks), under scripts/, .githooks/ and
+#     .claude/hooks/. A fork may keep other kinds of script under scripts/, such as
+#     Python, which nothing parses as PowerShell and which may genuinely need non-ASCII
+#     letters in its patterns. ---
+$asciiScanRoots = @((Join-Path $repoRoot "scripts"), (Join-Path $repoRoot ".githooks"), (Join-Path $repoRoot ".claude/hooks"))
 $asciiScanExtensions = @('.ps1', '.psm1', '.psd1', '.sh', '')
 foreach ($asciiScanRoot in $asciiScanRoots) {
     if (-not (Test-Path $asciiScanRoot)) { continue }
