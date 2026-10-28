@@ -1,6 +1,6 @@
 # Project Types
 
-Version 1.1 | 2026-10-28 | Production
+Version 1.2 | 2026-10-28 | Production
 
 ---
 
@@ -18,13 +18,14 @@ Defines the standard project types and their default phase templates. Use these 
 
 ## Index
 
-1. [Project Types](#project-types)
-2. [Multi-phase Delivery Template](#1-multi-phase-delivery-template)
-3. [Development Template](#2-development-template)
-4. [Documentation Template](#3-documentation-template)
-5. [General Template](#4-general-template)
-6. [Operational Template](#5-operational-template)
-7. [Version History](#version-history)
+- [Project Types](#project-types) — the summary table, where a type is chosen
+
+1. [Multi-phase Delivery Template](#1-multi-phase-delivery-template)
+2. [Development Template](#2-development-template)
+3. [Documentation Template](#3-documentation-template)
+4. [General Template](#4-general-template)
+5. [Operational Template](#5-operational-template)
+6. [Version History](#version-history)
 
 ---
 
@@ -131,3 +132,4 @@ Use for recurring operational tasks: health checks, maintenance verification, st
 |---|---|---|
 | 1.0 | 2026-10-20 | Initial version. |
 | 1.1 | 2026-10-28 | The Project Types table lists the Operational type, as §5 defines it. |
+| 1.2 | 2026-10-28 | Index numbers match the section numbers; the unnumbered summary table is listed first, without a number. |

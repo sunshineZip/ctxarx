@@ -315,3 +315,28 @@ Completed: Entry 1 applied.
 Next: Entry 2, the `git-collaboration.md` section citations.
 Waiting for: The owner.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [HUMAN] — Turn 22 | 2026-10-28
+
+Asked for the two remaining project-type defects to be fixed, then entry 2.
+
+STATUS: CHECKPOINT
+
+---
+
+## [Claude] — Turn 23 | 2026-10-28
+
+**The rest of the project-type vocabulary item.**
+- `projects/_template/session-log.md`: the project-type placeholder offers Multi-phase delivery in place of Migration, so its five types are the five `project-types.md` defines.
+- `knowledge/flow/project-types.md` (1.2): the Index numbers match the section numbers. The summary table's section, which has no number, is listed first as a bullet; the five templates are 1 to 5 and Version History 6, as in the other flow files. The sections keep their numbers, so citations such as §5 for the Operational Template still hold.
+- `TODO.md`: the item is closed.
+
+**Checked.** `scripts/validate.ps1`: no issues.
+
+STATUS: CHECKPOINT
+Completed: The project-type vocabulary item closed.
+Next: Entry 2, the `git-collaboration.md` section citations.
+Waiting for: Nothing; the owner asked for entry 2 to follow.
+Push status: Pending — pushing to `main` immediately after this turn.
