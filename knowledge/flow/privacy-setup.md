@@ -1,6 +1,6 @@
 # Privacy Check Setup
 
-Version 1.0 | 2026-10-20 | Production
+Version 1.1 | 2026-10-28 | Production
 
 ---
 
@@ -95,7 +95,7 @@ Run this after the fork's upstream sync (`knowledge/flow/upstream-sync.md`) has 
 
 **A fork whose last sync predates the check** meets three things in that sync:
 
-- **`.gitattributes` is not a tracked path** (`upstream-sync.md` §3), so a sync does not bring it, yet the hooks need its two LF lines, `*.sh text eol=lf` and `.githooks/* text eol=lf`. Take those. The template's `* text=auto` also renormalizes every text file the fork committed with CRLF, so take it only once `git add --renormalize .` in a scratch clone has shown what would change.
+- **`.gitattributes` is usually hand-fitted** (`upstream-sync.md` §3), and the hooks need its two LF lines, `*.sh text eol=lf` and `.githooks/* text eol=lf`. Take those. The template's `* text=auto` also renormalizes every text file the fork committed with CRLF, so take it only once `git add --renormalize .` in a scratch clone has shown what would change.
 - **`scripts/sync-check.ps1` reads the push authorization from `.branch-authorization`** (`Architecture.md` §6 step 11). A fork that records it elsewhere, such as in its own `ROUTING.md`, is told that no authorization exists. Create the file first, or keep the fork's own script and add only the new identity notice.
 - **Bring `.githooks/commit-msg` last.** It checks the very next commit, so it refuses commits until the fork's new rules, its identity and the scripts the hook calls are all in place.
 
@@ -134,3 +134,4 @@ While `TEMPLATE.md` exists, `scripts/template-content-check.ps1` also checks the
 | Version | Date | Summary |
 |---|---|---|
 | 1.0 | 2026-10-20 | Initial version. |
+| 1.1 | 2026-10-28 | §5: `.gitattributes` is a tracked path, hand-fitted, rather than one a sync never brings. |

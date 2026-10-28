@@ -108,7 +108,9 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 # --- System-layer tracked paths. Mirrors knowledge/flow/upstream-sync.md
-#     section 3's Tracked Paths list -- if that list changes, update this too. ---
+#     section 3's Tracked Paths list -- if that list changes, update this too.
+#     A Version History archive (<basename>-history.md) is tracked with its file;
+#     those under the folders listed here are covered by the folder's pattern. ---
 $systemLayerPatterns = @(
     '^ROUTING\.md$',
     '^CLAUDE\.md$',
@@ -118,11 +120,17 @@ $systemLayerPatterns = @(
     '^\.github/copilot-instructions\.md$',
     '^\.github/workflows/privacy-check\.yml$',
     '^knowledge/domains/authoring-guidelines\.md$',
+    '^knowledge/domains/_template/',
+    '^projects/_template/',
     '^knowledge/flow/',
     '^scripts/',
     '^\.claude/',
     '^\.githooks/',
-    '^\.gitignore$'
+    '^\.gitignore$',
+    '^\.gitattributes$',
+    '^(ROUTING|CLAUDE|Architecture|MarkdownConventions|README)-history\.md$',
+    '^\.github/copilot-instructions-history\.md$',
+    '^knowledge/domains/authoring-guidelines-history\.md$'
 )
 
 $sessionLogPath = "projects/system/session-log.md"

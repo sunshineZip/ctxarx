@@ -1,6 +1,6 @@
 # Upstream Template Sync
 
-Version 1.4 | 2026-10-27 | Production
+Version 1.5 | 2026-10-28 | Production
 
 ---
 
@@ -85,16 +85,20 @@ Only these paths count as template content. A sync — check or apply — never 
 - `.github/copilot-instructions.md`
 - `.github/workflows/privacy-check.yml` — the GitHub Action running the git metadata checks; it reads a fork's term list from the repository secret `PRIVACY_TERMS`, and once there are terms it needs the secret `PRIVACY_HMAC_KEY` and fails without it. **The first sync that brings in the privacy check** is finished by `knowledge/flow/privacy-setup.md` §5, in the fork
 - `knowledge/domains/authoring-guidelines.md`
+- `knowledge/domains/_template/*` — the skeleton a new domain is copied from
+- `projects/_template/*` — the skeleton a new project is copied from
 - `knowledge/flow/*`
 - `scripts/*`
 - `.claude/*`
 - `.githooks/*`
 - `.gitignore` — usually hand-fitted, since a fork adds its own lines. **The sync that brings in the `incoming/` ignore rule** (`Architecture.md` §2) is preceded by triaging every file in the fork's own `incoming/`: the rule hides new files from git but leaves already-tracked ones tracked, and leaves their history in place
+- `.gitattributes` — the line-ending rules; the hooks need its two LF lines. Usually hand-fitted, like `.gitignore`. **The first sync that brings it** follows `knowledge/flow/privacy-setup.md` §5, since its `* text=auto` renormalizes every text file a fork committed with CRLF
+- `<basename>-history.md` beside any file above — the Version History rows archived out of it (`MarkdownConventions.md` §2). It travels with its file: a live table synced without its archive loses the rows moved there
 
 **Never touched by a sync** (fork-owned content):
 - `TEMPLATE.md` (marks the template itself; a fork deletes it when it is created, and a sync must never bring it back, or the template's no-personal-content rule would apply in the fork)
 - `.privacy/*` (a fork's own committed term list, if it keeps one there rather than outside every repository as `Architecture.md` §6 recommends; the template ships only an empty list, so that it stays free of any owner's terms)
-- `knowledge/domains/[name]/*` (every domain's own knowledge)
+- `knowledge/domains/[name]/*` except `_template` (every domain's own knowledge)
 - `knowledge/domains/index.md` (the fork's own domain registry)
 - `projects/[name]/*` except `_template` (every project's own work)
 - `library/*` (the fork's own reference-work registry and files)
@@ -120,6 +124,7 @@ Read-only. Produces a report; changes nothing. It compares contents, so it works
    | New upstream | in U, not in B or F | Add the file |
    | Removed upstream | in B and F, not in U | Ask the human: remove it, or keep it as the fork's own |
    | New to the fork | in F, not in B or U | None |
+   | Newly tracked | in F and U, not in B, F ≠ U | Hand-fit, as for both sides: the path became tracked after the baseline was recorded, so which side changed it is unknown |
 
    With no baseline, B is unknown, so every path where F ≠ U counts as **both sides** (§2, the first sync from a new upstream).
 4. For each path that needs action, read the rationale in the upstream's own `projects/system/session-log.md`: the turns dated after the fork's last synced date. That log is the source of intent; this file does not duplicate it. If the upstream's history is continuous and still holds the `Last synced commit`, listing the commits since it is a quick way to find the same turns, but the classification above is what decides.
@@ -132,7 +137,7 @@ Read-only. Produces a report; changes nothing. It compares contents, so it works
 Only after a human has reviewed the check's findings and said to proceed. This is system-layer work — Plan-first rule applies, same as any other structural change.
 
 1. **Upstream only:** take the upstream's file as it is. The fork's copy is unchanged since the baseline, so nothing of the fork's is lost.
-2. **Both sides:** hand-fit the same conceptual change into the fork's actual current text — do not overwrite fork-specific content to force a clean apply. Where the upstream still holds the baseline blob (`git cat-file -p <B>` in the clone, or the GitHub blob API), diff it against the upstream's current file to see exactly what changed. After a rebuild it may not, so compare the fork's file with the upstream's directly and read the intent from step 4 of §4.
+2. **Both sides, and newly tracked:** hand-fit the same conceptual change into the fork's actual current text — do not overwrite fork-specific content to force a clean apply. Where the upstream still holds the baseline blob (`git cat-file -p <B>` in the clone, or the GitHub blob API), diff it against the upstream's current file to see exactly what changed. After a rebuild it may not, so compare the fork's file with the upstream's directly and read the intent from step 4 of §4.
 3. **New upstream:** add the file. **Removed upstream:** do what the human decided.
 4. Enumerate the fork's real folders (`knowledge/domains/*`, `projects/*`) programmatically when a change needs retrofitting across many files, rather than relying on memory of what exists — the fork has very likely grown since it was last checked.
 5. Run `scripts/validate.ps1` locally against the modified state before pushing.
@@ -227,3 +232,4 @@ Don't re-relay an entry still marked `Relayed` without checking with the human f
 | 1.2 | 2026-10-27 | §2, §4, §5: the sync compares contents against a per-file baseline of blob hashes that survives a rewritten or rebuilt upstream, with a classification for every tracked file and the first sync from a new upstream defined. |
 | 1.3 | 2026-10-27 | §7: a `Landed` status cites the path and section where the fix lives, which survive a rewrite, with a commit or turn optional. |
 | 1.4 | 2026-10-27 | §5: how a fork marks an upstream mechanism it has not adopted as inert, and how a sync treats the collapsed section. |
+| 1.5 | 2026-10-28 | §3: the domain and project templates, `.gitattributes` and the Version History archives of tracked files are tracked paths; §4, §5: a newly tracked path a fork already holds is hand-fitted. |

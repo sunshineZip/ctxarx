@@ -16,10 +16,11 @@
 # (knowledge/flow/upstream-sync.md section 3), copied from the working tree so
 # that uncommitted changes to the scripts are what gets tested, plus a minimal
 # domain registry, system project and test domain that it writes itself. No
-# domain, project or library file of the repository is copied, so nothing of a
-# fork's own record leaves it. Errors the copied system files already carry, as a
-# fork's own validator may report, are listed and tolerated: commit-push.ps1
-# refuses only the errors a push adds, and the cases rely on exactly that.
+# domain, project or library file of the repository is copied, other than the
+# domain and project templates, so nothing of a fork's own record leaves it.
+# Errors the copied system files already carry, as a fork's own validator may
+# report, are listed and tolerated: commit-push.ps1 refuses only the errors a
+# push adds, and the cases rely on exactly that.
 #
 # git's global and system config are switched off for the whole run, and the privacy
 # check gets no key and no terms, so the owner's own setup is never read. The
@@ -159,12 +160,14 @@ function Test-RemoteAt([string]$Expected, [string]$What) {
 }
 
 # The system-layer paths a sync carries, as in knowledge/flow/upstream-sync.md
-# section 3, plus .gitattributes, which keeps the hooks' line endings.
+# section 3, including .gitattributes, which keeps the hooks' line endings.
 $fixturePatterns = @(
     '^ROUTING\.md$', '^CLAUDE\.md$', '^Architecture\.md$', '^MarkdownConventions\.md$', '^README\.md$',
     '^\.github/copilot-instructions\.md$', '^\.github/workflows/privacy-check\.yml$',
-    '^knowledge/domains/authoring-guidelines\.md$', '^knowledge/flow/', '^scripts/',
-    '^\.claude/', '^\.githooks/', '^\.gitignore$', '^\.gitattributes$'
+    '^knowledge/domains/authoring-guidelines\.md$', '^knowledge/domains/_template/', '^projects/_template/',
+    '^knowledge/flow/', '^scripts/', '^\.claude/', '^\.githooks/', '^\.gitignore$', '^\.gitattributes$',
+    '^(ROUTING|CLAUDE|Architecture|MarkdownConventions|README)-history\.md$',
+    '^\.github/copilot-instructions-history\.md$', '^knowledge/domains/authoring-guidelines-history\.md$'
 )
 
 # A markdown file with the standard header and a Version History, which is all

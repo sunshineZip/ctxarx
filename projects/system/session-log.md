@@ -435,3 +435,26 @@ Completed: The non-ASCII scope item closed.
 Next: Entry 4, the sync's tracked paths.
 Waiting for: Nothing; the owner asked for entry 4 to follow.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [Claude] — Turn 30 | 2026-10-28
+
+**Entry 4 — the domain template never reached a fork.** Verified against `knowledge/flow/upstream-sync.md` §3, read in full: the Tracked list named neither `knowledge/domains/_template/` nor `projects/_template/`, and the "never touched" list caught the domain template under `knowledge/domains/[name]/*`, with no carve-out like the projects line's. The projects template was in neither list, so it never synced either; both are skeletons the template maintains for every fork, so both belong in the Tracked list. Comparing §3 with `git ls-files` also confirmed the rest of the open TODO item: `.gitattributes` was untracked, though the hooks need its LF lines, and a `<basename>-history.md` archive of a tracked root file was untracked, so a synced live table would lose the rows moved out of it. `.gitignore` had been added on 2026-10-27.
+
+**What changed.**
+- `knowledge/flow/upstream-sync.md` (1.5): §3 tracks `knowledge/domains/_template/*`, `projects/_template/*`, `.gitattributes` (usually hand-fitted; the first sync that brings it follows `privacy-setup.md` §5, since `* text=auto` renormalizes a fork's CRLF files) and the `<basename>-history.md` archive beside any tracked file; the domains "never touched" line reads `knowledge/domains/[name]/*` except `_template`. §4 gains a "Newly tracked" kind, for a path in the fork and the upstream but not the baseline, which no row covered and which every existing fork meets at its next sync; §5 hand-fits it, as for both sides.
+- `knowledge/flow/privacy-setup.md` §5 (1.1): `.gitattributes` is described as hand-fitted, not as a path a sync never brings; its advice on `* text=auto` stays.
+- `scripts/pre-commit-check.ps1`: the system-layer list matches §3, with the root-level archives named and a note that archives under listed folders are covered by the folder.
+- `scripts/commit-sync-test.ps1`: the fixture's paths match §3, and its header says the two templates are the only domain or project files copied.
+- `TODO.md`: the tracked-paths item is closed.
+
+**Not changed, noted for the owner:** `.branch-authorization` and `incoming/.gitkeep` are in neither list. Unlisted paths are untouched by a sync, so nothing breaks; `.branch-authorization` is a fork's own consent and could be named under "never touched" for clarity.
+
+**Checked.** The pre-commit hook blocks a staged change to `projects/_template/TODO.md`, to `knowledge/domains/_template/knowledge.md` and to a new `ROUTING-history.md` without the session log, and passes one to `projects/example-project/TODO.md`. `scripts/commit-sync-test.ps1`: 16 of 16 pass, with the templates in the fixture. `scripts/validate.ps1`: no issues. All edited scripts are ASCII-only.
+
+STATUS: CHECKPOINT
+Completed: Entry 4 applied; all four relayed entries handled.
+Next: The status update for the relaying fork.
+Waiting for: The owner.
+Push status: Pending — pushing to `main` immediately after this turn.
