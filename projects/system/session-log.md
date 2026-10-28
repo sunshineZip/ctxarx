@@ -365,3 +365,25 @@ Completed: Entry 2's script citations corrected.
 Next: The `ROUTING.md` wording for entry 2, once approved.
 Waiting for: The owner's approval of the `ROUTING.md` wording.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [HUMAN] — Turn 25 | 2026-10-28
+
+Approved the `ROUTING.md` wording for entry 2, then entry 3.
+
+STATUS: CHECKPOINT
+
+---
+
+## [Claude] — Turn 26 | 2026-10-28
+
+**Entry 2, completed.** `ROUTING.md` (1.2): Step 1 and the Quick Task Guide's diverged line cite `git-collaboration.md` §4-5 (Integrating Remote Changes, Resolution by File Type); the line on the fetch and rebase before a push cites §3-4 (Fetch Before Every Push and Integrating Remote Changes). The wording is the one shown to the owner in Turn 24's checkpoint. `TODO.md`: the citations item is closed.
+
+**Checked.** `scripts/validate.ps1`: no issues. No wrong `git-collaboration` citation remains in the repository.
+
+STATUS: CHECKPOINT
+Completed: Entry 2 fully applied.
+Next: Entry 3, the scope of the ASCII check.
+Waiting for: Nothing; the owner asked for entry 3 to follow.
+Push status: Pending — pushing to `main` immediately after this turn.

@@ -1,6 +1,6 @@
 # Routing
 
-Version 1.1 | 2026-10-27 | Production
+Version 1.2 | 2026-10-28 | Production
 
 ---
 
@@ -34,7 +34,7 @@ Do not emit STATUS signals or append to `session-log.md` unless explicitly asked
 
 ### Step 1 — Sync, then load
 
-Before loading or trusting the content of any file in this repo: if this session has shell/git access and hasn't already run it this session, run `scripts/sync-check.ps1`. It fetches and — only when safe (no local uncommitted changes, no local-only commits) — fast-forwards this checkout to match `origin`, so nothing below is read from a stale copy. Claude Code sessions get this automatically via `.claude/hooks/session-start.sh`; other setups (VS Code + Copilot, or any environment without an automatic session-start hook) need to run it as their own first action, since nothing here can force that mechanically outside Claude Code. If the script reports a divergence, stop and follow `knowledge/flow/git-collaboration.md` §3-4 before doing anything else.
+Before loading or trusting the content of any file in this repo: if this session has shell/git access and hasn't already run it this session, run `scripts/sync-check.ps1`. It fetches and — only when safe (no local uncommitted changes, no local-only commits) — fast-forwards this checkout to match `origin`, so nothing below is read from a stale copy. Claude Code sessions get this automatically via `.claude/hooks/session-start.sh`; other setups (VS Code + Copilot, or any environment without an automatic session-start hook) need to run it as their own first action, since nothing here can force that mechanically outside Claude Code. If the script reports a divergence, stop and follow `knowledge/flow/git-collaboration.md` §4-5 (Integrating Remote Changes, Resolution by File Type) before doing anything else.
 
 Then load:
 
@@ -188,8 +188,8 @@ Apply these in every session regardless of project type or how you entered the s
 **`scripts/sync-check.ps1` reported I'm behind, diverged, or couldn't fast-forward**
 → Behind, clean working tree: it already fast-forwarded you automatically — nothing to do
 → Behind, with uncommitted local changes: commit or stash first, then re-run it, before trusting anything you've already read this session
-→ Diverged (both ahead and behind): stop — see `knowledge/flow/git-collaboration.md` §3-4 for the rebase and append-only-safe resolution procedure before editing anything, especially `session-log.md`
-→ This is a session-*start* check, distinct from the fetch/rebase `commit-push.ps1` already does right before every push (`git-collaboration.md` §2-3) — both matter, they catch staleness at different points
+→ Diverged (both ahead and behind): stop — see `knowledge/flow/git-collaboration.md` §4-5 (Integrating Remote Changes, Resolution by File Type) for the rebase and append-only-safe resolution procedure before editing anything, especially `session-log.md`
+→ This is a session-*start* check, distinct from the fetch/rebase `commit-push.ps1` already does right before every push (`git-collaboration.md` §3-4, Fetch Before Every Push and Integrating Remote Changes) — both matter, they catch staleness at different points
 
 **My push was blocked because I'm not pushing to `main`**
 → That's `scripts/pre-push-check.ps1` doing its job — this repo's default is `main`, not a feature branch, even if that's not your usual habit
@@ -279,3 +279,4 @@ Follow this sequence. Do not create projects before domains exist — a project 
 |---|---|---|
 | 1.0 | 2026-10-20 | Initial version. |
 | 1.1 | 2026-10-27 | `incoming/` is git-ignored: the `temp/` Hard Constraint and the intake task-guide entry say so. |
+| 1.2 | 2026-10-28 | Step 1 and two sync-check task-guide lines cite the right `git-collaboration.md` sections, with their names. |

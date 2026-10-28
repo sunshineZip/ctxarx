@@ -31,7 +31,7 @@ Each item below is enough to start from. They are system-layer work, logged in `
 
 **References:**
 
-- [ ] **Seven references cite section numbers that do not match `git-collaboration.md`:** `ROUTING.md` Step 1 and two task-guide lines for the sync check, `scripts/sync-check.ps1`'s header and its diverged message, and `scripts/commit-push.ps1`'s rebase-conflict message. They cite §2-3, §3-4 or §4, where the content is in §3-4, §4-5 and §5. Cite section names along with numbers.
+- [x] **Six references cited section numbers that did not match `git-collaboration.md`:** `ROUTING.md` Step 1 and two task-guide lines for the sync check, `scripts/sync-check.ps1`'s header and its diverged message, and `scripts/commit-push.ps1`'s rebase-conflict message. Corrected, with section names, on 2026-10-28.
 - [ ] **A Hard Constraint points at a "Folder Map" that does not exist** (`ROUTING.md`, "Do not act on files listed as '(planned)'"). Delete it, or point it at `Architecture.md` §2.
 - [ ] **Small reference defects:** `authoring-guidelines.md` cites "`ROUTING.md` §4", which is Step 4; `health-check.md` §3 says "§8's actual test" without naming `authoring-guidelines.md`.
 
