@@ -458,3 +458,32 @@ Completed: Entry 4 applied; all four relayed entries handled.
 Next: The status update for the relaying fork.
 Waiting for: The owner.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [HUMAN] — Turn 31 | 2026-11-02
+
+Relayed a proposal from a fork: profile routing, so a session can tell which person it is working with and adjust its register. After the assessment, decided to record it as deferred, yes in principle, and asked for the design to be logged as a blueprint other forks can borrow from meanwhile.
+
+STATUS: CHECKPOINT
+
+---
+
+## [Claude] — Turn 32 | 2026-11-02
+
+**Profile routing for several people: deferred, yes in principle.** Nothing ported. The finding holds: every rule names one owner, and neither `git-collaboration.md` nor `external-review.md` covers someone else using a session. Checking it against this repository found three points the proposal does not settle:
+- Adding registry rows without approval conflicts with the confidential-information Hard Constraint.
+- The approver flag cannot work as a gate when anyone may pick any profile.
+- The remote lock cannot apply to a template meant to be copied.
+
+**What changed.**
+- `projects/system/context/profile-routing-blueprint.md` (new, Draft): the design rewritten as a general case: the problem, its seven components, the design rules, where it meets this template's rules, what a port would ship and what stays fork-side, and what reopens it. It states that it is not a rule. It lives in the project layer, so an upstream sync does not carry it to forks; a fork reads it here.
+- `TODO.md`: a second Deferred findings item, pointing to the blueprint.
+
+**Checked.** `scripts/validate.ps1`: no issues. The new files contain no fork name, path or personal detail.
+
+STATUS: CHECKPOINT
+Completed: The proposal recorded as deferred, with its blueprint.
+Next: The status update for the relaying fork.
+Waiting for: The owner.
+Push status: Pending — pushing to `main` immediately after this turn.
