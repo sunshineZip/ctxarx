@@ -99,7 +99,7 @@ Relayed from a fork on 2026-12-14 and filed for the owner's judgement, none star
 A third relay of the day, separate from the findings awaiting judgement above; none of the four overlaps them. All four adopted by the owner (`session-log.md` Turn 37), applied one per turn with a checkpoint after each.
 
 - [x] **Step 2 matches every row that applies.** Done 2026-12-14 (Turn 38).
-- [ ] **Paired work across two repositories:** an optional section in `knowledge/flow/repo-mixing.md` beside home and guest, the routing-row pattern, and a pointer in Step 2's setup note.
+- [x] **Paired work across two repositories.** Done 2026-12-14 (Turn 43): `repo-mixing.md` §14 and a pointer in Step 2's setup note.
 - [ ] **Closing a session mid-project:** a new section in `knowledge/flow/turn-protocol.md` and a Quick Task Guide entry in `ROUTING.md`.
 - [ ] **Renaming:** a paragraph in `MarkdownConventions.md` §7 (Links and References): pointers take the new name, records keep the old.
 - [ ] **A status update for the fork**, per entry the `Landed` line, once all four are done.

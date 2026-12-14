@@ -648,3 +648,22 @@ Completed: Round 1.
 Next: Round 2, the validator checks.
 Waiting for: Nothing; round 2 is approved.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [Claude] — Turn 43 | 2026-12-14
+
+**Entry 2 — paired work across two forks**, adopted by the owner as an optional section (Turn 37). Verified first: `repo-mixing.md` described only home and guest, where a guest is read-only for the session; nothing covered a task done in two forks at once, and nothing gave a routing row for it a standard shape.
+
+**What changed.**
+- `knowledge/flow/repo-mixing.md` (1.1): a new §14, *Paired Work: One Task, Two Forks*. The human declares it, as a mix. Each fork governs its own writes and records them in its own session-log, and the stricter rule governs anything both are involved in. Content crossing between the two is still mixing, so §6–§9 apply unchanged. A matching Step 2 row in each fork names the other fork and what to load there, says which side owns what, has the session ask for the other fork to be attached when it is missing, and is mirrored in the other fork. §14 says why such a row is a routing instruction rather than the live cross-repo reference §8 forbids. §2 gains a signal row, §3 a pointer, and the Index the new section. Appended as §14 so that no section number other files cite changes; Version History is now §15.
+- `ROUTING.md` (1.5): one sentence in Step 2's setup note pointing to §14. The text was shown to the owner before it was written.
+- `projects/system/TODO.md`: this item done.
+
+**Concurrent sessions.** Turns 39–42 are another session's, pushed while this one worked; this relay continues at 43. Its Turn 42 change to `ROUTING.md` (when to write the session log; re-checking routing rows when a project's scope moves) touches neither the setup note nor §14.
+
+STATUS: CHECKPOINT
+Completed: Entry 2 applied.
+Next: Entry 3, closing a session mid-project.
+Waiting for: The owner.
+Push status: Pushed with this turn, to `main`.

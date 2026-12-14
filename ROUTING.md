@@ -1,6 +1,6 @@
 # Routing
 
-Version 1.4 | 2026-12-14 | Production
+Version 1.5 | 2026-12-14 | Production
 
 ---
 
@@ -54,7 +54,7 @@ Read the first message. Match every row that applies, and load the listed files 
 | A broad question about how this system works | General | `knowledge/flow/operating-principles.md` §1 only — no project files needed |
 | Intent cannot be determined | — | Ask one clarifying question. Do nothing else until answered. |
 
-> **Setup note:** Add one row per domain and one row per project as you build out your instance. Remove the example rows before going to production. When two rows can apply to the same request, give at least one a disambiguation clause saying which row owns what, and that the other applies too. The fallback rows (no match, intent unclear) apply only when no other row does. See `knowledge/domains/index.md` for the domain registry.
+> **Setup note:** Add one row per domain and one row per project as you build out your instance. Remove the example rows before going to production. When two rows can apply to the same request, give at least one a disambiguation clause saying which row owns what, and that the other applies too. The fallback rows (no match, intent unclear) apply only when no other row does. A row for work that lives in two of your forks at once names the other fork and what to load there, says which side owns what, and has the session ask for the other fork to be attached when it is not in the session (`knowledge/flow/repo-mixing.md` §14). See `knowledge/domains/index.md` for the domain registry.
 
 > **Retirement note:** When a project is retired (see Quick Task Guide), remove its row from this table — its files stay in `projects/[name]/` for history, but new requests should not be routed there by default. Re-add the row if the project is reactivated.
 
@@ -283,3 +283,4 @@ Follow this sequence. Do not create projects before domains exist — a project 
 | 1.2 | 2026-10-28 | Step 1 and two sync-check task-guide lines cite the right `git-collaboration.md` sections, with their names. |
 | 1.3 | 2026-12-14 | Step 2 matches every row that applies, not one; the setup note asks for disambiguation clauses where rows combine. |
 | 1.4 | 2026-12-14 | Route: when to write the session log, replacing "only when asked". Standing Rules: re-check a project's routing rows when its scope changes. |
+| 1.5 | 2026-12-14 | Step 2 setup note: a row for work in two forks at once follows `repo-mixing.md` §14, paired work. |

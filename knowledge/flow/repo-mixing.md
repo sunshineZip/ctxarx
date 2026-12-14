@@ -1,6 +1,6 @@
 # Repo Mixing
 
-Version 1.0 | 2026-10-20 | Production
+Version 1.1 | 2026-12-14 | Production
 
 ---
 
@@ -33,7 +33,8 @@ This is a different problem from the companion-repository pattern (`restricted-t
 11. [Naming Collisions](#11-naming-collisions)
 12. [Worked Example](#12-worked-example)
 13. [Setup Checklist](#13-setup-checklist)
-14. [Version History](#14-version-history)
+14. [Paired Work: One Task, Two Forks](#14-paired-work-one-task-two-forks)
+15. [Version History](#15-version-history)
 
 ---
 
@@ -53,6 +54,7 @@ That last problem is not hypothetical. A fork for a volunteer project may eventu
 | You occasionally want to paste a fact from one fork into another by hand, once in a while | Just do that. This document is for repeated, deliberate, in-session mixing, not a one-off copy-paste. |
 | You run multiple forks that are each too large to fold into the other as a knowledge domain (per `Architecture.md` §6 step 4's normal "copy `example-domain/`" path), and you want to combine them for specific sessions on demand | Adopt this. |
 | One of the forks you'd mix in holds content that would be a problem if it surfaced in the other fork's permanent record | Adopt this — §7's sensitivity gate is exactly for this case, and skipping this document is how that content ends up somewhere it shouldn't. |
+| Some work lives in two of your forks at once, and a session updates both | Adopt §14, paired work. It needs only §14 and, for anything that crosses between the two, §6–§9. |
 
 The volume/reach test: would content really need to move from one fork into another's durable knowledge or session-log more than once? If it's genuinely a single fact, restate it by hand and move on — you don't need a documented procedure for that. If it's a recurring need across sessions, this is the pattern.
 
@@ -65,6 +67,8 @@ Exactly one fork is **home** for a mixing session — it owns `ROUTING.md` Steps
 This is a direct generalization of the single-authority principle `restricted-tier.md` §11 already states for a companion repo ("routing/processing logic isn't itself sensitive content... centralizing routing costs nothing") — extended here from an asymmetric access-gated pairing to a symmetric one between peer forks. The reasoning is the same either way: two live `ROUTING.md` files claiming authority over one session is not a state this system's routing discipline has any way to resolve, so it must never be allowed to arise. Home/guest is declared, not inferred (§5) — a session does not get to decide for itself which fork is "in charge" based on which one the request seems more about.
 
 Home is a per-session choice, not a permanent designation. The same two forks can swap which is home from one session to the next, depending on which project the work actually lives in.
+
+Work that lives in two forks at once, rather than one fork drawing on another, is paired work (§14): each fork governs its own writes, and neither is a guest.
 
 ---
 
@@ -174,8 +178,34 @@ Nothing here required merging the two forks, moving the business fork's content 
 
 ---
 
-## 14. Version History
+## 14. Paired Work: One Task, Two Forks
+
+Everything above assumes one fork draws on another: home writes, guest is read. Some work is different. It lives in two of the same person's forks at once, and is done in both, for example when one fork holds a method and its tools while another holds the question and its findings, or one holds the facts about something physical while another holds what is built on them. A session doing such work writes to both forks. Neither is a guest, and treating one as a guest would leave half the work unrecorded.
+
+**Declaring it.** Paired work is declared by the human the same way as a mix (§5): which two forks, and what the work is. A routing row in either fork can make that declaration standing for one kind of task (below). Reachable is still not declared.
+
+**Each fork governs its own writes.** One routing authority per write, not per session:
+
+- A change to a fork follows that fork's own `ROUTING.md`, Hard Constraints and system-layer discipline: its branch default, its secret-handling pause, its logging rule.
+- Each fork's own `session-log.md` records the work done in that fork. Neither log records the other's changes; a turn may name the other fork's turn that did the matching work.
+- Where the two forks' rules differ, the stricter one governs anything both are involved in, such as text that will appear in both.
+
+**What still applies between them.** Content that crosses from one fork's files into the other's is mixing, and §6–§9 apply to it as to a guest: the export registry, the sensitivity gate, restate rather than link, and the mixing log. Paired work loosens none of them. It changes who writes where, not what may cross.
+
+**The routing-row pattern.** Each fork carries a Step 2 row for the paired task, and the two rows match:
+
+1. The row names the other fork and exactly what to load there (a project's `TODO.md` and the last turns of its `session-log.md`, or a domain's `description.md`). This is a routing instruction, read only when the other fork is present; it is not the durable cross-repo reference §8 forbids, which is a fact left as a pointer instead of being restated.
+2. It says which side owns what: for example, "the method and its tools live in the other fork; this fork owns the question and the findings."
+3. If the other fork is not in the session, the session says so and asks the human to attach it before doing anything beyond orienting. An agent environment that can attach a repository itself may request it. Without this line a session carries on with half the context and does not know it.
+4. A change to one fork's row is mirrored in the other's in the same session, or the gap is recorded in the other fork's TODO for the next session there.
+
+**When it ends.** When the paired task ends, both rows are removed or retired together, each under its own fork's rules.
+
+---
+
+## 15. Version History
 
 | Version | Date | Summary |
 |---|---|---|
 | 1.0 | 2026-10-20 | Initial version. |
+| 1.1 | 2026-12-14 | New §14, paired work: one task in two forks, each governing its own writes, with a matching routing-row pattern; §2 and §3 point to it. |
