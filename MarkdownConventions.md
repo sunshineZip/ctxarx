@@ -1,6 +1,6 @@
 # Markdown Conventions
 
-Version 1.3 | 2026-12-14 | Production
+Version 1.4 | 2026-12-14 | Production
 
 ---
 
@@ -238,6 +238,15 @@ Do not use `&#x20;`, `&nbsp;`, `&amp;`, or similar HTML entities. Use the litera
 - Do not use absolute paths for internal files — relative paths survive repo moves and forks.
 - A section reference (`§4`) names the file it points into, unless it points into the file it is written in: `` `turn-protocol.md` §4 ``. `scripts/validate.ps1` warns when one does not resolve to a numbered section, reading the file named in the 140 characters before it.
 
+### When something is renamed
+
+When a repository, folder, domain, project or file is renamed, its references fall into two kinds, and they are treated differently:
+
+- **Pointers take the new name.** A link, a path, a routing row, a load instruction, an Index entry: anything a reader follows to get somewhere.
+- **Records keep the old name.** Session-log turns, Version History rows, source manifests, provenance notes, finished work orders, dated captures: anything that says what happened, under the name it had then. Changing them would break the append-only rule for session logs and for Version History (§2), and make the record say something that was not true at the time.
+
+Search the whole repository for the old name, and sort each hit into one kind or the other. Name-only edits to the knowledge layer still need the human's approval; one request can cover all of them, rather than a flag per file. `scripts/validate.ps1` catches a broken relative link, but not a stale repository or folder name in prose, so the search is the check.
+
 ---
 
 ## 8. Validity and Confidence Signals
@@ -299,3 +308,4 @@ A project's `TODO.md` is a live task list, rewritten in place and exempt from Ve
 | 1.1 | 2026-10-27 | §2: a size trigger and one warning for the Version History of the files nearly every session loads, archival permitted until back under it, and rows kept under 300 characters. |
 | 1.2 | 2026-12-14 | New §10 Project TODO Discipline: one-line `Done` entries, and an open item's question is not narrowed without the human. Version History is now §11. |
 | 1.3 | 2026-12-14 | §10: open items are checkboxes and ticked ones move to `## Done`, with the group exception. §7: a section reference names its file. Both checked by the validator. |
+| 1.4 | 2026-12-14 | §7: when something is renamed, pointers take the new name and records keep the old. |

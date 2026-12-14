@@ -804,3 +804,19 @@ Completed: Entry 3 applied.
 Next: Entry 4, renaming, in `MarkdownConventions.md` §7.
 Waiting for: The owner.
 Push status: Pushed with this turn, to `main`.
+
+---
+
+## [Claude] — Turn 52 | 2026-12-14
+
+**Entry 4 — renaming**, adopted by the owner (Turn 37, the first of the two). Verified first: nothing in the repository said which references change when a repository, folder, domain, project or file is renamed; `MarkdownConventions.md` §7 covered link form and section references only.
+
+**What changed.**
+- `MarkdownConventions.md` (1.4), §7: a subsection, *When something is renamed*. Pointers (links, paths, routing rows, load instructions, Index entries) take the new name. Records (session-log turns, Version History rows, source manifests, provenance notes, finished work orders, dated captures) keep the old one, since changing them would break the append-only rules. Search the whole repository for the old name and sort each hit. Name-only edits to the knowledge layer still need the human's approval, and one request can cover all of them. The validator catches a broken relative link but not a stale name in prose.
+- `TODO.md`: this item done. All four relayed entries are applied; the status update for the fork remains.
+
+STATUS: CHECKPOINT
+Completed: Entry 4 applied; all four entries of the 2026-12-14 relay landed.
+Next: The status update for the relaying fork.
+Waiting for: The owner.
+Push status: Pushed with this turn, to `main`.
