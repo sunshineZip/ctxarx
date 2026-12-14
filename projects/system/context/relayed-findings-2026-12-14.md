@@ -1,6 +1,6 @@
 # Relayed Findings 2026-12-14
 
-Version 1.1 | 2026-12-14 | Draft
+Version 1.2 | 2026-12-14 | Draft
 
 ---
 
@@ -41,9 +41,9 @@ Each item is a proposal. Verify it against the current files before building any
 | § | Finding | Kind | Status |
 |---|---|---|---|
 | 1 | A factual "what did we decide?" question is not served by the routing path | Routing and conventions | Open |
-| 2 | Routing rows go stale when a project's scope moves, and nothing notices | Standing Rule; optional check | Open |
+| 2 | Routing rows go stale when a project's scope moves, and nothing notices | Standing Rule; optional check | Adopted 2026-12-14: `ROUTING.md` Standing Rules; the date marker not adopted |
 | 3 | Three validator checks that would have caught a large share of a fork's health-check findings | Validator | Open |
-| 4 | `ROUTING.md` discourages writing `session-log.md` while requiring a resuming session to read it | `ROUTING.md` wording | In progress: the `Next:` check in `turn-protocol.md` §4; the `ROUTING.md` wording awaits the owner |
+| 4 | `ROUTING.md` discourages writing `session-log.md` while requiring a resuming session to read it | `ROUTING.md` wording | Adopted 2026-12-14: `ROUTING.md` Route, `turn-protocol.md` §4 |
 | 5 | No convention keeps a project `TODO.md`'s `Done` section from growing into a narrative | Convention | Adopted 2026-12-14: `MarkdownConventions.md` §10, `projects/_template/TODO.md` |
 | 6 | An open question in a project's `TODO.md` can be silently narrowed into a settled premise | Convention and turn protocol | Adopted 2026-12-14: `MarkdownConventions.md` §10, `turn-protocol.md` §4 |
 | 7 | Executive Summaries and status tables fall behind their own sections | Authoring guideline | Adopted 2026-12-14: `authoring-guidelines.md` §3 |
@@ -252,3 +252,4 @@ The validator then accepts that break. It matches role, number and date, and onl
 |---|---|---|
 | 1.0 | 2026-12-14 | Initial version: eleven findings relayed from a fork, filed for judgement. |
 | 1.1 | 2026-12-14 | Status: §5–§8 adopted, §4 in progress. |
+| 1.2 | 2026-12-14 | Status: §2 and §4 adopted. |

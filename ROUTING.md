@@ -1,6 +1,6 @@
 # Routing
 
-Version 1.3 | 2026-12-14 | Production
+Version 1.4 | 2026-12-14 | Production
 
 ---
 
@@ -26,7 +26,7 @@ This is the primary entry point for all sessions regardless of how you arrived h
 
 This is a context architecture — a structured knowledge and routing system designed to work with any LLM or AI coding assistant. Knowledge domains provide deep, curated context for specific subject areas. A routing table ensures the right knowledge loads for every request. A human supervisor approves key decisions and provides input when work is blocked.
 
-Do not emit STATUS signals or append to `session-log.md` unless explicitly asked.
+**When to write the session log.** Append a turn when something durable happens: a decision is settled, a commitment or purchase is made, a risk opens or closes, a correction is issued against something already recorded, or a work item completes. Stay silent for questions answered, exploration, and turns that change nothing. A turn written to the log ends with its STATUS signal; outside the log, emit none. Step 3's resume path reads this log, so if a session ends with a trigger met and nothing appended, say so to the human, as with a pending push.
 
 **Context budget rule:** Load only what each step below specifies. Do not load additional files unless a specific gap forces it. When knowledge documents have a section index, load by section reference — not the whole file.
 
@@ -149,6 +149,7 @@ Apply these in every session regardless of project type or how you entered the s
 - **Commit and push, almost always.** Nearly every file change should be pushed. Run `.\scripts\commit-push.ps1 "brief description of what changed"` after each discrete increment of work, or at minimum after finishing a segment of work — use judgement on which cadence fits the session. Do not interrupt a tightly-coupled sequence of edits just to push mid-sequence, and do not stockpile many unrelated changes unpushed either. If more than one person may be pushing to this repo, follow `knowledge/flow/git-collaboration.md` — fetch before every push, not only after a rejection. This rule does not override the sensitive-content Hard Constraint above — resolve that first if what's about to be pushed might qualify.
 - **Never leave a push silently pending.** If you defer pushing until a segment finishes rather than after every increment, say so explicitly to the human before the turn ends — e.g. "changes are saved locally but not yet pushed." The human may end the session at any point; an unflagged pending push risks losing untracked work.
 - **Never leave a branch silently unmerged.** If any work is sitting on a non-`main` branch — whether you developed there deliberately or found yourself already on one — say so explicitly before ending any turn, the same way an unpushed change must be flagged: "there is unmerged work on `<branch>` that hasn't been landed on `main` yet." Noticing is not enough — the turn does not end clean until this is either landed on `main` or explicitly called out as still open.
+- **Re-check a project's routing rows when its scope changes.** A purchase, a withdrawal, a move from planning into execution or a retirement can leave its Step 2 row (and its `README.md` row, where a fork keeps one) accurate about a plan the project has left behind: the row reads well and sends a real request elsewhere or nowhere, and no check notices. In the same turn as such a change, re-read the rows. Test them by writing the sentence a future session would plausibly open with and tracing it through Step 2; that is how such rows have actually been found.
 
 ---
 
@@ -281,3 +282,4 @@ Follow this sequence. Do not create projects before domains exist — a project 
 | 1.1 | 2026-10-27 | `incoming/` is git-ignored: the `temp/` Hard Constraint and the intake task-guide entry say so. |
 | 1.2 | 2026-10-28 | Step 1 and two sync-check task-guide lines cite the right `git-collaboration.md` sections, with their names. |
 | 1.3 | 2026-12-14 | Step 2 matches every row that applies, not one; the setup note asks for disambiguation clauses where rows combine. |
+| 1.4 | 2026-12-14 | Route: when to write the session log, replacing "only when asked". Standing Rules: re-check a project's routing rows when its scope changes. |

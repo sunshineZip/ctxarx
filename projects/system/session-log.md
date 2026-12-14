@@ -628,3 +628,23 @@ Completed: Round 1 outside `ROUTING.md`.
 Next: The `ROUTING.md` wording for §2 and §4, once approved; then round 2.
 Waiting for: The owner: the wording, and the turn-number reuse.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [HUMAN] — Turn 41 | 2026-12-14
+
+Approved both `ROUTING.md` passages as shown in Turn 40's checkpoint, and round 2. On the committed reuse of Turns 37–38: leave the numbers as they are and acknowledge them once §11 is built in round 2.
+
+STATUS: CHECKPOINT
+
+---
+
+## [Claude] — Turn 42 | 2026-12-14
+
+**`ROUTING.md` 1.4, as approved:** the Route section's "do not append unless asked" line replaced by when to write the session log (§4); a Standing Rule to re-check a project's routing rows when its scope changes, with the trace-a-sentence test (§2). The old line appears nowhere else, entry points included. Round 1 is complete: §2 and §4–§8 adopted; §2's optional date marker not adopted.
+
+STATUS: CHECKPOINT
+Completed: Round 1.
+Next: Round 2, the validator checks.
+Waiting for: Nothing; round 2 is approved.
+Push status: Pending — pushing to `main` immediately after this turn.
