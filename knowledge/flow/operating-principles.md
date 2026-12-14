@@ -1,6 +1,6 @@
 # Operating Principles
 
-Version 1.1 | 2026-12-14 | Production
+Version 1.2 | 2026-12-14 | Production
 
 ---
 
@@ -39,6 +39,8 @@ For the domain registry: see [knowledge/domains/index.md](../domains/index.md).
 ## 2. Core Principles
 
 **Load before acting.** Do not act on assumptions or unread context. If a required file is missing, say so before proceeding.
+
+**Check that a found fact is still current before answering with it.** A decision found in a file may have been reopened or replaced since. Before giving it as the answer, check that the file holds the current record and not one it replaced; that the fact is marked decided, not a candidate; that no later session-log turn or commit reopens it; and that other mentions agree. If one fails, read the session log backwards from the turn that reopened it.
 
 **Deliverable-driven.** A turn is complete when it has produced a concrete output, not when it has thought about the problem. If you cannot produce output, signal `STATUS: BLOCKED`.
 
@@ -154,3 +156,4 @@ Same confirm-before-writing gate as above. Once confirmed, log it per `knowledge
 |---|---|---|
 | 1.0 | 2026-10-20 | Initial version. |
 | 1.1 | 2026-12-14 | §5: a knowledge flag carries a `Raised:` date and sits in the project's `TODO.md` until decided; the validator lists it and warns after 14 days. |
+| 1.2 | 2026-12-14 | §2: check that a found fact is still current before answering with it. |

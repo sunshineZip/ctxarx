@@ -700,3 +700,32 @@ Completed: Round 2.
 Next: Round 3, §1 parts (1), (2) and (4), with `ROUTING.md` wording shown first.
 Waiting for: The owner.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [HUMAN] — Turn 45 | 2026-12-14
+
+Approved the three passages for §1 shown at round 2's checkpoint, and round 3.
+
+STATUS: CHECKPOINT
+
+---
+
+## [Claude] — Turn 46 | 2026-12-14
+
+**Round 3: relayed finding §1, parts (1), (2) and (4) adopted as approved; (3), (5) and (6) deferred.**
+
+**What changed.**
+- `ROUTING.md` 1.6: Step 2's setup note, a project's row loads its `TODO.md`, with the session-log tail where resuming needs it; the example project's row loads its `TODO.md`; Step 3's Q&A row reads a project's `TODO.md` first for a question about its current state; the Quick Task Guide's new-project step says the row loads `TODO.md`.
+- `knowledge/flow/operating-principles.md` 1.2, §2: check that a found fact is still current before answering with it.
+- `TODO.md`: §1 ticked; the deferred parts as a Deferred findings item, with what would reopen them. `context/relayed-findings-2026-12-14.md` 1.4: every finding now decided.
+
+**Traced** "What did the example project decide about its scope?" against Step 2: it matches the example-project row, which now loads `projects/example-project/TODO.md`, and Step 3's Q&A row sends the session there before the log. Nothing else in the repository describes what a row loads.
+
+**Checked.** `scripts/validate.ps1`: one warning, from its own new check: every item in *Relayed findings awaiting judgement* is now ticked, so the group belongs under `## Done`. Moved in round 4.
+
+STATUS: CHECKPOINT
+Completed: Round 3.
+Next: Round 4: the finished group moved to `## Done`, and the status update for the relaying fork.
+Waiting for: The owner.
+Push status: Pending — pushing to `main` immediately after this turn.

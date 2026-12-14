@@ -1,6 +1,6 @@
 # Routing
 
-Version 1.5 | 2026-12-14 | Production
+Version 1.6 | 2026-12-14 | Production
 
 ---
 
@@ -49,12 +49,12 @@ Read the first message. Match every row that applies, and load the listed files 
 | If the request concerns... | Project | Also load |
 |---|---|---|
 | Changes to or questions about the context architecture itself — adding domains, modifying routing or protocols, structural improvements, or any work that changes how this system operates | System | `projects/system/TODO.md` |
-| [Describe the topic covered by example-domain here] | example-project | `knowledge/domains/example-domain/description.md` · `knowledge/domains/example-domain/knowledge.md` |
+| [Describe the topic covered by example-domain here] | example-project | `projects/example-project/TODO.md` · `knowledge/domains/example-domain/description.md` · `knowledge/domains/example-domain/knowledge.md` |
 | A task that does not match any row above | New Project | Ask: what should it be called, and what does done look like? Do not create files until answered. |
 | A broad question about how this system works | General | `knowledge/flow/operating-principles.md` §1 only — no project files needed |
 | Intent cannot be determined | — | Ask one clarifying question. Do nothing else until answered. |
 
-> **Setup note:** Add one row per domain and one row per project as you build out your instance. Remove the example rows before going to production. When two rows can apply to the same request, give at least one a disambiguation clause saying which row owns what, and that the other applies too. The fallback rows (no match, intent unclear) apply only when no other row does. A row for work that lives in two of your forks at once names the other fork and what to load there, says which side owns what, and has the session ask for the other fork to be attached when it is not in the session (`knowledge/flow/repo-mixing.md` §14). See `knowledge/domains/index.md` for the domain registry.
+> **Setup note:** Add one row per domain and one row per project as you build out your instance. A project's row loads its `TODO.md`, the project's current state; add `session-log.md` (last 3 turns) where resuming its work needs the recent history. Remove the example rows before going to production. When two rows can apply to the same request, give at least one a disambiguation clause saying which row owns what, and that the other applies too. The fallback rows (no match, intent unclear) apply only when no other row does. A row for work that lives in two of your forks at once names the other fork and what to load there, says which side owns what, and has the session ask for the other fork to be attached when it is not in the session (`knowledge/flow/repo-mixing.md` §14). See `knowledge/domains/index.md` for the domain registry.
 
 > **Retirement note:** When a project is retired (see Quick Task Guide), remove its row from this table — its files stay in `projects/[name]/` for history, but new requests should not be routed there by default. Re-add the row if the project is reactivated.
 
@@ -66,7 +66,7 @@ Before loading any more files or doing any work, identify what kind of request t
 
 | Request type | First response |
 |---|---|
-| **Q&A / factual question** | Answer it. No orientation needed. |
+| **Q&A / factual question** | Answer it. No orientation needed. For a question about a project's current state (what was decided, chosen, or is still open), read its `TODO.md` first; the session-log tail is for resuming work. |
 | **Resume in-progress work** | See below — orientation turn required. |
 | **New project or new scope** | Confirm routing and ask for scope if unclear. |
 | **Large or multi-step task** (requires reading more than 2 source files, or will produce changes to any repo file) | Present a phased plan before starting. See plan-first rule below. |
@@ -253,7 +253,7 @@ Apply these in every session regardless of project type or how you entered the s
 → Copy `projects/_template/` to `projects/[project-name]/`
 → Write Turn 1 in `projects/[project-name]/session-log.md` from the human's description — the human does not need to format or write this
 → Update `projects/[project-name]/TODO.md` with the goal and any open items
-→ Add a routing row in `ROUTING.md` Step 2
+→ Add a routing row in `ROUTING.md` Step 2 that loads the project's `TODO.md` (Step 2's setup note)
 → Confirm to the human in plain language that the project is open and ready
 
 **This is a fresh fork with no domains or projects yet — where do I start?**
@@ -284,3 +284,4 @@ Follow this sequence. Do not create projects before domains exist — a project 
 | 1.3 | 2026-12-14 | Step 2 matches every row that applies, not one; the setup note asks for disambiguation clauses where rows combine. |
 | 1.4 | 2026-12-14 | Route: when to write the session log, replacing "only when asked". Standing Rules: re-check a project's routing rows when its scope changes. |
 | 1.5 | 2026-12-14 | Step 2 setup note: a row for work in two forks at once follows `repo-mixing.md` §14, paired work. |
+| 1.6 | 2026-12-14 | Step 2: a project's row loads its `TODO.md`, as the example row now does. Step 3: a question about a project's current state reads its `TODO.md` first. |

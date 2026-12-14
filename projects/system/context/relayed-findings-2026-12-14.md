@@ -1,6 +1,6 @@
 # Relayed Findings 2026-12-14
 
-Version 1.3 | 2026-12-14 | Draft
+Version 1.4 | 2026-12-14 | Draft
 
 ---
 
@@ -40,7 +40,7 @@ Each item is a proposal. Verify it against the current files before building any
 
 | § | Finding | Kind | Status |
 |---|---|---|---|
-| 1 | A factual "what did we decide?" question is not served by the routing path | Routing and conventions | Open |
+| 1 | A factual "what did we decide?" question is not served by the routing path | Routing and conventions | Parts (1), (2), (4) adopted 2026-12-14: `ROUTING.md` Steps 2–3, `operating-principles.md` §2; (3), (5), (6) deferred |
 | 2 | Routing rows go stale when a project's scope moves, and nothing notices | Standing Rule; optional check | Adopted 2026-12-14: `ROUTING.md` Standing Rules; the date marker not adopted |
 | 3 | Three validator checks that would have caught a large share of a fork's health-check findings | Validator | Adopted 2026-12-14: `scripts/validate.ps1`, `MarkdownConventions.md` §7 and §10 |
 | 4 | `ROUTING.md` discourages writing `session-log.md` while requiring a resuming session to read it | `ROUTING.md` wording | Adopted 2026-12-14: `ROUTING.md` Route, `turn-protocol.md` §4 |
@@ -254,3 +254,4 @@ The validator then accepts that break. It matches role, number and date, and onl
 | 1.1 | 2026-12-14 | Status: §5–§8 adopted, §4 in progress. |
 | 1.2 | 2026-12-14 | Status: §2 and §4 adopted. |
 | 1.3 | 2026-12-14 | Status: §3 and §9–§11 adopted. |
+| 1.4 | 2026-12-14 | Status: §1 in part, the rest deferred. Every finding is now decided. |
