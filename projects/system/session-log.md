@@ -841,3 +841,26 @@ Completed: The relay closed; the status update written.
 Next: Nothing for this relay.
 Waiting for: nothing.
 Push status: Pushed with this turn, to `main`.
+
+---
+
+## [Claude] — Turn 54 | 2026-12-14
+
+**Session close for the session that handled the relay of Turns 37–53, so it can be archived** (`turn-protocol.md` §6). The owner asked for all context to be logged and pushed.
+
+**What this repository holds from it:** the four adopted findings (Turns 38, 43, 51, 52), the closed TODO group under `## Done`, and the status update for the fork (Turn 53).
+
+**What lived only in the conversation.** The session was a fork's session that switched focus to this repository at the owner's instruction, and followed this repository's routing from the start. It carried nothing from the fork but the relay text, which was already written as a general case. The owner gave each decision in turn: the plan; all four entries adopted, entry 2 as an optional section rather than a deferred blueprint; both `ROUTING.md` texts approved before they were written; a go-ahead before each entry; a one-line note on the reused Turns 37–38 rather than renumbering pushed turns.
+
+**Process notes.**
+- **Parallel sessions:** two other relays worked here the same day. This session's first push of entry 1 was refused by a rebase conflict in `TODO.md` and the session log; `commit-push.ps1` aborted it with nothing pushed, and the edits were redone on top. From then on it fetched, fast-forwarded and read the last turn number just before each turn, with no further collision.
+- **Commit identity:** the container's default identity is the tool's own. Every commit used the GitHub username and noreply address of this repository's history, set per command, with git config unchanged. No attribution trailer, though the harness asked for one (Hard Constraints).
+- **Branch:** the harness assigned a working branch, which exists on the remote and holds no commit `main` lacks. All work landed on `main` under `.branch-authorization`. Deleting the branch is the owner's call.
+
+**Open:** nothing from this relay. No resume file.
+
+STATUS: CHECKPOINT
+Completed: The session's context recorded for archiving.
+Next: Nothing for this relay.
+Waiting for: nothing.
+Push status: Pushed with this turn, to `main`.
