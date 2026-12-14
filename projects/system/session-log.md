@@ -751,3 +751,37 @@ Completed: Phase 1.
 Next: Phase 2 (`AGENTS.md`), once the other sessions working here pause.
 Waiting for: The owner.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [HUMAN] — Turn 49 | 2026-12-14
+
+Approved round 4, the closing round for the eleven relayed findings.
+
+STATUS: CHECKPOINT
+
+---
+
+## [Claude] — Turn 50 | 2026-12-14
+
+**Round 4: the eleven relayed findings closed here.** The finished group in `TODO.md` moved to `## Done` as one line, which clears the validator's warning about it (Turn 46); the deferred parts of §1 stay under Deferred findings. `context/relayed-findings-2026-12-14.md` keeps each finding's text and its outcome.
+
+**For the relaying fork:** each finding's fix, by where it lives here:
+- §1: `ROUTING.md` Step 2 (setup note) and Step 3 (Q&A row); `operating-principles.md` §2 (Core Principles); (3), (5), (6) deferred.
+- §2: `ROUTING.md` Standing Rules (re-check a project's routing rows).
+- §3: `scripts/validate.ps1`; `MarkdownConventions.md` §7 (Links and References) and §10 (Project TODO Discipline).
+- §4: `ROUTING.md` Route (when to write the session log); `turn-protocol.md` §4 (CHECKPOINT Format).
+- §5, §6: `MarkdownConventions.md` §10 (Project TODO Discipline); §6 also `turn-protocol.md` §4.
+- §7: `authoring-guidelines.md` §3 (Executive Summary).
+- §8: `health-check.md` §3 (The Passes).
+- §9: `scripts/validate.ps1`; `operating-principles.md` §5 (Knowledge Promotion Flags).
+- §10: `scripts/validate.ps1`; `Architecture.md` §6 (Script portability).
+- §11: `scripts/validate.ps1`; `turn-protocol.md` §1 (If you miscount).
+
+**Checked.** `scripts/validate.ps1`: no issues.
+
+STATUS: CHECKPOINT
+Completed: Round 4 here; this relay's work in this repository is done.
+Next: The relaying fork records the outcomes on its side.
+Waiting for: Nothing.
+Push status: Pending — pushing to `main` immediately after this turn.

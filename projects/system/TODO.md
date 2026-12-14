@@ -78,22 +78,6 @@ These came from comparing this template with a published Claude Code setup that 
 - [ ] **A named entry type for traps.** Pitfalls that once cost real time ("this command exits 0 but does nothing", or pushing a branch's commits to `main` without checking `main` out) are among the most useful things a fork learns. Today they are scattered through prose, where nothing can list them. Choose between a signal (`[TRAP]`, `MarkdownConventions.md` §8) and a standard section in `knowledge.md` (`authoring-guidelines.md` §3), so that a session, or a later retrieval index, can find them. *Judgement.*
 - [ ] **Rank enforcement gaps by observed failures as well.** `convention-enforcement.md` §6 ranks gaps by whether a script can decide them, how badly a violation renders and how likely a fork is to hit one. It never asks whether a violation has actually happened. Add that as an input: for example, a convention broken twice in real use gets a check or a stated reason why not, and the incidents are recorded somewhere. The same reasoning argues against building checks for rules that have never failed. *Judgement.*
 
-### Relayed findings awaiting judgement
-
-Relayed from a fork on 2026-12-14 and filed for the owner's judgement, none started. Each item's full text, with the fork's evidence and proposals, is in `context/relayed-findings-2026-12-14.md` under the section given. Verify against the current files before building anything.
-
-- [x] **§1:** Factual questions and the routing path: which project files a row loads, "last 3 turns" for Q&A, a current-picks table, a still-current check, facts in rows, load cost. Parts (1), (2) and (4) adopted 2026-12-14, in `ROUTING.md` Steps 2–3 and `operating-principles.md` §2 (Turn 46); (3), (5) and (6) deferred, below.
-- [x] **§2:** Routing rows go stale when a project's scope moves: a re-check trigger with the trace-a-sentence technique; optionally a `routing-reviewed` marker. Adopted 2026-12-14, in `ROUTING.md` Standing Rules (Turns 40, 42).
-- [x] **§3:** Three validator checks: an Active project has Step 2 and README rows; checkbox state matches its section; `§N` references resolve. Bears on "Rank enforcement gaps by observed failures" above. Adopted 2026-12-14, in `scripts/validate.ps1`, `MarkdownConventions.md` §7 and §10 (Turn 44).
-- [x] **§4:** `ROUTING.md` discourages writing `session-log.md` while Step 3 depends on reading it: a trigger list instead of the blanket line. Adopted 2026-12-14, in `ROUTING.md` Route and `turn-protocol.md` §4 (Turns 40, 42).
-- [x] **§5:** A convention that a `Done` entry is one line with a session-log pointer, and a reminder in `projects/_template/TODO.md`. Adopted 2026-12-14, in `MarkdownConventions.md` §10, `projects/_template/TODO.md` (Turn 40).
-- [x] **§6:** An open item's question form is load-bearing: narrowing it waits for the owner, gated at the CHECKPOINT. Adopted 2026-12-14, in `MarkdownConventions.md` §10, `turn-protocol.md` §4 (Turn 40).
-- [x] **§7:** Executive Summaries and status tables fall behind their own sections: a same-edit rule in `authoring-guidelines.md`. Adopted 2026-12-14, in `authoring-guidelines.md` §3 (Turn 40).
-- [x] **§8:** A health-check step listing remote branches with commits not on `main` (`git cherry`, full history first). Adopted 2026-12-14, in `health-check.md` §3 (Turn 40).
-- [x] **§9:** `validate.ps1` lists open knowledge-update flags in project `TODO.md` files with their age. Adopted 2026-12-14, in `scripts/validate.ps1`, `operating-principles.md` §5 (Turn 44).
-- [x] **§10:** The ASCII check also scans PowerShell files in project folders, as a warning there. Adopted 2026-12-14, in `scripts/validate.ps1`, `Architecture.md` §6 (Turn 44).
-- [x] **§11:** A reused turn number already pushed stays an error forever: an acknowledgment line the validator accepts, by the owner's decision. Adopted 2026-12-14, in `scripts/validate.ps1`, `turn-protocol.md` §1 (Turn 44).
-
 ### Relayed from a fork and adopted, 2026-12-14
 
 A third relay of the day, separate from the findings awaiting judgement above; none of the four overlaps them. All four adopted by the owner (`session-log.md` Turn 37), applied one per turn with a checkpoint after each.
@@ -180,4 +164,5 @@ Design basis: a retrieval recommendation written in a separate project. It is no
 
 ## Done
 
+- [x] Eleven findings relayed from a fork decided (2026-12-14): §2–§11 adopted, §1 in part with the rest under Deferred findings; per-finding status in `context/relayed-findings-2026-12-14.md` (Turns 34, 40, 42, 44, 46 and 50).
 - [x] System project created (2026-10-20)
