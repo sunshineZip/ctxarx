@@ -1,6 +1,6 @@
 # Routing
 
-Version 1.8 | 2026-12-14 | Production
+Version 1.9 | 2026-12-14 | Production
 
 ---
 
@@ -8,7 +8,7 @@ Version 1.8 | 2026-12-14 | Production
 
 LLM routing instructions for this context architecture. Start here — do not act on anything before completing all four Route steps below.
 
-This is the primary entry point for all sessions regardless of how you arrived here. In VS Code with GitHub Copilot, this file loads automatically via `.github/copilot-instructions.md`. For other LLM setups, load this file directly at session start as a system prompt or initial context.
+This is the primary entry point for all sessions regardless of how you arrived here. `AGENTS.md` sends every AI tool here: Codex, Cursor, Copilot and others read it by themselves, Claude Code through `CLAUDE.md`, and VS Code with Copilot through `.github/copilot-instructions.md`. For a setup that reads none of those, load this file directly at session start as a system prompt or initial context.
 
 ---
 
@@ -297,3 +297,4 @@ Follow this sequence. Do not create projects before domains exist — a project 
 | 1.6 | 2026-12-14 | Step 2: a project's row loads its `TODO.md`, as the example row now does. Step 3: a question about a project's current state reads its `TODO.md` first. |
 | 1.7 | 2026-12-14 | Quick Task Guide entry for a commit or push blocked because PowerShell is missing. |
 | 1.8 | 2026-12-14 | Quick Task Guide entry for ending a session so it can be archived, with the project still open (`turn-protocol.md` §6). |
+| 1.9 | 2026-12-14 | Document Purpose: `AGENTS.md` sends every AI tool here. |

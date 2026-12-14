@@ -896,3 +896,27 @@ Next: That sentence once approved; then the relaying fork's status update.
 Waiting for: The owner.
 Push status: Pending — pushing to `main` immediately after this turn.
 
+---
+
+## [HUMAN] — Turn 57 | 2026-12-14
+
+Approved the `ROUTING.md` Document Purpose sentence as shown, and closing the relay of Turns 35–36.
+
+STATUS: CHECKPOINT
+
+---
+
+## [Claude] — Turn 58 | 2026-12-14
+
+**`ROUTING.md` 1.9, Document Purpose:** `AGENTS.md` sends every AI tool here, with how each tool reaches it, as approved. Phase 2 is complete.
+
+**Checked.** After Turn 56 was pushed, a fresh Claude Code session in this repository loaded `CLAUDE.md` and, through `@AGENTS.md`, the full text of `AGENTS.md`. `scripts/validate.ps1`: no issues.
+
+**The relay is closed.** Both findings from the fork are applied: the opt-in warning for hooks without PowerShell (Turns 36, 48) and `AGENTS.md` as every tool's entry point (Turn 56 and this turn). The relaying fork marks both landed in its own log.
+
+STATUS: CHECKPOINT
+Completed: Both relayed findings applied.
+Next: The relaying fork's status update, done in that fork.
+Waiting for: Nothing.
+Push status: Pending — pushing to `main` immediately after this turn.
+
