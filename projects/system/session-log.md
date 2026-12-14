@@ -729,3 +729,25 @@ Completed: Round 3.
 Next: Round 4: the finished group moved to `## Done`, and the status update for the relaying fork.
 Waiting for: The owner.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [HUMAN] — Turn 47 | 2026-12-14
+
+Continuing the relay of Turns 35–36: leave the reused Turns 37–38 as they are, as decided in Turn 41; add the approved `ROUTING.md` entry; hold Phase 2 (`AGENTS.md`) until the other sessions working here pause.
+
+STATUS: CHECKPOINT
+
+---
+
+## [Claude] — Turn 48 | 2026-12-14
+
+**A correction to the second Turn 38.** Its claim is false: no `ROUTING.md` change was made in commit `9fb13a7`. The edit failed because another session had just changed the version line, and the script went on to append and push the two turns anyway, reusing 37 and 38. Both turns belong to this relay, not to the session of the first Turns 37–38. Left in place as decided in Turn 41.
+
+**`ROUTING.md` 1.7:** the Quick Task Guide entry for a commit or push blocked because PowerShell is missing, as approved, after the entry on pushes blocked for not being on `main`. Phase 1 is complete.
+
+STATUS: CHECKPOINT
+Completed: Phase 1.
+Next: Phase 2 (`AGENTS.md`), once the other sessions working here pause.
+Waiting for: The owner.
+Push status: Pending — pushing to `main` immediately after this turn.

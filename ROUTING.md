@@ -1,6 +1,6 @@
 # Routing
 
-Version 1.6 | 2026-12-14 | Production
+Version 1.7 | 2026-12-14 | Production
 
 ---
 
@@ -198,6 +198,11 @@ Apply these in every session regardless of project type or how you entered the s
 → If one of those exceptions genuinely applies, say so plainly, then use `git push --no-verify` deliberately — visible in the push process, not silent
 → If you're already on a non-default branch you didn't choose (assigned by whatever launched this session), that's fine to develop on, but plan to land the finished work on `main` before considering the task done
 
+**My commit or push was blocked because PowerShell is missing**
+→ The hooks need `pwsh` or, on Windows, `powershell.exe`. Install it where you can (`Architecture.md` §6, "Setting up a new machine")
+→ If this clone has to be used without PowerShell, the human can decide to have the hooks warn instead: `git config githooks.missingPowerShell warn` (`Architecture.md` §6, Script portability). A session never sets it on its own to get a commit through
+→ With it set, nothing checks this clone's commits for the structural-changes and branch rules; the GitHub Action re-checks only the commit messages, and the term list in the template
+
 **I'm not sure whether a rule I'm following came from this repo, the human, or my launch environment**
 → Figure out which of the three it actually is before describing it to anyone — don't assume, and don't default to whichever sounds most natural to say
 → If it's the calling tool/harness's own setup (a mandated branch, a permission mode, an outcome-branch target), say so plainly and explicitly — do not describe it back to the human as their own standing instruction or as something this repo specifies
@@ -285,3 +290,4 @@ Follow this sequence. Do not create projects before domains exist — a project 
 | 1.4 | 2026-12-14 | Route: when to write the session log, replacing "only when asked". Standing Rules: re-check a project's routing rows when its scope changes. |
 | 1.5 | 2026-12-14 | Step 2 setup note: a row for work in two forks at once follows `repo-mixing.md` §14, paired work. |
 | 1.6 | 2026-12-14 | Step 2: a project's row loads its `TODO.md`, as the example row now does. Step 3: a question about a project's current state reads its `TODO.md` first. |
+| 1.7 | 2026-12-14 | Quick Task Guide entry for a commit or push blocked because PowerShell is missing. |
