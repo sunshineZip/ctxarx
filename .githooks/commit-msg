@@ -7,7 +7,8 @@
 # (Architecture.md section 6) -- this file being tracked does not activate it.
 #
 # The interpreter is resolved, not assumed, and Windows PowerShell gets a
-# process-only execution-policy bypass -- see .githooks/pre-commit for why.
+# process-only execution-policy bypass -- see .githooks/pre-commit for why, and for
+# the opt-in warning when PowerShell is missing.
 repo_root=$(git rev-parse --show-toplevel)
 ps_policy=""
 
@@ -16,9 +17,14 @@ if command -v pwsh >/dev/null 2>&1; then
 elif command -v powershell.exe >/dev/null 2>&1; then
     ps_exe=powershell.exe
     ps_policy="-ExecutionPolicy Bypass"
+elif [ "$(git config --get githooks.missingPowerShell)" = "warn" ]; then
+    echo "commit-msg: no PowerShell found -- the commit metadata and privacy checks did NOT run (githooks.missingPowerShell=warn)." >&2
+    echo "            The GitHub Action re-runs both after the push, where it runs; it reports, it does not prevent." >&2
+    exit 0
 else
     echo "commit-msg: neither 'pwsh' nor 'powershell.exe' found -- the commit metadata and privacy checks did NOT run." >&2
     echo "            Install PowerShell, or bypass deliberately with: git commit --no-verify" >&2
+    echo "            A clone used without PowerShell can warn instead, if the human decides so (Architecture.md section 6)." >&2
     exit 1
 fi
 

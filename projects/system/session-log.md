@@ -515,3 +515,33 @@ Completed: The relayed findings filed for judgement.
 Next: The status update for the relaying fork.
 Waiting for: The owner, to decide the items one at a time.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [HUMAN] — Turn 35 | 2026-12-14
+
+Relayed two findings from a fork: the git hooks refuse every commit on a machine without PowerShell, and the template has no entry point for AI tools other than Claude Code and Copilot. Approved a plan in three phases and Phase 1 on these terms: the hooks keep failing by default, with an opt-in warning; the Action's missing backstop is documented and put on this TODO rather than built; for Phase 2, Copilot's instruction file stays as a pointer.
+
+STATUS: CHECKPOINT
+
+---
+
+## [Claude] — Turn 36 | 2026-12-14
+
+**Phase 1: hooks without PowerShell.**
+
+**What changed.**
+- `.githooks/pre-commit`, `commit-msg`, `pre-push`: without PowerShell each still fails, unless the clone sets `git config githooks.missingPowerShell warn`; then it names the check that did not run, says whether the GitHub Action re-runs it after the push, and exits 0. The failure message now mentions the opt-in as the human's decision.
+- `Architecture.md` 1.6, §6: the opt-in under Script portability, with what it gives up and that a session never sets it to get a commit through; step 10 points there.
+- `knowledge/flow/convention-enforcement.md` 1.5, §4: the knowledge-layer row names the one setup where its hook does not run.
+- `TODO.md`: the finding closed; a new open item for the Action's missing backstop (the structural-changes and branch checks), marked judgement.
+
+**Proposed, not applied:** a Quick Task Guide entry in `ROUTING.md` for a commit blocked because PowerShell is missing, shown to the owner first.
+
+**Checked.** In a scratch repository with PowerShell hidden from `PATH`: no setting blocks commit and push; `warn` lets both through with the warnings; any other value blocks. The hooks are ASCII-only and parse with `sh -n`.
+
+STATUS: CHECKPOINT
+Completed: Phase 1, apart from the `ROUTING.md` entry.
+Next: The `ROUTING.md` entry once approved, then Phase 2 (`AGENTS.md`). Turns 33 and 34 are another session's, filed meanwhile; this relay's turns continue here.
+Waiting for: The owner.
+Push status: Pending — pushing to `main` immediately after this turn.

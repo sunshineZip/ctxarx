@@ -16,6 +16,11 @@
 # whenever git runs it from Git Bash, GitHub Desktop or an editor's git panel -- any
 # context that has not already set a process-level bypass of its own. pwsh's defaults
 # (RemoteSigned on Windows, no policy elsewhere) already run local scripts.
+#
+# Without PowerShell a hook blocks, unless this clone has opted into a warning with
+# `git config githooks.missingPowerShell warn` (Architecture.md section 6, Script
+# portability). Setting that is the human's decision, like --no-verify; a session
+# never sets it to get a commit through.
 repo_root=$(git rev-parse --show-toplevel)
 ps_policy=""
 
@@ -24,9 +29,14 @@ if command -v pwsh >/dev/null 2>&1; then
 elif command -v powershell.exe >/dev/null 2>&1; then
     ps_exe=powershell.exe
     ps_policy="-ExecutionPolicy Bypass"
+elif [ "$(git config --get githooks.missingPowerShell)" = "warn" ]; then
+    echo "pre-commit: no PowerShell found -- the structural-changes check did NOT run (githooks.missingPowerShell=warn)." >&2
+    echo "            Nothing re-runs it after the push. In the template repository, the GitHub Action re-runs the term check." >&2
+    exit 0
 else
     echo "pre-commit: neither 'pwsh' nor 'powershell.exe' found -- the structural-changes check did NOT run." >&2
     echo "            Install PowerShell, or bypass deliberately with: git commit --no-verify" >&2
+    echo "            A clone used without PowerShell can warn instead, if the human decides so (Architecture.md section 6)." >&2
     exit 1
 fi
 

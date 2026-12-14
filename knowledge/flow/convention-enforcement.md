@@ -1,6 +1,6 @@
 # Convention Enforcement
 
-Version 1.4 | 2026-10-28 | Production
+Version 1.5 | 2026-12-14 | Production
 
 ---
 
@@ -128,7 +128,7 @@ Source: `knowledge/flow/turn-protocol.md` and `knowledge/flow/operating-principl
 | BLOCKED carries Reason, Need and Suggested contact | turn-protocol §3 | Checked | Error |
 | Session log is append-only | operating-principles §2 | Checked | Error, compared against the last commit |
 | CHECKPOINT and PROJECT COMPLETE field formats | turn-protocol §4, §5 | Gap | The STATUS line is checked; its required sub-fields are not |
-| Knowledge-layer edits go through a flag | operating-principles §5 | Checked | Indirectly, by the pre-commit hook requiring the session log in the same commit |
+| Knowledge-layer edits go through a flag | operating-principles §5 | Checked | Indirectly, by the pre-commit hook requiring the session log in the same commit. Not on a clone without PowerShell that has opted into hook warnings (`Architecture.md` §6, Script portability): nothing re-runs this check after the push |
 | Findings route to the right flag type | operating-principles §5 | Judgement | Classifying a finding is the judgement the flag exists for |
 
 ---
@@ -174,3 +174,4 @@ Highest value first. Ranked by whether the rule is mechanically decidable, how b
 | 1.2 | 2026-10-27 | §2: the Version History size warning and the row-length guidance it carries. |
 | 1.3 | 2026-10-28 | §5: the ASCII check scans PowerShell and shell scripts and the hooks only. |
 | 1.4 | 2026-10-28 | §5: the ASCII check also scans `.claude/hooks/`. |
+| 1.5 | 2026-12-14 | §4: the knowledge-layer row names the one setup where its hook does not run. |

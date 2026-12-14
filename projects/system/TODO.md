@@ -29,6 +29,9 @@ Each item below is enough to start from. They are system-layer work, logged in `
 - [ ] **Append-only rules hold only when someone runs the validator by hand.** `scripts/validate.ps1` compares session logs and Version History tables with `HEAD`, so once a change is committed it passes. Either compare the staged content with `HEAD` in `scripts/pre-commit-check.ps1`, or run the whole validator there, and record the real enforcement point in `knowledge/flow/convention-enforcement.md`. *Judgement.*
 - [x] **The sync's tracked paths missed newer template files.** `upstream-sync.md` §3, and its hand-kept mirror in `scripts/pre-commit-check.ps1`, lacked `knowledge/domains/_template/`, `projects/_template/`, `.gitattributes` and the `<basename>-history.md` archives (`.gitignore` was added on 2026-10-27). All added on 2026-10-28, with `_template` carved out of the "never touched" domain pattern.
 
+- [ ] **Nothing re-runs the structural-changes check or the branch check after a push.** The GitHub Action re-runs only the commit-message checks and the term check, so a clone that opts into hook warnings without PowerShell (`Architecture.md` §6, Script portability) has no backstop for those two. Add them to the Action, or decide the stated gap is enough; a fork that uses branches on purpose would need a way to turn the branch step off. *Judgement.*
+- [x] **The hooks refused every commit on a machine without PowerShell,** leaving `--no-verify` as the only way through (relayed from a fork). A clone can now opt into a warning, with each message saying what is re-checked after the push; 2026-12-14.
+
 **References:**
 
 - [x] **Six references cited section numbers that did not match `git-collaboration.md`:** `ROUTING.md` Step 1 and two task-guide lines for the sync check, `scripts/sync-check.ps1`'s header and its diverged message, and `scripts/commit-push.ps1`'s rebase-conflict message. Corrected, with section names, on 2026-10-28.
