@@ -1,6 +1,6 @@
 # Upstream Template Sync
 
-Version 1.5 | 2026-10-28 | Production
+Version 1.6 | 2026-12-14 | Production
 
 ---
 
@@ -78,6 +78,7 @@ Only these paths count as template content. A sync — check or apply — never 
 
 **Tracked:**
 - `ROUTING.md`
+- `AGENTS.md` — the entry point for every AI tool. **The first sync that brings it** to a fork that already keeps its own `AGENTS.md` is hand-fitted: merge the template's instructions into the fork's file rather than replacing it, then make the fork's `CLAUDE.md` import it
 - `CLAUDE.md`
 - `Architecture.md`
 - `MarkdownConventions.md`
@@ -233,3 +234,4 @@ Don't re-relay an entry still marked `Relayed` without checking with the human f
 | 1.3 | 2026-10-27 | §7: a `Landed` status cites the path and section where the fix lives, which survive a rewrite, with a commit or turn optional. |
 | 1.4 | 2026-10-27 | §5: how a fork marks an upstream mechanism it has not adopted as inert, and how a sync treats the collapsed section. |
 | 1.5 | 2026-10-28 | §3: the domain and project templates, `.gitattributes` and the Version History archives of tracked files are tracked paths; §4, §5: a newly tracked path a fork already holds is hand-fitted. |
+| 1.6 | 2026-12-14 | §3: `AGENTS.md` is a tracked path, hand-fitted the first time where a fork already has one. |

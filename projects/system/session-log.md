@@ -864,3 +864,35 @@ Completed: The session's context recorded for archiving.
 Next: Nothing for this relay.
 Waiting for: nothing.
 Push status: Pushed with this turn, to `main`.
+
+---
+
+## [HUMAN] — Turn 55 | 2026-12-14
+
+Continuing the relay of Turns 35–36 and 47–48: the other sessions have finished; proceed with Phase 2, `AGENTS.md` as the entry point for every AI tool.
+
+STATUS: CHECKPOINT
+
+---
+
+## [Claude] — Turn 56 | 2026-12-14
+
+**Phase 2: one entry point for every AI tool.** Verified first: only `CLAUDE.md` and `.github/copilot-instructions.md` existed as entry points, with different text: the standing rules were in the Copilot file alone.
+
+**What changed.**
+- `AGENTS.md` (new): the entry instructions and standing rules, moved from the Copilot file, with "Copilot or any other AI tool" made "any AI tool"; the `[Project Name]` placeholder moves with them.
+- `CLAUDE.md`: its note, the template rule, and `@AGENTS.md`, Claude Code's import. `.github/copilot-instructions.md`: a pointer to `AGENTS.md`.
+- `Architecture.md` 1.8, §2 and §6 step 2; `README.md` 1.3, setup step 2 and the diagram; `MarkdownConventions.md` 1.5, §2 scope; `convention-enforcement.md` 1.8, §4 template row; `TODO.md`, the fresh-fork item and a Done line.
+- `upstream-sync.md` 1.6, §3: `AGENTS.md` tracked, hand-fitted the first time where a fork already keeps one; mirrored in `scripts/pre-commit-check.ps1` and `scripts/commit-sync-test.ps1`.
+- `scripts/validate.ps1`: `AGENTS.md` is a required entry point and, like the other two, needs no Version History.
+
+**Proposed, not applied:** the `ROUTING.md` Document Purpose naming `AGENTS.md`, shown to the owner first.
+
+**Checked.** The import was seen working in a fork that already uses this layout: a Claude Code session there loaded the full `AGENTS.md` through `@AGENTS.md`. That other tools pick the file up by themselves is their documented behaviour, not tested here.
+
+STATUS: CHECKPOINT
+Completed: Phase 2, apart from the `ROUTING.md` Document Purpose.
+Next: That sentence once approved; then the relaying fork's status update.
+Waiting for: The owner.
+Push status: Pending — pushing to `main` immediately after this turn.
+

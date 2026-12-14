@@ -1,6 +1,6 @@
 # ctxarx — System Design
 
-Version 1.7 | 2026-12-14 | Production
+Version 1.8 | 2026-12-14 | Production
 
 ---
 
@@ -59,12 +59,13 @@ The session log only ever grows — no entries are deleted or edited after the f
 [repo-name]/
   README.md                           <- Human overview — what this is and how to set it up
   TEMPLATE.md                         ← Marks the template itself; nothing personal or fork-specific goes in while it exists — deleted in every fork
-  CLAUDE.md                           ← Claude Code entry point — points at ROUTING.md
+  AGENTS.md                           ← Entry point for every AI tool — sends sessions to ROUTING.md and holds the standing rules
+  CLAUDE.md                           ← Claude Code entry point — imports AGENTS.md
   ROUTING.md                          <- LLM routing instructions — Steps 1-4
   Architecture.md                     ← This file
   MarkdownConventions.md              ← Baseline markdown rules for all files
   .github/
-    copilot-instructions.md           ← VS Code entry point
+    copilot-instructions.md           ← VS Code + Copilot entry point — points at AGENTS.md
   .privacy/
     denylist.csv                      ← Optional committed term list for scripts/privacy-check.ps1 — empty in the template, never synced; a list kept outside every repository is preferred (§6)
 
@@ -214,7 +215,7 @@ Do not act on knowledge-layer or system-layer changes from within another projec
 To fork this template for a new initiative:
 
 1. **Name the repo** as suits the fork — the template sets no naming convention — and **delete `TEMPLATE.md`**. That file marks the template itself, where nothing personal or fork-specific may go (`ROUTING.md` Hard Constraints); a fork holds its owner's own material, so the rule must not follow it there. A sync never brings the file back (`knowledge/flow/upstream-sync.md` §3).
-2. **Configure your LLM entry point** — Claude Code loads `CLAUDE.md`, which points at `ROUTING.md` and needs no change. In VS Code with GitHub Copilot, update `.github/copilot-instructions.md` and replace `[Project Name]` with your initiative name. For other setups (Cursor, Claude Projects, custom system prompts), load `ROUTING.md` directly at session start through your environment's equivalent mechanism.
+2. **Configure your LLM entry point** — `AGENTS.md` is the entry point for every AI tool: replace `[Project Name]` there with your initiative name. Codex, Cursor, GitHub Copilot and most other tools read it by themselves. Claude Code loads `CLAUDE.md`, which imports `AGENTS.md`, and VS Code with Copilot loads `.github/copilot-instructions.md`, which points to it; neither needs a change. Keep the instructions in `AGENTS.md` alone, so every tool starts from the same rules. For a setup that reads none of these (Claude Projects, a custom system prompt), load `ROUTING.md` directly at session start.
 3. **Update `ROUTING.md`** — replace the document purpose, update routing table rows.
 4. **Define your knowledge domains** — copy `knowledge/domains/_template/`, rename, fill in `description.md` and `knowledge.md`. Copy the template rather than a sibling domain you already created, however similar it looks.
 5. **Register domains** in `knowledge/domains/index.md`.
@@ -294,3 +295,4 @@ An alternative, per-domain staleness dates with a session-start nudge, remains a
 | 1.5 | 2026-10-28 | §6 Script portability: the ASCII check also covers the session-start hook in `.claude/hooks/`. |
 | 1.6 | 2026-12-14 | §6: a clone used without PowerShell can opt into hook warnings (`githooks.missingPowerShell`), with what that gives up. |
 | 1.7 | 2026-12-14 | §6 Script portability: PowerShell files outside the three script folders are checked too, as a warning. |
+| 1.8 | 2026-12-14 | §2, §6 step 2: `AGENTS.md` is every tool's entry point; `CLAUDE.md` imports it and Copilot's file points to it. |

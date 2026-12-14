@@ -1,6 +1,6 @@
 # Markdown Conventions
 
-Version 1.4 | 2026-12-14 | Production
+Version 1.5 | 2026-12-14 | Production
 
 ---
 
@@ -118,7 +118,7 @@ Start all documents at `1.0`.
 
 Required in every root document (`README.md`, `ROUTING.md`, `Architecture.md`, this file) and every file under `knowledge/` and `library/`. Always the last section.
 
-Project-layer files are the deliberate exception and carry none: `session-log.md` is append-only and already versioned by turn number, and `TODO.md` is a live task list rather than a document with revisions. `.github/copilot-instructions.md` and `CLAUDE.md` (editor entry points) and anything in `incoming/` (a transient landing zone) are likewise out of scope. `scripts/validate.ps1` enforces exactly this scope — a file that requires the section and omits it is now warned about rather than silently skipped, which is how a domain document in a fork lost its Version History entirely without anything noticing.
+Project-layer files are the deliberate exception and carry none: `session-log.md` is append-only and already versioned by turn number, and `TODO.md` is a live task list rather than a document with revisions. `AGENTS.md`, `CLAUDE.md` and `.github/copilot-instructions.md` (entry points) and anything in `incoming/` (a transient landing zone) are likewise out of scope. `scripts/validate.ps1` enforces exactly this scope — a file that requires the section and omits it is now warned about rather than silently skipped, which is how a domain document in a fork lost its Version History entirely without anything noticing.
 
 Format:
 
@@ -309,3 +309,4 @@ A project's `TODO.md` is a live task list, rewritten in place and exempt from Ve
 | 1.2 | 2026-12-14 | New §10 Project TODO Discipline: one-line `Done` entries, and an open item's question is not narrowed without the human. Version History is now §11. |
 | 1.3 | 2026-12-14 | §10: open items are checkboxes and ticked ones move to `## Done`, with the group exception. §7: a section reference names its file. Both checked by the validator. |
 | 1.4 | 2026-12-14 | §7: when something is renamed, pointers take the new name and records keep the old. |
+| 1.5 | 2026-12-14 | §2: `AGENTS.md` is an entry point, out of scope for Version History like `CLAUDE.md`. |

@@ -93,7 +93,7 @@ These came from comparing this template with a published Claude Code setup that 
 - [ ] Replace `knowledge/domains/example-domain/` with your first real knowledge domain
 - [ ] Replace `projects/example-project/` with your first real initiative project
 - [ ] Update ROUTING.md Step 2 routing table — replace placeholder rows with your domains and projects
-- [ ] Update `.github/copilot-instructions.md` — replace `[Project Name]` with your initiative name
+- [ ] Update `AGENTS.md` — replace `[Project Name]` with your initiative name
 - [ ] Delete placeholder content once replaced (`example-domain/`, `example-project/`)
 - [ ] Confirm `.branch-authorization`: keep it as your own standing consent, with your own date, or delete it (`Architecture.md` §6 step 11)
 - [ ] Human validates all knowledge domain content before it is relied on in active projects
@@ -154,6 +154,7 @@ Design basis: a retrieval recommendation written in a separate project. It is no
 
 ## Done
 
+- [x] Two findings relayed from a fork applied (2026-12-14): an opt-in warning for hooks without PowerShell, and `AGENTS.md` as every tool's entry point (Turns 35–36, 47–48, 55–56)
 - [x] Four findings relayed from a fork adopted and applied (2026-12-14): every routing row that applies, paired work across two forks, closing a session mid-project, renaming; status update for the fork in Turn 53 (Turns 37–38, 43, 51–53)
 - [x] Eleven findings relayed from a fork decided (2026-12-14): §2–§11 adopted, §1 in part with the rest under Deferred findings; per-finding status in `context/relayed-findings-2026-12-14.md` (Turns 34, 40, 42, 44, 46 and 50).
 - [x] System project created (2026-10-20)

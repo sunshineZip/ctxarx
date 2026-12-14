@@ -133,6 +133,11 @@ if (-not (Test-Path $copilotInstructionsPath)) {
 if (-not (Test-Path (Join-Path $repoRoot "CLAUDE.md"))) {
     Add-ValidationError "Missing entry point: CLAUDE.md"
 }
+# The entry point for every AI tool: CLAUDE.md imports it and the Copilot file
+# points to it, so without it neither leads anywhere.
+if (-not (Test-Path (Join-Path $repoRoot "AGENTS.md"))) {
+    Add-ValidationError "Missing entry point: AGENTS.md"
+}
 
 # --- Git hooks: files must exist, and hooksPath must actually be
 #     activated (git config core.hooksPath) for either to run. See
@@ -1045,8 +1050,8 @@ function Get-CombinedHistoryRows {
 # means. Project-layer files are the deliberate exception and always have
 # been: session-log.md is append-only and versioned by turn number, TODO.md
 # is a live task list, and neither has ever carried a Version History table
-# in this template or any fork of it. .github/copilot-instructions.md is an
-# editor entry point, and incoming/ is a transient landing zone. Everything
+# in this template or any fork of it. .github/copilot-instructions.md, CLAUDE.md
+# and AGENTS.md are entry points, and incoming/ is a transient landing zone. Everything
 # else -- the four root documents, all of knowledge/, all of library/ --
 # carries one. Scoping the check this way is what lets a missing section be
 # an actionable warning rather than noise; see section 2, which now names this
@@ -1055,7 +1060,7 @@ function Test-RequiresVersionHistory {
     param([string]$RelativePath)
     if ($RelativePath -match '^projects/') { return $false }
     if ($RelativePath -match '^incoming/') { return $false }
-    if ($RelativePath -in @('.github/copilot-instructions.md', 'CLAUDE.md')) { return $false }
+    if ($RelativePath -in @('.github/copilot-instructions.md', 'CLAUDE.md', 'AGENTS.md')) { return $false }
     if ($RelativePath -match '^(knowledge|library)/') { return $true }
     return ($RelativePath -in @('README.md', 'ROUTING.md', 'Architecture.md', 'MarkdownConventions.md'))
 }

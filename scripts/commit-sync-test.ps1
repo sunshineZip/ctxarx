@@ -162,7 +162,7 @@ function Test-RemoteAt([string]$Expected, [string]$What) {
 # The system-layer paths a sync carries, as in knowledge/flow/upstream-sync.md
 # section 3, including .gitattributes, which keeps the hooks' line endings.
 $fixturePatterns = @(
-    '^ROUTING\.md$', '^CLAUDE\.md$', '^Architecture\.md$', '^MarkdownConventions\.md$', '^README\.md$',
+    '^ROUTING\.md$', '^AGENTS\.md$', '^CLAUDE\.md$', '^Architecture\.md$', '^MarkdownConventions\.md$', '^README\.md$',
     '^\.github/copilot-instructions\.md$', '^\.github/workflows/privacy-check\.yml$',
     '^knowledge/domains/authoring-guidelines\.md$', '^knowledge/domains/_template/', '^projects/_template/',
     '^knowledge/flow/', '^scripts/', '^\.claude/', '^\.githooks/', '^\.gitignore$', '^\.gitattributes$',

@@ -26,7 +26,7 @@ For the full structural design: see [Architecture.md](Architecture.md).
 ## Setting up a new instance
 
 1. Fork or copy this repo, naming it as you like, and delete `TEMPLATE.md`: it marks the template itself, and your fork will hold your own material.
-2. Update `.github/copilot-instructions.md` — replace `[Project Name]` with your initiative name.
+2. Update `AGENTS.md`, every AI tool's entry point — replace `[Project Name]` with your initiative name.
 3. Update `ROUTING.md` — replace the routing table rows with your projects and domains.
 4. Define your domains — copy `knowledge/domains/example-domain/`, rename, fill in the content.
 5. Register domains in `knowledge/domains/index.md`.
@@ -45,13 +45,14 @@ For domain authoring standards: see [knowledge/domains/authoring-guidelines.md](
 [repo-name]/
   README.md                           ← This file — human overview
   TEMPLATE.md                         ← Marks the template itself — delete it in a fork
-  CLAUDE.md                           ← Claude Code entry point — points at ROUTING.md
+  AGENTS.md                           ← Entry point for every AI tool — sends sessions to ROUTING.md
+  CLAUDE.md                           ← Claude Code entry point — imports AGENTS.md
   ROUTING.md                          ← LLM routing instructions (Steps 1-4)
   Architecture.md                     ← System design reference
   MarkdownConventions.md              ← Markdown standards for all files
   .github/
-    copilot-instructions.md           <- VS Code + Copilot adapter — loads ROUTING.md
-                                         (for other LLM setups, load ROUTING.md directly)
+    copilot-instructions.md           <- VS Code + Copilot entry point — points at AGENTS.md
+                                         (for a setup that reads none of these, load ROUTING.md directly)
 
   knowledge/
     flow/
@@ -102,3 +103,4 @@ For domain authoring standards: see [knowledge/domains/authoring-guidelines.md](
 | 1.0 | 2026-10-20 | Initial version. |
 | 1.1 | 2026-10-27 | Folder diagram: `incoming/` is git-ignored. |
 | 1.2 | 2026-10-27 | A fork's name is its owner's choice; the setup steps no longer prescribe one. |
+| 1.3 | 2026-12-14 | Setup step 2 and the folder diagram: `AGENTS.md` is every AI tool's entry point. |

@@ -113,6 +113,7 @@ if ($LASTEXITCODE -ne 0) {
 #     those under the folders listed here are covered by the folder's pattern. ---
 $systemLayerPatterns = @(
     '^ROUTING\.md$',
+    '^AGENTS\.md$',
     '^CLAUDE\.md$',
     '^Architecture\.md$',
     '^MarkdownConventions\.md$',
