@@ -1,6 +1,6 @@
 # Turn Protocol
 
-Version 1.2 | 2026-12-14 | Production
+Version 1.3 | 2026-12-14 | Production
 
 ---
 
@@ -25,7 +25,8 @@ Defines the structured turn format, STATUS signal vocabulary, and BLOCKED signal
 3. [BLOCKED Signal Format](#3-blocked-signal-format)
 4. [CHECKPOINT Format](#4-checkpoint-format)
 5. [PROJECT COMPLETE Convention](#5-project-complete-convention)
-6. [Version History](#version-history)
+6. [Closing a Session Mid-Project](#6-closing-a-session-mid-project)
+7. [Version History](#version-history)
 
 ---
 
@@ -154,6 +155,24 @@ If only system-level findings exist, emit `STATUS: COMPLETE, SYSTEM FLAGS PENDIN
 
 ---
 
+## 6. Closing a Session Mid-Project
+
+§5 closes a session when its project is complete. Sessions also end while their project is still open, for example a cloud session the human wants to archive. A long conversation holds things the repository does not: how a source was read, the reasoning behind a figure or a choice, decisions the human made in chat, the exact next step. An ordinary CHECKPOINT turn leaves them behind, and the next session works them out again or asks.
+
+When the human says a session is ending, or asks for everything to be recorded so it can be archived, write a closing turn in the project's `session-log.md`:
+
+1. **The request**, quoted.
+2. **What the repository now holds** from the session, briefly, with the turns that made each change.
+3. **What lived only in the conversation:** how sources were read, the reasoning behind each choice, decisions taken in chat with the human's words, the tools and versions used. Leave out anything already in a file; point to the file instead.
+4. **Process notes:** a branch the session was assigned and where the work landed, the commit identity used, anything the human was told and has not yet answered.
+5. **What is open**, each item with where it is tracked (normally the project's `TODO.md`).
+6. **A resume file**, when the next session needs more than the turn: a short file in `incoming/`, named for the project and the date, saying where to start and what to load. `incoming/` is git-ignored, so force-add it (`git add -f`) for a session on another machine to see it, and only when its content is fine to keep in history. The next session reads it, then deletes it or moves it to the project's `context/`.
+7. **A normal CHECKPOINT,** with `Push status:` showing everything pushed. Do not tell the human the session can be archived until it is.
+
+Closing mid-project is not a status of its own: the project goes on, and the next session resumes it under `ROUTING.md` Step 3.
+
+---
+
 ## Version History
 
 | Version | Date | Summary |
@@ -161,3 +180,4 @@ If only system-level findings exist, emit `STATUS: COMPLETE, SYSTEM FLAGS PENDIN
 | 1.0 | 2026-10-20 | Initial version. |
 | 1.1 | 2026-12-14 | §4: narrowing an open `TODO.md` item waits at the CHECKPOINT; a `Next:` line is checked against `TODO.md` before it is acted on. |
 | 1.2 | 2026-12-14 | §1: a numbering break the human leaves is recorded with a `Numbering break acknowledged:` line, which the validator accepts. |
+| 1.3 | 2026-12-14 | New §6: closing a session while its project is still open, with what the closing turn records and an optional resume file in `incoming/`. |

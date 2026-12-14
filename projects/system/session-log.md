@@ -785,3 +785,22 @@ Completed: Round 4 here; this relay's work in this repository is done.
 Next: The relaying fork records the outcomes on its side.
 Waiting for: Nothing.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [Claude] — Turn 51 | 2026-12-14
+
+**Entry 3 — closing a session mid-project**, adopted by the owner (Turn 37, the first of the two). Verified first: `turn-protocol.md` §5 gave a session-close block only before `STATUS: PROJECT COMPLETE`, and nothing in the Quick Task Guide covered ending a session whose project is still open.
+
+**What changed.**
+- `knowledge/flow/turn-protocol.md` (1.3): a new §6, *Closing a Session Mid-Project*. When the human says a session is ending or asks for it to be recorded for archiving, the closing turn records the request, what the repository now holds, what lived only in the conversation, process notes, and what is open and where it is tracked. Where the next session needs more, it leaves a resume file in `incoming/`, force-added only when fine to keep in history and deleted once used. It ends with a normal CHECKPOINT, and the human is not told the session can be archived until everything is pushed. It adds no new status: the project resumes under `ROUTING.md` Step 3.
+- `ROUTING.md` (1.8): a Quick Task Guide entry, "I want to end this session so it can be archived, with the project still open", after the entry on passing working material between sessions. The text was shown to the owner before it was written.
+- `TODO.md`: this item done.
+
+**Turn numbering.** Of the two Turns 37 and two Turns 38, the first of each belongs to this relay, the second to the relay of Turns 35–36. Already acknowledged in Turn 44 and corrected in Turn 48, as the owner decided in Turn 41; nothing further here.
+
+STATUS: CHECKPOINT
+Completed: Entry 3 applied.
+Next: Entry 4, renaming, in `MarkdownConventions.md` §7.
+Waiting for: The owner.
+Push status: Pushed with this turn, to `main`.

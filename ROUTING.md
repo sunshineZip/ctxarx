@@ -1,6 +1,6 @@
 # Routing
 
-Version 1.7 | 2026-12-14 | Production
+Version 1.8 | 2026-12-14 | Production
 
 ---
 
@@ -246,6 +246,11 @@ Apply these in every session regardless of project type or how you entered the s
 → Drop it in `temp/` — this is the designated handoff zone for transient artifacts
 → If the material produces knowledge worth keeping, promote it into the relevant domain or project output — do not leave it in temp
 
+**I want to end this session so it can be archived, with the project still open**
+→ Write a closing turn in the project's `session-log.md`, as `knowledge/flow/turn-protocol.md` §6 describes: what the repo now holds, what lived only in the conversation, and what is open and where
+→ If the next session needs more, leave a resume file in `incoming/` and force-add it (`git add -f`), only when it is fine to keep in history; the next session deletes it once used
+→ Push everything before saying the session can be archived
+
 **I want to share a file with the LLM, or set up an "incoming" folder for this repo**
 → Use the top-level `incoming/` folder. It is git-ignored apart from its `.gitkeep`, so nothing dropped there is committed or pushed (`Architecture.md` §2)
 → A session on another machine sees only what is pushed: attach the file in that session, or force-add it on purpose (`git add -f incoming/<file>`), and only for a file already known to be fine to keep here, since that puts it in history
@@ -291,3 +296,4 @@ Follow this sequence. Do not create projects before domains exist — a project 
 | 1.5 | 2026-12-14 | Step 2 setup note: a row for work in two forks at once follows `repo-mixing.md` §14, paired work. |
 | 1.6 | 2026-12-14 | Step 2: a project's row loads its `TODO.md`, as the example row now does. Step 3: a question about a project's current state reads its `TODO.md` first. |
 | 1.7 | 2026-12-14 | Quick Task Guide entry for a commit or push blocked because PowerShell is missing. |
+| 1.8 | 2026-12-14 | Quick Task Guide entry for ending a session so it can be archived, with the project still open (`turn-protocol.md` §6). |
