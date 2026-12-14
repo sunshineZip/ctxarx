@@ -573,3 +573,23 @@ Completed: Entry 1 applied.
 Next: Entry 2, paired work in `repo-mixing.md`.
 Waiting for: The owner.
 Push status: Pushed with this turn, to `main`.
+
+---
+
+## [HUMAN] — Turn 37 | 2026-12-14
+
+Approved the `ROUTING.md` entry as shown, and Phase 2.
+
+STATUS: CHECKPOINT
+
+---
+
+## [Claude] — Turn 38 | 2026-12-14
+
+**`ROUTING.md` 1.3:** the Quick Task Guide entry for a commit or push blocked because PowerShell is missing, as approved, after the entry on pushes blocked for not being on `main`. Phase 1 is complete.
+
+STATUS: CHECKPOINT
+Completed: Phase 1.
+Next: Phase 2 (`AGENTS.md`).
+Waiting for: Nothing; Phase 2 is approved.
+Push status: Pending — pushing to `main` immediately after this turn.
