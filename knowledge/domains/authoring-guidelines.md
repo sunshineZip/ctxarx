@@ -1,6 +1,6 @@
 # Domain Knowledge Authoring Guidelines
 
-Version 1.0 | 2026-10-20 | Production
+Version 1.1 | 2026-12-14 | Production
 
 ---
 
@@ -111,6 +111,8 @@ The Executive Summary gives an LLM the critical facts it needs before reading an
 - Any critical gotchas or non-obvious behaviours
 
 Because `ROUTING.md` Step 4 Level 3 loads this section on nearly every query to the domain, a `[SENSITIVE]` claim must not appear here — name the mechanism and point at the section holding it instead. See `MarkdownConventions.md` §8, which states the rule and its one carve-out.
+
+**Keep it in step with the body.** When an edit changes the status of something (built, bought, done, live, retired), search the same file's Executive Summary and any status table for the same subject and update them in the same edit. These restatements are what a session reads when it loads one section, so a stale one is the version most often believed.
 
 ### Domain declarations (`description.md`)
 
@@ -421,3 +423,4 @@ Before submitting any knowledge document for human approval:
 | Version | Date | Summary |
 |---|---|---|
 | 1.0 | 2026-10-20 | Initial version. |
+| 1.1 | 2026-12-14 | §3 Executive Summary: kept in step with the body in the same edit that changes a status. |

@@ -593,3 +593,38 @@ Completed: Phase 1.
 Next: Phase 2 (`AGENTS.md`).
 Waiting for: Nothing; Phase 2 is approved.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [HUMAN] — Turn 39 | 2026-12-14
+
+On the eleven findings filed in Turn 34: asked for them to be worked now rather than left filed. Approved a plan in four rounds, each ending at a checkpoint, with the recommended option taken for every finding and `ROUTING.md` wording shown before it is committed: round 1 conventions and wording (§2, §4–§8), round 2 validator checks (§3, §9–§11), round 3 parts (1), (2) and (4) of §1 with the rest deferred, round 4 closing. Approved round 1.
+
+STATUS: CHECKPOINT
+
+---
+
+## [Claude] — Turn 40 | 2026-12-14
+
+**Round 1, outside `ROUTING.md`: §5, §6, §7 and §8 adopted; §4 in part.** Each verified against the current files first: none of the four rules existed.
+
+**What changed.**
+- `MarkdownConventions.md` 1.2: new §10 Project TODO Discipline: a `Done` entry is one line with its turn; an open item's question is not narrowed without the human (§5, §6). Version History is now §11; nothing cited the old §10.
+- `projects/_template/TODO.md`: a one-line reminder under `## Done` (§5).
+- `knowledge/flow/turn-protocol.md` 1.1, §4: narrowing an open item waits at the CHECKPOINT, with the "that sentence is the signal" test (§6); a `Next:` line is checked against `TODO.md` before it is acted on (§4, the convergence part).
+- `knowledge/domains/authoring-guidelines.md` 1.1, §3: the Executive Summary and status tables are updated in the same edit that changes a status (§7).
+- `knowledge/flow/health-check.md` 1.1, §3 Phase 3: branches left behind, compared by patch on full history (§8).
+- `knowledge/flow/convention-enforcement.md` 1.6: the new rules mapped, all judgement, with the rejected pre-commit check named as the reason for §6's row.
+- `TODO.md` and `context/relayed-findings-2026-12-14.md` 1.1: the four marked adopted.
+
+**Proposed, not applied:** §2's Standing Rule and §4's replacement for the Route line, shown to the owner first.
+
+**Found, not touched: a committed turn-number reuse.** Commit `9fb13a7`, another session's, appended a second Turn 37 and Turn 38 after this log's Turns 37–38; `validate.ps1` reports it as an error. Per `turn-protocol.md` §1 it is raised with the owner, not resolved here. The same commit's `ROUTING.md` change carries no Version History row of its own. `scripts/commit-push.ps1` refuses only errors a change adds, so this push is not blocked by it.
+
+**Checked.** `scripts/validate.ps1`: the one error above, no new ones.
+
+STATUS: CHECKPOINT
+Completed: Round 1 outside `ROUTING.md`.
+Next: The `ROUTING.md` wording for §2 and §4, once approved; then round 2.
+Waiting for: The owner: the wording, and the turn-number reuse.
+Push status: Pending — pushing to `main` immediately after this turn.

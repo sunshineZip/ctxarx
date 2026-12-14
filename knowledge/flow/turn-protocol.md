@@ -1,6 +1,6 @@
 # Turn Protocol
 
-Version 1.0 | 2026-10-20 | Production
+Version 1.1 | 2026-12-14 | Production
 
 ---
 
@@ -118,6 +118,10 @@ Push status: [Pushed / Pending — will push after [reason for deferring]]
 
 Do not chain into the next phase without human acknowledgment after a CHECKPOINT.
 
+**Narrowing an open item is a gated change, not a routine edit.** A turn that turns an open question in a project's `TODO.md` into a narrower one ("whether" into "which", a candidate into a settled premise) surfaces that in its CHECKPOINT and waits for the human. Adding detail to an open item is not narrowing. The practical test: **if you are about to write a sentence explaining why the question has changed shape, that sentence is the signal — stop there and ask.** The rule is `MarkdownConventions.md` §10.
+
+**A `Next:` line is read later as a live instruction**, so it is the field where a stale log does harm. Before acting on one from an earlier session, check it against the project's `TODO.md`: if the file changed after the turn was written, the work may already be done.
+
 Nearly every file change in this repository should be pushed (see `ROUTING.md` Standing Rules) — push after each increment, or at minimum after finishing a segment of work, using judgement on which cadence fits the session. If `Push status` is `Pending`, say so plainly to the human in the turn itself as well — do not rely on the human reading this field. The human may end the session before the next turn, so an unflagged pending push is a silent risk of lost work.
 
 ---
@@ -147,3 +151,4 @@ If only system-level findings exist, emit `STATUS: COMPLETE, SYSTEM FLAGS PENDIN
 | Version | Date | Summary |
 |---|---|---|
 | 1.0 | 2026-10-20 | Initial version. |
+| 1.1 | 2026-12-14 | §4: narrowing an open `TODO.md` item waits at the CHECKPOINT; a `Next:` line is checked against `TODO.md` before it is acted on. |

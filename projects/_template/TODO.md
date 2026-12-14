@@ -20,4 +20,6 @@ Version 1.0 | YYYY-MM-DD | Active
 
 ## Done
 
+> One line per item: what was done, the date, and the session-log turn (`MarkdownConventions.md` §10).
+
 - [x] Project opened (YYYY-MM-DD)

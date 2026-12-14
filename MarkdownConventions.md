@@ -1,6 +1,6 @@
 # Markdown Conventions
 
-Version 1.1 | 2026-10-27 | Production
+Version 1.2 | 2026-12-14 | Production
 
 ---
 
@@ -27,7 +27,8 @@ Which of these rules are mechanically enforced and which are honour-system: `kno
 7. [Links and References](#7-links-and-references)
 8. [Validity and Confidence Signals](#8-validity-and-confidence-signals)
 9. [Writing Style](#9-writing-style)
-10. [Version History](#10-version-history)
+10. [Project TODO Discipline](#10-project-todo-discipline)
+11. [Version History](#11-version-history)
 
 ---
 
@@ -279,9 +280,19 @@ This matters most at the moment content leaves the repo. An extract, a shared su
 
 ---
 
-## 10. Version History
+## 10. Project TODO Discipline
+
+A project's `TODO.md` is a live task list, rewritten in place and exempt from Version History (§2). Two rules keep that from costing what the exemption saves.
+
+- **A `Done` entry is one line:** what was done, the date, and the `session-log.md` turn that records it. The session log is the record of what happened (`knowledge/flow/operating-principles.md` §1); a narrative in `Done` duplicates it every time the file is read, and it only grows. Compact older entries when convenient, not in a sweep.
+- **An open item's question form is load-bearing.** Adding detail, prices, links or findings to an open item needs no permission. Narrowing its question does: "whether" into "which", "if" into "when", dropping a listed option, or restating a choice as a decision. Because the file keeps no change record, a narrowed question otherwise becomes a settled premise with nothing to show it was ever open. Ask the human in the same turn; `knowledge/flow/turn-protocol.md` §4 says when to stop.
+
+---
+
+## 11. Version History
 
 | Version | Date | Summary |
 |---|---|---|
 | 1.0 | 2026-10-20 | Initial version. |
 | 1.1 | 2026-10-27 | §2: a size trigger and one warning for the Version History of the files nearly every session loads, archival permitted until back under it, and rows kept under 300 characters. |
+| 1.2 | 2026-12-14 | New §10 Project TODO Discipline: one-line `Done` entries, and an open item's question is not narrowed without the human. Version History is now §11. |

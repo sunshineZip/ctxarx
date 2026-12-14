@@ -1,6 +1,6 @@
 # Fork Health Check
 
-Version 1.0 | 2026-10-20 | Production
+Version 1.1 | 2026-12-14 | Production
 
 ---
 
@@ -76,6 +76,7 @@ So: run it, record the exact error and warning counts as your baseline, and if i
 - **Routing accuracy** — does every domain and active project have exactly one routing row, at the right load level, with section references that resolve?
 - **Stale projects** — concluded but never marked so; TODO items that read as already done, or listed both open and done; a project whose companion domain has moved on without it.
 - **Behavioural-claim hedging** — unhedged trait claims that should be pattern-based, and confidence tags that contradict a hedge in the same sentence.
+- **Branches left behind** — list the remote branches and report each with commits not on the default branch. Compare by patch (`git cherry <default> <branch>`), since work landed by rebase or cherry-pick looks unmerged by ancestry, and fetch full history first, since a shallow clone reports everything as unmerged. Judge a branch by its content, never its name. Report; the human deletes.
 - **Link integrity beyond the validator** — resolve every markdown link from its own file's directory, excluding fenced and inline code, where examples are deliberately fictional.
 
 **Phase 4 — the causal pass.** See §4. Do not skip it.
@@ -131,3 +132,4 @@ Two further constraints on the report itself:
 | Version | Date | Summary |
 |---|---|---|
 | 1.0 | 2026-10-20 | Initial version. |
+| 1.1 | 2026-12-14 | §3 Phase 3: branches left behind with work not on the default branch. |

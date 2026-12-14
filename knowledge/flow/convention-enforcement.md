@@ -1,6 +1,6 @@
 # Convention Enforcement
 
-Version 1.5 | 2026-12-14 | Production
+Version 1.6 | 2026-12-14 | Production
 
 ---
 
@@ -81,6 +81,8 @@ Source: `MarkdownConventions.md`.
 | Validity and confidence signals used correctly | §8 | Judgement | Whether a claim is verified cannot be determined from the text |
 | `[SENSITIVE]` content stays out of Executive Summaries and other always-loaded sections | §8 | Judgement | Not a gap. A scan for the tag in an Executive Summary cannot catch the typical case: a domain that classifies sensitivity per section in a local legend produces a copy in its Executive Summary that carries no tag at all. Catching it needs a reader who knows what the content is |
 | Writing style rules | §9 | Judgement | Editorial |
+| A project `Done` entry is one line with a turn pointer | §10 | Judgement | Length is measurable, but a long entry can be right; reviewed by hand |
+| An open item's question is not narrowed without the human | §10 | Judgement | A check cannot tell narrowing from adding detail; a hook requiring the session log on every edit of an open item was considered and rejected for that reason |
 
 ---
 
@@ -96,6 +98,7 @@ Source: `knowledge/domains/authoring-guidelines.md`.
 | Executive Summary present | §3 | Gap | Mandated in a fixed position and never checked for existence |
 | Required sections appear in the stated order | §3 | Gap | Presence is checked for some; order is not checked at all |
 | Index entries name key concepts, not just titles | §3 | Judgement | Whether a description is useful for routing is a judgement |
+| Executive Summary and status tables kept in step with the body | §3 | Judgement | Matching status words across sections would be noisy |
 | Every fact has one owning section | §4 | Judgement | Detecting a restated fact requires understanding it |
 | Behavioural claims are hedged | §4 | Judgement | Distinguishing a hedged pattern claim from a bare trait claim is not mechanical |
 | Cross-domain references are reciprocal | §5 | Checked | Warning, with scope-exclusion pointers worded differently from real drift |
@@ -127,6 +130,7 @@ Source: `knowledge/flow/turn-protocol.md` and `knowledge/flow/operating-principl
 | STATUS signal is in the known vocabulary | turn-protocol §2 | Checked | Warning, since forks legitimately add project-type signals |
 | BLOCKED carries Reason, Need and Suggested contact | turn-protocol §3 | Checked | Error |
 | Session log is append-only | operating-principles §2 | Checked | Error, compared against the last commit |
+| Narrowing an open item waits at the CHECKPOINT | turn-protocol §4 | Judgement | Same reason as the §10 row in §2 above |
 | CHECKPOINT and PROJECT COMPLETE field formats | turn-protocol §4, §5 | Gap | The STATUS line is checked; its required sub-fields are not |
 | Knowledge-layer edits go through a flag | operating-principles §5 | Checked | Indirectly, by the pre-commit hook requiring the session log in the same commit. Not on a clone without PowerShell that has opted into hook warnings (`Architecture.md` §6, Script portability): nothing re-runs this check after the push |
 | Findings route to the right flag type | operating-principles §5 | Judgement | Classifying a finding is the judgement the flag exists for |
@@ -175,3 +179,4 @@ Highest value first. Ranked by whether the rule is mechanically decidable, how b
 | 1.3 | 2026-10-28 | §5: the ASCII check scans PowerShell and shell scripts and the hooks only. |
 | 1.4 | 2026-10-28 | §5: the ASCII check also scans `.claude/hooks/`. |
 | 1.5 | 2026-12-14 | §4: the knowledge-layer row names the one setup where its hook does not run. |
+| 1.6 | 2026-12-14 | §2, §3, §4: rows for the TODO discipline, the Executive Summary kept in step, and the narrowing gate, all judgement. |
