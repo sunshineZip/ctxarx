@@ -820,3 +820,24 @@ Completed: Entry 4 applied; all four entries of the 2026-12-14 relay landed.
 Next: The status update for the relaying fork.
 Waiting for: The owner.
 Push status: Pushed with this turn, to `main`.
+
+---
+
+## [Claude] — Turn 53 | 2026-12-14
+
+**The 2026-12-14 relay of four findings closed, at the owner's request.** All four applied (Turns 38, 43, 51, 52); the finished group moved from `## Open` to one line under `## Done` in `TODO.md`.
+
+**Status update for the relaying fork,** the `Landed` line per entry, each with its commit (valid until this repository's next rewrite):
+
+1. Step 2 matches every row that applies: `Landed: 2026-12-14, in ROUTING.md (Route, Step 2 — Match the request and load project context)`, commit `92a654b`.
+2. Paired work across two forks: `Landed: 2026-12-14, in knowledge/flow/repo-mixing.md §14 (Paired Work: One Task, Two Forks)`, with a pointer in `ROUTING.md` Step 2's setup note, commit `bbc9ab4`.
+3. Closing a session mid-project: `Landed: 2026-12-14, in knowledge/flow/turn-protocol.md §6 (Closing a Session Mid-Project)`, with a Quick Task Guide entry in `ROUTING.md`, commit `f48e3ed`.
+4. Renaming: `Landed: 2026-12-14, in MarkdownConventions.md §7 (Links and References), When something is renamed`, commit `a9582aa`.
+
+None declined or deferred.
+
+STATUS: CHECKPOINT
+Completed: The relay closed; the status update written.
+Next: Nothing for this relay.
+Waiting for: nothing.
+Push status: Pushed with this turn, to `main`.

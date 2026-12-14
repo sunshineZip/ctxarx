@@ -78,16 +78,6 @@ These came from comparing this template with a published Claude Code setup that 
 - [ ] **A named entry type for traps.** Pitfalls that once cost real time ("this command exits 0 but does nothing", or pushing a branch's commits to `main` without checking `main` out) are among the most useful things a fork learns. Today they are scattered through prose, where nothing can list them. Choose between a signal (`[TRAP]`, `MarkdownConventions.md` §8) and a standard section in `knowledge.md` (`authoring-guidelines.md` §3), so that a session, or a later retrieval index, can find them. *Judgement.*
 - [ ] **Rank enforcement gaps by observed failures as well.** `convention-enforcement.md` §6 ranks gaps by whether a script can decide them, how badly a violation renders and how likely a fork is to hit one. It never asks whether a violation has actually happened. Add that as an input: for example, a convention broken twice in real use gets a check or a stated reason why not, and the incidents are recorded somewhere. The same reasoning argues against building checks for rules that have never failed. *Judgement.*
 
-### Relayed from a fork and adopted, 2026-12-14
-
-A third relay of the day, separate from the findings awaiting judgement above; none of the four overlaps them. All four adopted by the owner (`session-log.md` Turn 37), applied one per turn with a checkpoint after each.
-
-- [x] **Step 2 matches every row that applies.** Done 2026-12-14 (Turn 38).
-- [x] **Paired work across two repositories.** Done 2026-12-14 (Turn 43): `repo-mixing.md` §14 and a pointer in Step 2's setup note.
-- [x] **Closing a session mid-project.** Done 2026-12-14 (Turn 51): `turn-protocol.md` §6 and a Quick Task Guide entry in `ROUTING.md`.
-- [x] **Renaming.** Done 2026-12-14 (Turn 52): `MarkdownConventions.md` §7, *When something is renamed*.
-- [ ] **A status update for the fork**, per entry the `Landed` line, once all four are done.
-
 ### Deferred findings
 
 - [ ] **The rest of relayed finding §1** (deferred 2026-12-14, Turn 46): a current-picks table mapping nicknames to full identifiers in a project's `TODO.md` (3); routing rows naming decided items only generically (5), which depends on (3); and a smaller unconditional load before a Q&A answer (6), only after measuring. Full text: `context/relayed-findings-2026-12-14.md` §1. Re-raise if a fork reports a decision question that `TODO.md` alone did not answer.
@@ -164,5 +154,6 @@ Design basis: a retrieval recommendation written in a separate project. It is no
 
 ## Done
 
+- [x] Four findings relayed from a fork adopted and applied (2026-12-14): every routing row that applies, paired work across two forks, closing a session mid-project, renaming; status update for the fork in Turn 53 (Turns 37–38, 43, 51–53)
 - [x] Eleven findings relayed from a fork decided (2026-12-14): §2–§11 adopted, §1 in part with the rest under Deferred findings; per-finding status in `context/relayed-findings-2026-12-14.md` (Turns 34, 40, 42, 44, 46 and 50).
 - [x] System project created (2026-10-20)
