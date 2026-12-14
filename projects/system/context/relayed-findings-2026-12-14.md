@@ -1,6 +1,6 @@
 # Relayed Findings 2026-12-14
 
-Version 1.2 | 2026-12-14 | Draft
+Version 1.3 | 2026-12-14 | Draft
 
 ---
 
@@ -42,15 +42,15 @@ Each item is a proposal. Verify it against the current files before building any
 |---|---|---|---|
 | 1 | A factual "what did we decide?" question is not served by the routing path | Routing and conventions | Open |
 | 2 | Routing rows go stale when a project's scope moves, and nothing notices | Standing Rule; optional check | Adopted 2026-12-14: `ROUTING.md` Standing Rules; the date marker not adopted |
-| 3 | Three validator checks that would have caught a large share of a fork's health-check findings | Validator | Open |
+| 3 | Three validator checks that would have caught a large share of a fork's health-check findings | Validator | Adopted 2026-12-14: `scripts/validate.ps1`, `MarkdownConventions.md` §7 and §10 |
 | 4 | `ROUTING.md` discourages writing `session-log.md` while requiring a resuming session to read it | `ROUTING.md` wording | Adopted 2026-12-14: `ROUTING.md` Route, `turn-protocol.md` §4 |
 | 5 | No convention keeps a project `TODO.md`'s `Done` section from growing into a narrative | Convention | Adopted 2026-12-14: `MarkdownConventions.md` §10, `projects/_template/TODO.md` |
 | 6 | An open question in a project's `TODO.md` can be silently narrowed into a settled premise | Convention and turn protocol | Adopted 2026-12-14: `MarkdownConventions.md` §10, `turn-protocol.md` §4 |
 | 7 | Executive Summaries and status tables fall behind their own sections | Authoring guideline | Adopted 2026-12-14: `authoring-guidelines.md` §3 |
 | 8 | Nothing notices a session branch whose work never reached the default branch | Health check | Adopted 2026-12-14: `health-check.md` §3 |
-| 9 | A knowledge-update flag can wait for weeks with nothing surfacing it | Validator | Open |
-| 10 | The pure-ASCII script check does not cover scripts written into project folders | Validator scope | Open |
-| 11 | A reused turn number that is already pushed stays an error forever | Turn protocol and validator | Open |
+| 9 | A knowledge-update flag can wait for weeks with nothing surfacing it | Validator | Adopted 2026-12-14: `scripts/validate.ps1`, `operating-principles.md` §5 |
+| 10 | The pure-ASCII script check does not cover scripts written into project folders | Validator scope | Adopted 2026-12-14: `scripts/validate.ps1`, `Architecture.md` §6 |
+| 11 | A reused turn number that is already pushed stays an error forever | Turn protocol and validator | Adopted 2026-12-14: `scripts/validate.ps1`, `turn-protocol.md` §1 |
 
 ---
 
@@ -253,3 +253,4 @@ The validator then accepts that break. It matches role, number and date, and onl
 | 1.0 | 2026-12-14 | Initial version: eleven findings relayed from a fork, filed for judgement. |
 | 1.1 | 2026-12-14 | Status: §5–§8 adopted, §4 in progress. |
 | 1.2 | 2026-12-14 | Status: §2 and §4 adopted. |
+| 1.3 | 2026-12-14 | Status: §3 and §9–§11 adopted. |

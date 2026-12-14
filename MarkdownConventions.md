@@ -1,6 +1,6 @@
 # Markdown Conventions
 
-Version 1.2 | 2026-12-14 | Production
+Version 1.3 | 2026-12-14 | Production
 
 ---
 
@@ -236,6 +236,7 @@ Do not use `&#x20;`, `&nbsp;`, `&amp;`, or similar HTML entities. Use the litera
 - Use relative links for internal file references: `[Architecture.md](Architecture.md)`, `[description.md](knowledge/domains/example-domain/description.md)`.
 - Encode spaces as `%20` in link targets: `[My File](My%20File.md)`.
 - Do not use absolute paths for internal files — relative paths survive repo moves and forks.
+- A section reference (`§4`) names the file it points into, unless it points into the file it is written in: `` `turn-protocol.md` §4 ``. `scripts/validate.ps1` warns when one does not resolve to a numbered section, reading the file named in the 140 characters before it.
 
 ---
 
@@ -285,6 +286,7 @@ This matters most at the moment content leaves the repo. An extract, a shared su
 A project's `TODO.md` is a live task list, rewritten in place and exempt from Version History (§2). Two rules keep that from costing what the exemption saves.
 
 - **A `Done` entry is one line:** what was done, the date, and the `session-log.md` turn that records it. The session log is the record of what happened (`knowledge/flow/operating-principles.md` §1); a narrative in `Done` duplicates it every time the file is read, and it only grows. Compact older entries when convenient, not in a sweep.
+- **Open items are checkbox items, and a ticked item moves to `## Done`.** Inside a `###` group of related items under `## Open`, a ticked item may stay while the group still has open ones; a ticked item in no group, or a group whose items are all ticked, moves to `## Done`, one line each. An item written as a heading has no checkbox, so nothing can tell whether it is done. `scripts/validate.ps1` warns on each case, top-level items only: a ticked sub-step under an open item is progress.
 - **An open item's question form is load-bearing.** Adding detail, prices, links or findings to an open item needs no permission. Narrowing its question does: "whether" into "which", "if" into "when", dropping a listed option, or restating a choice as a decision. Because the file keeps no change record, a narrowed question otherwise becomes a settled premise with nothing to show it was ever open. Ask the human in the same turn; `knowledge/flow/turn-protocol.md` §4 says when to stop.
 
 ---
@@ -296,3 +298,4 @@ A project's `TODO.md` is a live task list, rewritten in place and exempt from Ve
 | 1.0 | 2026-10-20 | Initial version. |
 | 1.1 | 2026-10-27 | §2: a size trigger and one warning for the Version History of the files nearly every session loads, archival permitted until back under it, and rows kept under 300 characters. |
 | 1.2 | 2026-12-14 | New §10 Project TODO Discipline: one-line `Done` entries, and an open item's question is not narrowed without the human. Version History is now §11. |
+| 1.3 | 2026-12-14 | §10: open items are checkboxes and ticked ones move to `## Done`, with the group exception. §7: a section reference names its file. Both checked by the validator. |

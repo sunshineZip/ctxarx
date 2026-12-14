@@ -1,6 +1,6 @@
 # Turn Protocol
 
-Version 1.1 | 2026-12-14 | Production
+Version 1.2 | 2026-12-14 | Production
 
 ---
 
@@ -63,6 +63,14 @@ What to do depends on which mistake it was, and they are not equally serious.
 **A skipped number** — Turn 79 written where 78 was next. Nothing is actually lost: no turn is missing, and every reference still resolves to exactly one turn. If it is not yet committed, correct it. If it is, the gap is permanent and that is acceptable. Say so in your next turn, in one line — "Turn 78 was skipped by a miscount; numbering continues from 79" — keep counting forward, and never reuse the skipped number. `scripts/validate.ps1` reports this as a warning, deliberately: an uncorrectable finding that stayed an error would sit red forever and teach a reader to ignore errors generally.
 
 **A reused or out-of-order number** — two turns numbered 79, or 78 appended after 79. This one does real damage: every later reference to "Turn 79" becomes ambiguous, and the never-reused guarantee is what stops two concurrent sessions colliding. Fix it before committing. `scripts/validate.ps1` reports it as an error for that reason. If it has already been committed, stop and raise it with the human rather than resolving it alone — the options all involve trade-offs against the append-only rule, and that is not a session's call to make.
+
+**When the human leaves a number as it is.** Renumbering a committed turn edits it, so the usual choice is to leave it. Record that decision in a later turn with one line per breaking header, naming it exactly, at the start of a line and outside a code fence:
+
+```
+Numbering break acknowledged: [Role] — Turn 79 | YYYY-MM-DD
+```
+
+`scripts/validate.ps1` then accepts that break: it matches role, number and date, and only when the line comes after the header it names. Numbering continues from the last number used. The line is itself an append, so nothing committed changes and the mistake stays on record. The same line may record a skipped number. It records the human's decision; a session does not write one on its own judgement. Two sessions appending to one log at the same time are the usual cause: check the last turn number again after the fetch that precedes a push.
 
 The same reasoning applies to any defect sealed into a committed turn, such as a missing STATUS line: it cannot be repaired in place, so note it in the next turn and carry on. Do not silently rewrite history to make a check pass.
 
@@ -152,3 +160,4 @@ If only system-level findings exist, emit `STATUS: COMPLETE, SYSTEM FLAGS PENDIN
 |---|---|---|
 | 1.0 | 2026-10-20 | Initial version. |
 | 1.1 | 2026-12-14 | §4: narrowing an open `TODO.md` item waits at the CHECKPOINT; a `Next:` line is checked against `TODO.md` before it is acted on. |
+| 1.2 | 2026-12-14 | §1: a numbering break the human leaves is recorded with a `Numbering break acknowledged:` line, which the validator accepts. |

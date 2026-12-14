@@ -84,15 +84,15 @@ Relayed from a fork on 2026-12-14 and filed for the owner's judgement, none star
 
 - [ ] **§1:** Factual questions and the routing path: which project files a row loads, "last 3 turns" for Q&A, a current-picks table, a still-current check, facts in rows, load cost.
 - [x] **§2:** Routing rows go stale when a project's scope moves: a re-check trigger with the trace-a-sentence technique; optionally a `routing-reviewed` marker. Adopted 2026-12-14, in `ROUTING.md` Standing Rules (Turns 40, 42).
-- [ ] **§3:** Three validator checks: an Active project has Step 2 and README rows; checkbox state matches its section; `§N` references resolve. Bears on "Rank enforcement gaps by observed failures" above.
+- [x] **§3:** Three validator checks: an Active project has Step 2 and README rows; checkbox state matches its section; `§N` references resolve. Bears on "Rank enforcement gaps by observed failures" above. Adopted 2026-12-14, in `scripts/validate.ps1`, `MarkdownConventions.md` §7 and §10 (Turn 44).
 - [x] **§4:** `ROUTING.md` discourages writing `session-log.md` while Step 3 depends on reading it: a trigger list instead of the blanket line. Adopted 2026-12-14, in `ROUTING.md` Route and `turn-protocol.md` §4 (Turns 40, 42).
 - [x] **§5:** A convention that a `Done` entry is one line with a session-log pointer, and a reminder in `projects/_template/TODO.md`. Adopted 2026-12-14, in `MarkdownConventions.md` §10, `projects/_template/TODO.md` (Turn 40).
 - [x] **§6:** An open item's question form is load-bearing: narrowing it waits for the owner, gated at the CHECKPOINT. Adopted 2026-12-14, in `MarkdownConventions.md` §10, `turn-protocol.md` §4 (Turn 40).
 - [x] **§7:** Executive Summaries and status tables fall behind their own sections: a same-edit rule in `authoring-guidelines.md`. Adopted 2026-12-14, in `authoring-guidelines.md` §3 (Turn 40).
 - [x] **§8:** A health-check step listing remote branches with commits not on `main` (`git cherry`, full history first). Adopted 2026-12-14, in `health-check.md` §3 (Turn 40).
-- [ ] **§9:** `validate.ps1` lists open knowledge-update flags in project `TODO.md` files with their age.
-- [ ] **§10:** The ASCII check also scans PowerShell files in project folders, as a warning there.
-- [ ] **§11:** A reused turn number already pushed stays an error forever: an acknowledgment line the validator accepts, by the owner's decision.
+- [x] **§9:** `validate.ps1` lists open knowledge-update flags in project `TODO.md` files with their age. Adopted 2026-12-14, in `scripts/validate.ps1`, `operating-principles.md` §5 (Turn 44).
+- [x] **§10:** The ASCII check also scans PowerShell files in project folders, as a warning there. Adopted 2026-12-14, in `scripts/validate.ps1`, `Architecture.md` §6 (Turn 44).
+- [x] **§11:** A reused turn number already pushed stays an error forever: an acknowledgment line the validator accepts, by the owner's decision. Adopted 2026-12-14, in `scripts/validate.ps1`, `turn-protocol.md` §1 (Turn 44).
 
 ### Relayed from a fork and adopted, 2026-12-14
 

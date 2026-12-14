@@ -1,6 +1,6 @@
 # Fork Health Check
 
-Version 1.1 | 2026-12-14 | Production
+Version 1.2 | 2026-12-14 | Production
 
 ---
 
@@ -72,7 +72,7 @@ So: run it, record the exact error and warning counts as your baseline, and if i
 - **Index and content divergence** — an entry naming a section that moved, or a description that no longer describes its section; an Executive Summary that no longer reflects what is operationally critical.
 - **Stale claims** — time-sensitive content carrying no signal, deadlines and target dates silently passed, preconditions ("once X exists") already satisfied.
 - **Token bloat** — prose that should be a table; an Executive Summary grown past what a time-constrained session needs. Measure in characters, not lines: one long bullet defeats a line-based threshold.
-- **Split and retire candidates** — apply §8's actual test (does a task ever need the whole file?), never a size threshold. Record the outcome as a `Split assessed` declaration (`authoring-guidelines.md` §3) so the next session does not re-litigate it.
+- **Split and retire candidates** — apply `authoring-guidelines.md` §8's actual test (does a task ever need the whole file?), never a size threshold. Record the outcome as a `Split assessed` declaration (`authoring-guidelines.md` §3) so the next session does not re-litigate it.
 - **Routing accuracy** — does every domain and active project have exactly one routing row, at the right load level, with section references that resolve?
 - **Stale projects** — concluded but never marked so; TODO items that read as already done, or listed both open and done; a project whose companion domain has moved on without it.
 - **Behavioural-claim hedging** — unhedged trait claims that should be pattern-based, and confidence tags that contradict a hedge in the same sentence.
@@ -133,3 +133,4 @@ Two further constraints on the report itself:
 |---|---|---|
 | 1.0 | 2026-10-20 | Initial version. |
 | 1.1 | 2026-12-14 | §3 Phase 3: branches left behind with work not on the default branch. |
+| 1.2 | 2026-12-14 | §3 Phase 3: the split test's §8 reference names its file. |

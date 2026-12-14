@@ -1,6 +1,6 @@
 # Convention Enforcement
 
-Version 1.6 | 2026-12-14 | Production
+Version 1.7 | 2026-12-14 | Production
 
 ---
 
@@ -77,11 +77,13 @@ Source: `MarkdownConventions.md`.
 | No empty table cells | §5 | Gap | Mechanical and unchecked |
 | One topic per table, short headers | §5 | Judgement | Editorial |
 | Fenced code blocks with language hints | §6 | Judgement | Whether a hint helps depends on the content |
+| Section references resolve to a numbered section | §7 | Checked | Warning. The target is the file named in the 140 characters before the reference, else the file itself; table rows naming no file are skipped, as their numbers usually cite the document a heading above names |
 | Internal links are relative, spaces encoded | §7 | Checked | Partially — links from domain files into sources and the reference index are resolved; other internal links are not |
 | Validity and confidence signals used correctly | §8 | Judgement | Whether a claim is verified cannot be determined from the text |
 | `[SENSITIVE]` content stays out of Executive Summaries and other always-loaded sections | §8 | Judgement | Not a gap. A scan for the tag in an Executive Summary cannot catch the typical case: a domain that classifies sensitivity per section in a local legend produces a copy in its Executive Summary that carries no tag at all. Catching it needs a reader who knows what the content is |
 | Writing style rules | §9 | Judgement | Editorial |
 | A project `Done` entry is one line with a turn pointer | §10 | Judgement | Length is measurable, but a long entry can be right; reviewed by hand |
+| Ticked items move to `## Done`; nothing unticked sits there | §10 | Checked | Warning, top-level items only. Under `## Open` it flags a ticked item in no group and a `###` group whose items are all ticked |
 | An open item's question is not narrowed without the human | §10 | Judgement | A check cannot tell narrowing from adding detail; a hook requiring the session log on every edit of an open item was considered and rejected for that reason |
 
 ---
@@ -125,7 +127,7 @@ Source: `knowledge/flow/turn-protocol.md` and `knowledge/flow/operating-principl
 | While `TEMPLATE.md` exists, the repository holds nothing personal or fork-specific | ROUTING Hard Constraints | Checked | For listed terms only. `scripts/template-content-check.ps1` checks the lines each commit adds to files against the owner's term list: from the pre-commit hook, from `scripts/commit-push.ps1` after staging, from the pre-push hook for every commit not yet on a remote, and in the GitHub Action. Its `-All` mode scans every tracked file once. It does nothing in a fork. Not shapes, since the template's documentation holds invented examples on purpose. The rule is also stated wherever a session starts (`scripts/sync-check.ps1`, `CLAUDE.md`, `.github/copilot-instructions.md`). Anything not on the list, including a fork name nobody enrolled, stays a judgement |
 | Git metadata names no AI tool and carries no personal identity | ROUTING Hard Constraints | Checked | Not by `validate.ps1`, which checks only that the files exist. `scripts/commit-metadata-check.ps1` runs from the commit-msg hook, from the pre-push hook for every commit not yet on a remote, and from `scripts/commit-push.ps1` whether or not hooks are active. Attribution and identity are errors with no override; a plain mention is an error that one command can override. GitHub's own identity is accepted as committer, never as author, on pushed commits only. The GitHub Action `.github/workflows/privacy-check.yml` runs it again on every push, including commits made in GitHub's web interface, and on pull request titles and descriptions, after the fact. File contents are not checked |
 | Git metadata carries no personal or sensitive information | ROUTING Hard Constraints | Checked | Not by `validate.ps1`, which checks only that the files exist. `scripts/privacy-check.ps1` runs from the commit-msg hook, from the pre-push hook for every commit not yet on a remote and every branch and tag name, and from `scripts/commit-push.ps1` whether or not hooks are active. Shapes (email, phone and CPR numbers, IBAN) are always checked; the owner's hashed term list, from `git config privacy.listPath`, `PRIVACY_TERMS` or a committed `.privacy/denylist.csv`, only where the key is present, with a warning where it is not. Errors, no override. `scripts/privacy-check-test.ps1` tests it. The GitHub Action `.github/workflows/privacy-check.yml` runs it again on every push and on pull request titles and descriptions, after the fact, and fails without the key once the repository's list has entries. What counts as personal beyond the shapes and listed terms stays a judgement |
-| Turn numbers are sequential, never reused | turn-protocol §1 | Checked | Two severities, because only one of the two failures is fixable. A reused or out-of-order number is an error — it makes later references ambiguous. A skipped number is a warning: append-only makes it uncorrectable once committed, and an error nobody can clear teaches a reader to ignore errors |
+| Turn numbers are sequential, never reused | turn-protocol §1 | Checked | Two severities, because only one of the two failures is fixable. A reused or out-of-order number is an error — it makes later references ambiguous. A skipped number is a warning: append-only makes it uncorrectable once committed, and an error nobody can clear teaches a reader to ignore errors A break the human chooses to leave is accepted once a later turn acknowledges it by name. |
 | Every non-HUMAN turn ends with a STATUS line | turn-protocol §1 | Checked | Error. HUMAN turns are exempt by design |
 | STATUS signal is in the known vocabulary | turn-protocol §2 | Checked | Warning, since forks legitimately add project-type signals |
 | BLOCKED carries Reason, Need and Suggested contact | turn-protocol §3 | Checked | Error |
@@ -133,6 +135,7 @@ Source: `knowledge/flow/turn-protocol.md` and `knowledge/flow/operating-principl
 | Narrowing an open item waits at the CHECKPOINT | turn-protocol §4 | Judgement | Same reason as the §10 row in §2 above |
 | CHECKPOINT and PROJECT COMPLETE field formats | turn-protocol §4, §5 | Gap | The STATUS line is checked; its required sub-fields are not |
 | Knowledge-layer edits go through a flag | operating-principles §5 | Checked | Indirectly, by the pre-commit hook requiring the session log in the same commit. Not on a clone without PowerShell that has opted into hook warnings (`Architecture.md` §6, Script portability): nothing re-runs this check after the push |
+| A knowledge flag waiting for review is visible, with its age | operating-principles §5 | Checked | Lists each flag under `## Open` in a project `TODO.md` with its `Raised:` date; warning after 14 days. Scans raw text, since flags sit in code fences |
 | Findings route to the right flag type | operating-principles §5 | Judgement | Classifying a finding is the judgement the flag exists for |
 
 ---
@@ -144,13 +147,14 @@ These run but map to no rule in the convention documents. They are structural pr
 - Required root files, entry point, flow files and git hook scripts all exist.
 - `core.hooksPath` is actually set to `.githooks` in this clone — warning, because a fresh clone does not inherit it and the hooks are inert until it is.
 - No PowerShell or shell script under `scripts/`, `.githooks/` or `.claude/hooks/` contains a non-ASCII character — error. It scans `.ps1`, `.psm1`, `.psd1` and `.sh` files and files without an extension, as the hooks are; other kinds of script a fork keeps there, such as Python, are not parsed by PowerShell and are not scanned. Stated in `Architecture.md` §6 (Script portability) rather than in a convention document, because it is a property of executable files rather than of authored prose. A single em dash stops a `.ps1` parsing under Windows PowerShell 5.1, which takes the validator down with it: this is the one check whose failure disables every other check in this file, so it is an error rather than a warning. The rationale sits in full above the check itself in `scripts/validate.ps1`, on the assumption that whoever trips it will be reading the script, not this map.
+- No PowerShell file elsewhere in the repository contains a non-ASCII character — warning. Stated in `Architecture.md` §6 (Script portability). A warning, not an error, because such a file breaks only itself.
 - The three git hooks and `.claude/hooks/session-start.sh` are stored with the executable bit — error. Stated in `Architecture.md` §6 (Script portability). Without it, git on Linux and macOS skips the hook with only a hint, and the session-start hook cannot run, so the layers they carry go quiet with nothing visibly wrong. It reads the mode from git's index, which is the same on every platform.
 - No file sits in `incoming/` other than its `.gitkeep` — warning. Stated in `Architecture.md` §2. It reads the folder itself, recursively, because the folder is git-ignored and git cannot see what is in it.
 - No header line or Version History row carries a date in the future — warning. The first check in this repo that compares a date against *today* rather than against another date in the repo. Both are permanent append-only records, so a wrong date written into one cannot be corrected cleanly afterwards.
 - No unchecked item in a project `TODO.md`, or in a domain's optional Open Items / Next Actions section, states a deadline that has already passed — warning. Deliberately narrow: most past dates in open items record when an item was *raised*, not a deadline, so an unscoped check is mostly noise. Requiring a deadline cue word and excluding dates that follow a recording verb leaves close to only the real ones. Its cue list is English and a fork working in another language will need to extend it.
 - Every domain has a description and a knowledge file.
 - The domain index's Last Updated column is not older than the domain's own files.
-- A retired project no longer has a live routing row.
+- A retired project no longer has a live routing row, and an Active one has one; where `README.md` has a table naming project folders, an Active project has a row there too. Project names are compared with everything but letters and digits removed.
 
 ---
 
@@ -180,3 +184,4 @@ Highest value first. Ranked by whether the rule is mechanically decidable, how b
 | 1.4 | 2026-10-28 | §5: the ASCII check also scans `.claude/hooks/`. |
 | 1.5 | 2026-12-14 | §4: the knowledge-layer row names the one setup where its hook does not run. |
 | 1.6 | 2026-12-14 | §2, §3, §4: rows for the TODO discipline, the Executive Summary kept in step, and the narrowing gate, all judgement. |
+| 1.7 | 2026-12-14 | Round 2 of the relayed findings: rows for section references, checkbox placement, waiting knowledge flags, active projects' routing rows, project-folder PowerShell files and acknowledged numbering breaks. |

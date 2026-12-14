@@ -1,6 +1,6 @@
 # Operating Principles
 
-Version 1.0 | 2026-10-20 | Production
+Version 1.1 | 2026-12-14 | Production
 
 ---
 
@@ -89,12 +89,15 @@ If you discover during a project that something in the knowledge layer (`knowled
 ```
 [FLAG FOR KNOWLEDGE UPDATE]
 Source: Project [name], Turn [N]
+Raised: YYYY-MM-DD
 File: knowledge/[path/to/file.md]
 Issue: [Describe the problem precisely]
 Proposed change: [Draft replacement text or description of what should change]
 ```
 
 The flag is reviewed by the human, who approves, edits, or rejects it. Only after approval is the change committed to `knowledge/`.
+
+**Until it is decided, the flag also sits under `## Open` in the project's `TODO.md`**, where it can be removed once settled; a turn in the append-only session log cannot be. `scripts/validate.ps1` lists every flag it finds there with its `Raised:` date and warns once one has waited more than 14 days, since a flag nobody sees leaves the knowledge file stating the wrong thing to every session that loads it.
 
 **When processing correspondence** (emails, messages, documents) from a person or organization already covered by a domain — or clearly belonging in one — also watch for behavioral and argumentative-style signals worth flagging (see `authoring-guidelines.md` §4, Behavioral and communication-style notes), not just the logistical content. The same flag-and-confirm process applies; nothing about this content type is captured automatically.
 
@@ -150,3 +153,4 @@ Same confirm-before-writing gate as above. Once confirmed, log it per `knowledge
 | Version | Date | Summary |
 |---|---|---|
 | 1.0 | 2026-10-20 | Initial version. |
+| 1.1 | 2026-12-14 | §5: a knowledge flag carries a `Raised:` date and sits in the project's `TODO.md` until decided; the validator lists it and warns after 14 days. |

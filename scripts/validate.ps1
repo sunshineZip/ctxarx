@@ -413,6 +413,16 @@ foreach ($projectDir in $projectDirs) {
     $turnMatches = [regex]::Matches($scanText, "(?m)^## \[([^\]]+)\] \u2014 Turn (\d+) \| ($dateFieldPattern)\s*`$")
     $expectedNext = 1
 
+    # --- A numbering break the human has decided to leave is recorded in a later turn,
+    #     one line per breaking header, naming it exactly:
+    #       Numbering break acknowledged: [Role] \u2014 Turn N | YYYY-MM-DD
+    #     (with the em dash, as in the turn header). A break is accepted only when such a
+    #     line names its role, number and date and comes after the header, outside a code
+    #     fence, so it cannot be written in advance, point at the wrong turn or be quoted
+    #     by accident. Without it, a reuse the human chose to keep would stay an error on
+    #     every run for good. See turn-protocol.md section 1. ---
+    $ackMatches = [regex]::Matches($scanText, "(?m)^Numbering break acknowledged: \[([^\]]+)\] \u2014 Turn (\d+) \| ($dateFieldPattern)\s*`$")
+
     for ($i = 0; $i -lt $turnMatches.Count; $i++) {
         $m = $turnMatches[$i]
         $role = $m.Groups[1].Value
@@ -428,12 +438,18 @@ foreach ($projectDir in $projectDirs) {
         #     or backwards number does break something real -- it makes "Turn 79"
         #     ambiguous and defeats the guarantee that stops two concurrent sessions
         #     colliding. So: gap warns, reuse errors. See turn-protocol.md section 1. ---
-        if ($turnNum -gt $expectedNext) {
+        $acknowledged = $false
+        foreach ($ack in $ackMatches) {
+            if ($ack.Index -gt $m.Index -and $ack.Groups[1].Value -eq $role -and [int]$ack.Groups[2].Value -eq $turnNum -and $ack.Groups[3].Value -eq $m.Groups[3].Value) { $acknowledged = $true; break }
+        }
+        if ($acknowledged) {
+            # Recorded by the human's decision; numbering continues from this header.
+        } elseif ($turnNum -gt $expectedNext) {
             $skippedDescription = if (($turnNum - $expectedNext) -eq 1) { "Turn $expectedNext" } else { "Turns $expectedNext-$($turnNum - 1)" }
             $gapLead = if ($expectedNext -eq 1) { "the log starts at Turn $turnNum" } else { "Turn $turnNum follows Turn $($expectedNext - 1)" }
             Add-ValidationWarning "'$($projectDir.Name)/session-log.md': $gapLead, skipping $skippedDescription. If that turn is already committed the gap is permanent -- renumbering it would edit a prior turn. Note the skip in your next turn, keep counting forward, and never reuse the number (turn-protocol.md section 1)"
         } elseif ($turnNum -lt $expectedNext) {
-            Add-ValidationError "'$($projectDir.Name)/session-log.md': Turn $turnNum is reused or out of order -- expected Turn $expectedNext. Unlike a skipped number this must be fixed before committing: a repeated number makes every later reference to it ambiguous (turn-protocol.md section 1)"
+            Add-ValidationError "'$($projectDir.Name)/session-log.md': Turn $turnNum is reused or out of order -- expected Turn $expectedNext. Unlike a skipped number this must be fixed before committing: a repeated number makes every later reference to it ambiguous. If it is already committed, raise it with the human; if the human leaves it, a later turn acknowledges it (turn-protocol.md section 1)"
         }
         $expectedNext = $turnNum + 1
 
@@ -769,9 +785,202 @@ if (Test-Path $routingPath) {
     }
 }
 
+# "Garden Project Phase 2" in a routing row and "garden-project-phase2" as a folder are
+# the same project: compare with everything but letters and digits stripped from both.
+function Get-NormalizedProjectName {
+    param([string]$Value)
+    return ($Value.ToLower() -replace '[^a-z0-9]', '')
+}
+$step2Normalized = @($step2ProjectNames | ForEach-Object { Get-NormalizedProjectName $_ })
+
 foreach ($name in $retiredProjects) {
-    if ($step2ProjectNames -contains $name.ToLower()) {
+    if ($step2Normalized -contains (Get-NormalizedProjectName $name)) {
         Add-ValidationWarning "Project '$name' is marked Retired but still has a routing row in ROUTING.md Step 2 -- remove the row so new work isn't routed there"
+    }
+}
+
+# --- The other direction: an Active project must be reachable. Opening a project is a
+#     multi-step manual process (ROUTING.md Quick Task Guide) and its last steps, the
+#     routing row and, where a fork keeps one, the README.md Projects row, have no other
+#     backstop: a fork lost a routing row three times and a README row once, each found
+#     only by a hand audit. The README direction runs only when README.md has a table
+#     naming project folders, since the template's own README has none. ---
+$readmeProjectNames = @()
+$readmePath = Join-Path $repoRoot "README.md"
+if (Test-Path $readmePath) {
+    $readmeText = Remove-CodeFences -Text (Get-Content -Path $readmePath -Raw -Encoding UTF8)
+    foreach ($readmeLine in ($readmeText -split "`r?`n")) {
+        if (-not $readmeLine.Trim().StartsWith("|")) { continue }
+        foreach ($rm in [regex]::Matches($readmeLine, '`projects/([a-zA-Z0-9_-]+)/`')) {
+            if ($rm.Groups[1].Value -eq "_template") { continue }
+            $readmeProjectNames += (Get-NormalizedProjectName $rm.Groups[1].Value)
+        }
+    }
+}
+foreach ($name in $activeProjects) {
+    $normalized = Get-NormalizedProjectName $name
+    if ($step2Normalized -notcontains $normalized) {
+        Add-ValidationWarning "Project '$name' is Active but has no routing row in ROUTING.md Step 2 -- a request about it will not route there"
+    }
+    if ($readmeProjectNames.Count -gt 0 -and $readmeProjectNames -notcontains $normalized) {
+        Add-ValidationWarning "Project '$name' is Active but has no row in README.md's Projects table"
+    }
+}
+
+# --- Checkbox state agrees with where an item sits (MarkdownConventions.md section 10).
+#     The checkbox is the only fast signal of what is outstanding. Top-level items only:
+#     a ticked sub-step under an open parent is progress, not a misplaced item. Under
+#     "## Open" a ticked item may stay inside a "###" group of related items while the
+#     group still has open ones; a ticked item in no group, or a group whose items are
+#     all ticked, belongs under "## Done". Retired projects are archive and skipped. ---
+foreach ($projectDir in $projectDirs) {
+    if ($retiredProjects -contains $projectDir.Name) { continue }
+    $todoPath = Join-Path $projectDir.FullName "TODO.md"
+    if (-not (Test-Path $todoPath)) { continue }
+    # Fenced blocks are blanked rather than removed, so reported line numbers stay right.
+    $todoLines = [regex]::Replace((Get-Content -Path $todoPath -Raw -Encoding UTF8), '(?s)```.*?```', { param($fence) $fence.Value -replace '[^\n]', '' }) -split "`r?`n"
+    $section = ""
+    $group = $null
+    $groupOpen = 0
+    $groupTicked = 0
+    $lineNo = 0
+    $closeGroup = {
+        if ($section -eq "Open" -and $group -and $groupTicked -gt 0 -and $groupOpen -eq 0) {
+            Add-ValidationWarning "'$($projectDir.Name)/TODO.md': every item under '### $group' is ticked -- move them to '## Done', one line each (MarkdownConventions.md section 10)"
+        }
+    }
+    foreach ($line in $todoLines) {
+        $lineNo++
+        $h2 = [regex]::Match($line, '^## (.+?)\s*$')
+        $h3 = [regex]::Match($line, '^### (.+?)\s*$')
+        if ($h2.Success) { & $closeGroup; $section = $h2.Groups[1].Value; $group = $null; $groupOpen = 0; $groupTicked = 0; continue }
+        if ($h3.Success) { & $closeGroup; $group = $h3.Groups[1].Value; $groupOpen = 0; $groupTicked = 0; continue }
+        if ($line -match '^- \[x\]') {
+            if ($section -eq "Open") {
+                $groupTicked++
+                if (-not $group) {
+                    Add-ValidationWarning "'$($projectDir.Name)/TODO.md' line ${lineNo}: a ticked item under '## Open' in no group -- move it to '## Done' (MarkdownConventions.md section 10)"
+                }
+            }
+        } elseif ($line -match '^- \[ \]') {
+            $groupOpen++
+            if ($section -eq "Done") {
+                Add-ValidationWarning "'$($projectDir.Name)/TODO.md' line ${lineNo}: an unticked item under '## Done'"
+            }
+        }
+    }
+    & $closeGroup
+}
+
+# --- Knowledge-update flags waiting for review (operating-principles.md section 5).
+#     A flag sits wherever it was raised and nothing gathers flags, so one can wait for
+#     weeks while the knowledge file keeps stating the wrong thing: in a fork, a
+#     verified flag waited four weeks unseen. Lists each flag found in a project TODO.md
+#     outside "## Done", with its Raised: date, and warns past 14 days. Scans the raw
+#     text, because the flag is normally written inside a code fence, and counts only a
+#     line that is the tag alone, so a mention of the tag in prose is not a flag. ---
+$knowledgeFlagMaxAgeDays = 14
+foreach ($projectDir in $projectDirs) {
+    if ($retiredProjects -contains $projectDir.Name) { continue }
+    $todoPath = Join-Path $projectDir.FullName "TODO.md"
+    if (-not (Test-Path $todoPath)) { continue }
+    $todoLines = (Get-Content -Path $todoPath -Raw -Encoding UTF8) -split "`r?`n"
+    $section = ""
+    for ($li = 0; $li -lt $todoLines.Count; $li++) {
+        $h2 = [regex]::Match($todoLines[$li], '^## (.+?)\s*$')
+        if ($h2.Success) { $section = $h2.Groups[1].Value; continue }
+        if ($section -eq "Done" -or $section -match 'Version History') { continue }
+        if ($todoLines[$li] -notmatch '^\s*\[FLAG FOR KNOWLEDGE UPDATE\]\s*$') { continue }
+        $raised = $null
+        for ($lj = $li + 1; $lj -lt [Math]::Min($li + 8, $todoLines.Count); $lj++) {
+            $rd = [regex]::Match($todoLines[$lj], '^\s*Raised:\s*(\d{4}-\d{2}-\d{2})')
+            if ($rd.Success) { $raised = $rd.Groups[1].Value; break }
+        }
+        $where = "'$($projectDir.Name)/TODO.md' line $($li + 1)"
+        if (-not $raised) {
+            Write-Host "Knowledge flag waiting: $where (no Raised: date, so its age is unknown)"
+            continue
+        }
+        $ageDays = ($today - [datetime]::ParseExact($raised, 'yyyy-MM-dd', $null)).Days
+        if ($ageDays -gt $knowledgeFlagMaxAgeDays) {
+            Add-ValidationWarning "${where}: a knowledge-update flag raised $raised has waited $ageDays days for the human's review (operating-principles.md section 5)"
+        } else {
+            Write-Host "Knowledge flag waiting: $where (raised $raised, $ageDays days ago)"
+        }
+    }
+}
+
+# --- Section references resolve. A "section N" reference written with the section
+#     sign is prose, not a link, so nothing else verifies it; in a fork's health check
+#     six of 42 findings were broken section references while every markdown link
+#     resolved. Warning only, and conservative: code fences and everything from the
+#     Version History heading on are skipped; the target is the last known file or
+#     domain name in the 140 characters before the reference, else the file itself (a
+#     description.md's own references go to its knowledge.md); and a decimal reference
+#     into a file with no numbered subsections is taken as a citation of an outside
+#     document. \u00A7 is the section sign, escaped to keep this file pure ASCII. ---
+$sectionRefTargets = @{
+    'markdownconventions.md'  = (Join-Path $repoRoot "MarkdownConventions.md")
+    'architecture.md'         = (Join-Path $repoRoot "Architecture.md")
+    'authoring-guidelines.md' = (Join-Path $domainsPath "authoring-guidelines.md")
+}
+foreach ($flowFile in (Get-ChildItem -Path $flowPath -Filter "*.md" -File -ErrorAction SilentlyContinue)) {
+    $sectionRefTargets[$flowFile.Name.ToLower()] = $flowFile.FullName
+}
+foreach ($domainDir in $domainDirs) {
+    $sectionRefTargets[$domainDir.Name.ToLower()] = (Join-Path $domainDir.FullName "knowledge.md")
+}
+$sectionNumberCache = @{}
+function Get-SectionNumbers {
+    param([string]$Path)
+    if ($sectionNumberCache.ContainsKey($Path)) { return $sectionNumberCache[$Path] }
+    $result = @()
+    if (Test-Path $Path) {
+        foreach ($sm in [regex]::Matches((Get-Content -Path $Path -Raw -Encoding UTF8), '(?m)^#{2,3}\s+(\d+(?:\.\d+)*)\.?\s')) {
+            $result += $sm.Groups[1].Value.TrimEnd('.')
+        }
+    }
+    $sectionNumberCache[$Path] = $result
+    return $result
+}
+$sectionRefFiles = @()
+$sectionRefFiles += Get-ChildItem -Path $domainsPath -Recurse -Filter "*.md" -File -ErrorAction SilentlyContinue |
+    Where-Object { $_.FullName -notmatch '[\\/]sources[\\/]' -and $_.FullName -notmatch '[\\/]_template[\\/]' }
+$sectionRefFiles += Get-ChildItem -Path $flowPath -Filter "*.md" -File -ErrorAction SilentlyContinue
+$sectionRefFiles += Get-Item -Path (Join-Path $repoRoot "MarkdownConventions.md"), (Join-Path $repoRoot "Architecture.md"), (Join-Path $repoRoot "ROUTING.md") -ErrorAction SilentlyContinue
+foreach ($src in $sectionRefFiles) {
+    $srcRel = Get-RepoRelativePath -FullPath $src.FullName
+    $body = ((Remove-CodeFences -Text (Get-Content -Path $src.FullName -Raw -Encoding UTF8)) -split '(?m)^## (?:\d+\.\s*)?Version History')[0]
+    foreach ($line in ($body -split "`r?`n")) {
+        foreach ($rm in [regex]::Matches($line, '\u00A7(\d+(?:\.\d+)*)')) {
+            $start = [Math]::Max(0, $rm.Index - 140)
+            $before = $line.Substring($start, $rm.Index - $start).ToLower()
+            $targetKey = $null
+            $targetPos = -1
+            foreach ($key in $sectionRefTargets.Keys) {
+                $pos = $before.LastIndexOf($key)
+                if ($pos -gt $targetPos) { $targetPos = $pos; $targetKey = $key }
+            }
+            if ($null -eq $targetKey -and $before -match 'knowledge\.md') { continue }
+            # A table row with no file named before the reference is usually a column of
+            # section numbers in the document a heading above the table names (as in
+            # convention-enforcement.md), which this line-based check cannot see.
+            if ($null -eq $targetKey -and $line.TrimStart().StartsWith('|')) { continue }
+            if ($targetKey) {
+                $targetPath = $sectionRefTargets[$targetKey]
+            } elseif ($src.Name -eq "description.md") {
+                $targetPath = Join-Path $src.DirectoryName "knowledge.md"
+            } else {
+                $targetPath = $src.FullName
+            }
+            $nums = @(Get-SectionNumbers -Path $targetPath)
+            if ($nums.Count -eq 0) { continue }
+            $ref = $rm.Groups[1].Value
+            if ($ref.Contains('.') -and -not ($nums | Where-Object { $_.Contains('.') })) { continue }
+            if ($nums -notcontains $ref) {
+                Add-ValidationWarning "'$srcRel': section $ref does not resolve to a numbered section in '$(Get-RepoRelativePath -FullPath $targetPath)'"
+            }
+        }
     }
 }
 
@@ -1327,6 +1536,25 @@ foreach ($asciiScanRoot in $asciiScanRoots) {
             $relScriptPath = Get-RepoRelativePath -FullPath $scriptFile.FullName
             Add-ValidationError "'$relScriptPath' line $lineNo contains the non-ASCII character $codePoint -- PowerShell and shell scripts, and the hooks, must be pure ASCII or they fail to parse under Windows PowerShell 5.1 (see the rationale above this check in validate.ps1)"
         }
+    }
+}
+
+# --- PowerShell files elsewhere in the repository, typically scripts a fork writes into a
+#     project folder for one of its own Windows machines. The same parse failure applies
+#     on that machine, so they are checked too, but as a warning: the error above exists
+#     because a broken validator disables every other check, and a project script breaks
+#     only itself. .git/ and temp/ are skipped. Shell scripts and other languages outside
+#     the three folders are not scanned, since PowerShell never parses them. ---
+$asciiScannedRootsPattern = '^(scripts|\.githooks|\.claude/hooks)/'
+foreach ($scriptFile in (Get-ChildItem -Path $repoRoot -File -Recurse -ErrorAction SilentlyContinue | Where-Object { $_.Extension -in @('.ps1', '.psm1', '.psd1') })) {
+    $relScriptPath = Get-RepoRelativePath -FullPath $scriptFile.FullName
+    if ($relScriptPath -match $asciiScannedRootsPattern -or $relScriptPath -match '^(\.git|temp)/') { continue }
+    $scriptText = [System.Text.Encoding]::UTF8.GetString([System.IO.File]::ReadAllBytes($scriptFile.FullName))
+    $nonAscii = [regex]::Match($scriptText, '[^\x00-\x7F]')
+    if ($nonAscii.Success) {
+        $lineNo = ($scriptText.Substring(0, $nonAscii.Index) -split "`n").Count
+        $codePoint = "U+{0:X4}" -f [int]$nonAscii.Value[0]
+        Add-ValidationWarning "'$relScriptPath' line $lineNo contains the non-ASCII character $codePoint -- under Windows PowerShell 5.1 this script will not parse (Architecture.md section 6, Script portability)"
     }
 }
 

@@ -667,3 +667,36 @@ Completed: Entry 2 applied.
 Next: Entry 3, closing a session mid-project.
 Waiting for: The owner.
 Push status: Pushed with this turn, to `main`.
+
+---
+
+## [Claude] — Turn 44 | 2026-12-14
+
+**Round 2: the validator checks, §3, §9, §10 and §11 adopted.** Each verified absent first. Ported from the relaying fork's implementations, made pure ASCII and fitted to this repository.
+
+**What changed.**
+- `scripts/validate.ps1`:
+  - An Active project has a Step 2 routing row, and a `README.md` row where README has a table naming project folders (it has none here, so that half is idle). Project names are compared with everything but letters and digits removed, now in the retired-project check too, which missed "Garden Project Phase 2" against `garden-project-phase2` (§3).
+  - Checkbox placement in project `TODO.md` files: a ticked item in no group under `## Open`, a `###` group whose items are all ticked, an unticked item under `## Done`; top-level items only. **Changed from the fork's version:** this repository ticks items in place inside groups under `## Open`, so a plain "no ticked item under Open" rule would have fired on its own practice. The group rule is silent on the current files (§3).
+  - Section references resolve to a numbered section, the target read from the file named before the reference. Table rows naming no file are skipped: the first run gave 13 warnings, all from `convention-enforcement.md`'s tables, whose Section columns cite the document named above each table. The fourteenth was real and is fixed (§3).
+  - Knowledge flags under `## Open` in a project `TODO.md` are listed with their `Raised:` date; warning after 14 days (§9).
+  - PowerShell files outside `scripts/`, `.githooks/` and `.claude/hooks/` are checked for non-ASCII characters, as a warning (§10).
+  - A numbering break is accepted when a later turn acknowledges it by role, number and date (§11).
+- `knowledge/flow/turn-protocol.md` 1.2, §1: the acknowledgment line, as the human's decision, and re-checking the last turn number after the fetch before a push.
+- `knowledge/flow/operating-principles.md` 1.1, §5: a `Raised:` line in the flag format; a waiting flag sits in the project's `TODO.md`.
+- `MarkdownConventions.md` 1.3: §10, open items are checkboxes and ticked ones move to `## Done`, with the group exception; §7, a section reference names its file.
+- `Architecture.md` 1.7, §6 Script portability: project-folder PowerShell files, as a warning.
+- `knowledge/flow/health-check.md` 1.2: the split test's §8 names its file, the reference the new check found.
+- `knowledge/flow/convention-enforcement.md` 1.7: the new checks mapped.
+
+**Tested** in a scratch copy with planted violations: each check fires once, with the right line; an indented ticked sub-step, a group with open items, a prose mention of the flag tag and a valid reference stay silent. The acknowledgment is accepted after the break it names, and refused before it and inside a code fence. `validate.ps1` parses under PowerShell 7 with no errors and is ASCII-only; not run under Windows PowerShell 5.1, which is not available here.
+
+**The committed reuse of Turns 37–38** (Turn 40), acknowledged as the owner decided in Turn 41. Only the second `[HUMAN]` Turn 37 breaks the sequence; Turn 38 after it follows on.
+
+Numbering break acknowledged: [HUMAN] — Turn 37 | 2026-12-14
+
+STATUS: CHECKPOINT
+Completed: Round 2.
+Next: Round 3, §1 parts (1), (2) and (4), with `ROUTING.md` wording shown first.
+Waiting for: The owner.
+Push status: Pending — pushing to `main` immediately after this turn.
