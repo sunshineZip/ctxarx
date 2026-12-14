@@ -487,3 +487,31 @@ Completed: The proposal recorded as deferred, with its blueprint.
 Next: The status update for the relaying fork.
 Waiting for: The owner.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [HUMAN] — Turn 33 | 2026-12-14
+
+Relayed eleven findings from a fork, for judgement, and asked for them to be filed here rather than worked now.
+
+STATUS: CHECKPOINT
+
+---
+
+## [Claude] — Turn 34 | 2026-12-14
+
+**Eleven relayed findings filed, none applied.** The fork had checked each against this repository's `main` at `89ba172` by contents and written it as a general case; read through again here for anything naming a fork, a person or a machine before recording.
+
+**What changed.**
+- `projects/system/context/relayed-findings-2026-12-14.md` (new, Draft): the eleven findings as received, each with its evidence, proposal and what to decide, and a status table. It states that it is not a rule. It lives in the project layer, like the profile-routing blueprint, so an upstream sync does not carry it to forks.
+- `TODO.md`: a new subsection, *Relayed findings awaiting judgement*, with one item per finding pointing to its section. Finding §3 bears on the existing item about ranking enforcement gaps by observed failures, and says so.
+
+**Already resolved here, so not relayed:** a history rewrite breaking forks' sync markers (`upstream-sync.md` §2 and §7), and AI attribution in commit metadata.
+
+**Checked.** `scripts/validate.ps1`: no issues. `scripts/template-content-check.ps1` on the staged lines: no listed term. The new text names no fork, path, person or machine.
+
+STATUS: CHECKPOINT
+Completed: The relayed findings filed for judgement.
+Next: The status update for the relaying fork.
+Waiting for: The owner, to decide the items one at a time.
+Push status: Pending — pushing to `main` immediately after this turn.

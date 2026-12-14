@@ -75,6 +75,22 @@ These came from comparing this template with a published Claude Code setup that 
 - [ ] **A named entry type for traps.** Pitfalls that once cost real time ("this command exits 0 but does nothing", or pushing a branch's commits to `main` without checking `main` out) are among the most useful things a fork learns. Today they are scattered through prose, where nothing can list them. Choose between a signal (`[TRAP]`, `MarkdownConventions.md` §8) and a standard section in `knowledge.md` (`authoring-guidelines.md` §3), so that a session, or a later retrieval index, can find them. *Judgement.*
 - [ ] **Rank enforcement gaps by observed failures as well.** `convention-enforcement.md` §6 ranks gaps by whether a script can decide them, how badly a violation renders and how likely a fork is to hit one. It never asks whether a violation has actually happened. Add that as an input: for example, a convention broken twice in real use gets a check or a stated reason why not, and the incidents are recorded somewhere. The same reasoning argues against building checks for rules that have never failed. *Judgement.*
 
+### Relayed findings awaiting judgement
+
+Relayed from a fork on 2026-12-14 and filed for the owner's judgement, none started. Each item's full text, with the fork's evidence and proposals, is in `context/relayed-findings-2026-12-14.md` under the section given. Verify against the current files before building anything.
+
+- [ ] **§1:** Factual questions and the routing path: which project files a row loads, "last 3 turns" for Q&A, a current-picks table, a still-current check, facts in rows, load cost.
+- [ ] **§2:** Routing rows go stale when a project's scope moves: a re-check trigger with the trace-a-sentence technique; optionally a `routing-reviewed` marker.
+- [ ] **§3:** Three validator checks: an Active project has Step 2 and README rows; checkbox state matches its section; `§N` references resolve. Bears on "Rank enforcement gaps by observed failures" above.
+- [ ] **§4:** `ROUTING.md` discourages writing `session-log.md` while Step 3 depends on reading it: a trigger list instead of the blanket line.
+- [ ] **§5:** A convention that a `Done` entry is one line with a session-log pointer, and a reminder in `projects/_template/TODO.md`.
+- [ ] **§6:** An open item's question form is load-bearing: narrowing it waits for the owner, gated at the CHECKPOINT.
+- [ ] **§7:** Executive Summaries and status tables fall behind their own sections: a same-edit rule in `authoring-guidelines.md`.
+- [ ] **§8:** A health-check step listing remote branches with commits not on `main` (`git cherry`, full history first).
+- [ ] **§9:** `validate.ps1` lists open knowledge-update flags in project `TODO.md` files with their age.
+- [ ] **§10:** The ASCII check also scans PowerShell files in project folders, as a warning there.
+- [ ] **§11:** A reused turn number already pushed stays an error forever: an acknowledgment line the validator accepts, by the owner's decision.
+
 ### Deferred findings
 
 - [ ] **A home for structured records** (relayed from a fork, deferred on 2026-10-27; re-raise after the fork's first year-end use, early 2027 at the soonest). Figures that change often and are calculated over (amounts, balances, quantities, dates) fit neither the knowledge layer nor the project layer, so forks keep them as Markdown tables in knowledge documents, where they drift, get totalled by hand and go stale under per-edit approval. The proposed pattern: an optional top-level `data/` folder, one subfolder per data set with a README, a specification, a Frictionless Table Schema and one CSV per table; its own change rule (rows change without approval when a source backs them and are reported in the same turn, the schema only with approval); a validator per data set called from `validate.ps1`; totals computed by script, never in context; a line-ending rule for the data CSVs only. After about two weeks in one fork it had held up: about 30 tables and 11,000 rows, six minor schema versions without a breaking change, about 40 validator rules, a second project adopting it unchanged, documents repointed to the tables, script-computed totals in place of typed ones, and calculations reproducing past official figures in tests. Not yet shown: months of maintenance under unapproved row changes, a first real decision made from the tables, and the change rule holding for anyone but its first owner. When ported, the template ships the folder convention, the change rule and a validator skeleton, never a data set.
