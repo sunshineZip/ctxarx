@@ -1,6 +1,6 @@
 # Routing
 
-Version 1.2 | 2026-10-28 | Production
+Version 1.3 | 2026-12-14 | Production
 
 ---
 
@@ -44,7 +44,7 @@ Then load:
 
 ### Step 2 — Match the request and load project context
 
-Read the first message. Match one row. Load the listed files before responding.
+Read the first message. Match every row that applies, and load the listed files for each before responding. A request often matches a subject row and a cross-cutting row: a supplier's invoice for a project matches that project's row and a finance row.
 
 | If the request concerns... | Project | Also load |
 |---|---|---|
@@ -54,7 +54,7 @@ Read the first message. Match one row. Load the listed files before responding.
 | A broad question about how this system works | General | `knowledge/flow/operating-principles.md` §1 only — no project files needed |
 | Intent cannot be determined | — | Ask one clarifying question. Do nothing else until answered. |
 
-> **Setup note:** Add one row per domain and one row per project as you build out your instance. Remove the example rows before going to production. See `knowledge/domains/index.md` for the domain registry.
+> **Setup note:** Add one row per domain and one row per project as you build out your instance. Remove the example rows before going to production. When two rows can apply to the same request, give at least one a disambiguation clause saying which row owns what, and that the other applies too. The fallback rows (no match, intent unclear) apply only when no other row does. See `knowledge/domains/index.md` for the domain registry.
 
 > **Retirement note:** When a project is retired (see Quick Task Guide), remove its row from this table — its files stay in `projects/[name]/` for history, but new requests should not be routed there by default. Re-add the row if the project is reactivated.
 
@@ -280,3 +280,4 @@ Follow this sequence. Do not create projects before domains exist — a project 
 | 1.0 | 2026-10-20 | Initial version. |
 | 1.1 | 2026-10-27 | `incoming/` is git-ignored: the `temp/` Hard Constraint and the intake task-guide entry say so. |
 | 1.2 | 2026-10-28 | Step 1 and two sync-check task-guide lines cite the right `git-collaboration.md` sections, with their names. |
+| 1.3 | 2026-12-14 | Step 2 matches every row that applies, not one; the setup note asks for disambiguation clauses where rows combine. |

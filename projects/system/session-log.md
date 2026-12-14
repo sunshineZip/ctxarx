@@ -545,3 +545,31 @@ Completed: Phase 1, apart from the `ROUTING.md` entry.
 Next: The `ROUTING.md` entry once approved, then Phase 2 (`AGENTS.md`). Turns 33 and 34 are another session's, filed meanwhile; this relay's turns continue here.
 Waiting for: The owner.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [HUMAN] — Turn 37 | 2026-12-14
+
+Relayed four findings from a fork: Step 2 loads one row; work spanning two sibling repositories has no routing-row pattern; a session can only be closed formally at PROJECT COMPLETE; nothing says which references change on a rename. After the plan, adopted all four: entry 1 with the Step 2 text as shown, entry 2 as an optional section in `repo-mixing.md`, entries 3 and 4 as proposed.
+
+STATUS: CHECKPOINT
+
+---
+
+## [Claude] — Turn 38 | 2026-12-14
+
+**Entry 1 — Step 2 matches every row that applies.** Verified first: Step 2 read "Match one row." The fork's evidence: a bill check matched only a project's row and missed a double payment that a finance row's records already showed. Searched the repository for other text assuming one row per request. Only Step 2's first line and its setup note do; `routing-rules.md`, `Architecture.md` and the IDE entry point do not.
+
+**What changed.**
+- `ROUTING.md` (1.3), Step 2's first line: match every row that applies and load the listed files for each, with a generic example (a supplier's invoice matches a project's row and a finance row). The setup note: give rows that combine a disambiguation clause saying which owns what and that the other applies too; the fallback rows apply only when no other row does. The text was shown to the owner before it was written.
+- `projects/system/TODO.md`: the four relayed entries as items; this one done.
+
+**Traced against the example table.** "How is the example project going?" matches the example-project row alone. "Change how routing works" matches the System row alone. A request about an example-domain topic that also asks to add a domain matches both rows, and each loads its own files. "Hello" matches no row: the fallback "intent cannot be determined" applies, since no other row does. Step 4's hierarchy keeps a second matched domain at its `description.md` unless the task needs more.
+
+**Concurrent sessions.** Turns 33–36 are two other relays' sessions, pushed while this one worked; this relay's turns are 37 onward. The first push of this turn was refused by the rebase, nothing was pushed, and the same edits were made again on top of them. None of the eleven findings filed in Turn 34 overlaps these four; the nearest, routing rows going stale, is a different problem.
+
+STATUS: CHECKPOINT
+Completed: Entry 1 applied.
+Next: Entry 2, paired work in `repo-mixing.md`.
+Waiting for: The owner.
+Push status: Pushed with this turn, to `main`.

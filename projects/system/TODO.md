@@ -94,6 +94,16 @@ Relayed from a fork on 2026-12-14 and filed for the owner's judgement, none star
 - [ ] **§10:** The ASCII check also scans PowerShell files in project folders, as a warning there.
 - [ ] **§11:** A reused turn number already pushed stays an error forever: an acknowledgment line the validator accepts, by the owner's decision.
 
+### Relayed from a fork and adopted, 2026-12-14
+
+A third relay of the day, separate from the findings awaiting judgement above; none of the four overlaps them. All four adopted by the owner (`session-log.md` Turn 37), applied one per turn with a checkpoint after each.
+
+- [x] **Step 2 matches every row that applies.** Done 2026-12-14 (Turn 38).
+- [ ] **Paired work across two repositories:** an optional section in `knowledge/flow/repo-mixing.md` beside home and guest, the routing-row pattern, and a pointer in Step 2's setup note.
+- [ ] **Closing a session mid-project:** a new section in `knowledge/flow/turn-protocol.md` and a Quick Task Guide entry in `ROUTING.md`.
+- [ ] **Renaming:** a paragraph in `MarkdownConventions.md` §7 (Links and References): pointers take the new name, records keep the old.
+- [ ] **A status update for the fork**, per entry the `Landed` line, once all four are done.
+
 ### Deferred findings
 
 - [ ] **A home for structured records** (relayed from a fork, deferred on 2026-10-27; re-raise after the fork's first year-end use, early 2027 at the soonest). Figures that change often and are calculated over (amounts, balances, quantities, dates) fit neither the knowledge layer nor the project layer, so forks keep them as Markdown tables in knowledge documents, where they drift, get totalled by hand and go stale under per-edit approval. The proposed pattern: an optional top-level `data/` folder, one subfolder per data set with a README, a specification, a Frictionless Table Schema and one CSV per table; its own change rule (rows change without approval when a source backs them and are reported in the same turn, the schema only with approval); a validator per data set called from `validate.ps1`; totals computed by script, never in context; a line-ending rule for the data CSVs only. After about two weeks in one fork it had held up: about 30 tables and 11,000 rows, six minor schema versions without a breaking change, about 40 validator rules, a second project adopting it unchanged, documents repointed to the tables, script-computed totals in place of typed ones, and calculations reproducing past official figures in tests. Not yet shown: months of maintenance under unapproved row changes, a first real decision made from the tables, and the change rule holding for anyone but its first owner. When ported, the template ships the folder convention, the change rule and a validator skeleton, never a data set.
