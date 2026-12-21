@@ -950,3 +950,28 @@ Completed: The three approved fixes.
 Next: A phased plan towards making the template public, for the owner's approval.
 Waiting for: The owner.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [HUMAN] — Turn 61 | 2026-12-21
+
+Approved the four-phase plan towards making the template public and started Phase 1, the owner's decisions. Decided: switch the existing repository to public, history included; ship the system project's record as it is; contributions closed for now, to be opened later, keeping upkeep low meanwhile. On the licence, asked for one that keeps the option of a patent open and requires users to credit the template.
+
+STATUS: CHECKPOINT
+
+---
+
+## [Claude] — Turn 62 | 2026-12-21
+
+**Phase 1 decisions recorded,** three of four:
+- **History:** the existing repository is switched to public after the Phase 2 audit; no fresh single-commit repository.
+- **What ships:** the system project's session log, TODO and `context/` notes, as they are, after the audit reads them.
+- **Contributions:** closed for now. Issues off, the README says contributions are not yet accepted, and GitHub's interaction limits restrict issues, comments and pull requests to existing collaborators (renewed every six months at most). A contributing guide follows when the owner opens up.
+
+**Licence: open.** Explained to the owner that publishing is itself a public disclosure, so under absolute-novelty rules such as the European Patent Convention's, it removes the option of a patent whatever the licence says; the US allows the inventor one year. A licence can at most avoid granting patent rights. Options put to the owner: CC BY 4.0 (attribution required, patent rights expressly not licensed), the Clear BSD licence (BSD-3-Clause-Clear: permissive, expressly grants no patent rights, copyright notice kept in copies), or both, one for documentation and one for scripts. No licence can require credit for private use; attribution applies when a copy is shared.
+
+STATUS: CHECKPOINT
+Completed: Three of the four Phase 1 decisions.
+Next: The licence decision; then Phase 2, the read-only audit.
+Waiting for: The owner.
+Push status: Pending — pushing to `main` immediately after this turn.
