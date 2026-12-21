@@ -1,6 +1,6 @@
 # Template Repository
 
-Version 1.0 | 2026-10-20 | Production
+Version 1.1 | 2026-12-21 | Production
 
 ---
 
@@ -8,7 +8,7 @@ Version 1.0 | 2026-10-20 | Production
 
 Marks this repository as the template itself, not a fork of it. While this file exists at the repository root, nothing personal and nothing specific to one fork belongs anywhere in the repository. Every session is told so at start-up, and `ROUTING.md` states it as a Hard Constraint.
 
-**If you have just created a fork from this template, delete this file** (`Architecture.md` §6). A fork holds its owner's own material, and this rule does not apply there.
+**If this is your own new copy of the template, open a session and say "set up my copy".** The session walks you through setup (`knowledge/flow/first-run.md`), starting by deleting this file: a copy holds its owner's own material, and this rule does not apply there. Setting up by hand follows `Architecture.md` §6.
 
 ---
 
@@ -38,3 +38,4 @@ A finding relayed from a fork is rewritten as a general case: roles instead of n
 | Version | Date | Summary |
 |---|---|---|
 | 1.0 | 2026-10-20 | Initial version. |
+| 1.1 | 2026-12-21 | A new copy's owner says "set up my copy" to start the guided first run. |

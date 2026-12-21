@@ -920,3 +920,33 @@ Next: The relaying fork's status update, done in that fork.
 Waiting for: Nothing.
 Push status: Pending — pushing to `main` immediately after this turn.
 
+
+---
+
+## [HUMAN] — Turn 59 | 2026-12-21
+
+Asked for a review of the template before sharing it with someone who will make their own copy for personal material and is not a developer, and whether the template has a guided first run for a new copy. After the review, approved three fixes: a guided first run, the README's setup steps, and privacy pointers for a new owner. Next, to start working towards making the template public.
+
+STATUS: CHECKPOINT
+
+---
+
+## [Claude] — Turn 60 | 2026-12-21
+
+**Review findings.** The content holds nothing personal and `scripts/validate.ps1` passed. The setup steps existed only as lists (`Architecture.md` §6, the README, a Quick Task Guide entry); nothing guided a new owner through them. In a new copy, `TEMPLATE.md` makes every session refuse personal material until someone deletes it; the copy inherits the template's own system log and work list, which its sessions would take as their own; and `.branch-authorization` carries the template owner's consent, not the new owner's. On GitHub, checked against GitHub's own documentation: a personal-account private repository can give collaborators write access only, never read-only; a fork of a private repository is deleted when its owner loses access to the upstream or the upstream is deleted, and inherits the upstream's access settings; a repository made with "Use this template" starts with a single commit and has no link back.
+
+**What changed.**
+- `knowledge/flow/first-run.md` 1.0 (new): a session walks a new copy's owner through setup in plain language, doing the file work. It confirms the copy first, checks where the copy lives before anything personal goes in (private; a standalone copy rather than a fork for personal material; GitHub email privacy), then carries out `Architecture.md` §6 one step at a time. Deleting `TEMPLATE.md` comes first. The inherited system log gets a boundary turn, appended, never edited. It closes with what a private repository and git history mean for personal material, and the optional term list and companion repository.
+- `ROUTING.md` 1.10: a Step 2 row for setting up a new copy, with a clause separating it from the System row, and a Quick Task Guide entry ahead of the fresh-fork sequence.
+- `TEMPLATE.md` 1.1 and `scripts/sync-check.ps1`'s template banner: a new copy's owner says "set up my copy".
+- `Architecture.md` 1.9: §2 lists the new file; §6 points to the guided run, and step 1 recommends a private copy made with "Use this template" over a fork for personal material, with why.
+- `README.md` 1.4: the setup list is three steps, a private copy, the guided run, then subject areas and projects, with the full list in `Architecture.md` §6. This ends the stale "copy `example-domain/`" step.
+- `TODO.md`: the Fresh-fork setup checklist gains the steps it lacked and points to the guided run; the README item narrowed to the diagram and header; a Done line.
+
+**Not tested:** a walkthrough in a real new copy. The first one, run in person by the owner of a new copy, is the test.
+
+STATUS: CHECKPOINT
+Completed: The three approved fixes.
+Next: A phased plan towards making the template public, for the owner's approval.
+Waiting for: The owner.
+Push status: Pending — pushing to `main` immediately after this turn.

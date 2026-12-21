@@ -40,7 +40,7 @@ Each item below is enough to start from. They are system-layer work, logged in `
 
 **Setup descriptions:**
 
-- [ ] **`README.md` disagrees with the rest of the template.** Step 4 says to copy `example-domain/` where everything else says `_template/`; its setup list and folder diagram do not match `Architecture.md` §6 and §2; it has no header line. Repoint step 4, and replace the list and diagram with pointers to `Architecture.md`.
+- [ ] **`README.md`'s folder diagram and header disagree with the rest of the template.** The diagram does not match `Architecture.md` §2, and the file has no header line. Replace the diagram with a pointer to `Architecture.md` §2, and add the header. The setup list was replaced on 2026-12-21 (Turn 60).
 - [ ] **`Architecture.md` §2's file tree is incomplete:** it lists 2 of the 14 scripts and omits `.githooks/`, `.claude/`, `.github/workflows/`, `.gitattributes` and `.branch-authorization`. Complete it, and consider a check against `git ls-files`.
 - [ ] **The example domain lacks the template's structure** (no `## Declarations`). Bring it up to `_template/`, or retire it now that `_template/` exists. *Judgement.*
 - [ ] **`repo-mixing.md` does not fully reflect the `Mixable into other forks` declaration:** §6, §11, §12 step 2 and §13 speak of a registry or of Working Constraints, and §2 cites a "copy `example-domain/`" step where the rest of the template says `_template/`.
@@ -90,6 +90,12 @@ These came from comparing this template with a published Claude Code setup that 
 
 ### Fresh-fork setup
 
+A session walks a new copy's owner through this list when they say "set up my copy" (`knowledge/flow/first-run.md`).
+
+- [ ] Confirm the copy is private, and the owner's own rather than a fork if it will hold personal material (`first-run.md` §3)
+- [ ] Delete `TEMPLATE.md`, before anything personal goes in
+- [ ] Append a turn to `projects/system/session-log.md` marking where this copy's own record starts, and replace this file's template items with the copy's own (`first-run.md` §4 step 5)
+- [ ] Add the System Maintenance Pass and `projects/system/upstream-baseline.txt` (`knowledge/flow/upstream-sync.md` §2)
 - [ ] Replace `knowledge/domains/example-domain/` with your first real knowledge domain
 - [ ] Replace `projects/example-project/` with your first real initiative project
 - [ ] Update ROUTING.md Step 2 routing table — replace placeholder rows with your domains and projects
@@ -154,6 +160,7 @@ Design basis: a retrieval recommendation written in a separate project. It is no
 
 ## Done
 
+- [x] Guided first run for a new copy (2026-12-21): `knowledge/flow/first-run.md`, its routing row, the session-start banner hint, a standalone private copy recommended over a fork, and the README setup list (Turns 59–60)
 - [x] Two findings relayed from a fork applied (2026-12-14): an opt-in warning for hooks without PowerShell, and `AGENTS.md` as every tool's entry point (Turns 35–36, 47–48, 55–56)
 - [x] Four findings relayed from a fork adopted and applied (2026-12-14): every routing row that applies, paired work across two forks, closing a session mid-project, renaming; status update for the fork in Turn 53 (Turns 37–38, 43, 51–53)
 - [x] Eleven findings relayed from a fork decided (2026-12-14): §2–§11 adopted, §1 in part with the rest under Deferred findings; per-finding status in `context/relayed-findings-2026-12-14.md` (Turns 34, 40, 42, 44, 46 and 50).

@@ -25,15 +25,11 @@ For the full structural design: see [Architecture.md](Architecture.md).
 
 ## Setting up a new instance
 
-1. Fork or copy this repo, naming it as you like, and delete `TEMPLATE.md`: it marks the template itself, and your fork will hold your own material.
-2. Update `AGENTS.md`, every AI tool's entry point — replace `[Project Name]` with your initiative name.
-3. Update `ROUTING.md` — replace the routing table rows with your projects and domains.
-4. Define your domains — copy `knowledge/domains/example-domain/`, rename, fill in the content.
-5. Register domains in `knowledge/domains/index.md`.
-6. Create your first project — copy `projects/_template/`, rename, write Turn 1 in `session-log.md`.
-7. Delete `example-domain/` and `example-project/` once replaced.
-8. (Optional) If this instance will systematically handle real sensitive/confidential third-party material at volume — not just the occasional secret — set up the companion-repository pattern in `knowledge/flow/restricted-tier.md` before ingesting real source material. Most forks won't need this; occasional sensitive content is already covered by `ROUTING.md`'s Hard Constraints and pre-commit secret check.
-9. (Optional) If you run more than one fork of this template and want to deliberately combine them in a single session — e.g. pulling one fork's domain knowledge into another's project — see `knowledge/flow/repo-mixing.md` before mixing repos for the first time. Most single-fork setups won't need this.
+1. **Make your own copy.** On GitHub, use **Use this template**, choose your own account, and set it to **Private**. Prefer this to a fork if the copy will hold anything personal: a fork of a private repository stays tied to it and is deleted with it (`knowledge/flow/first-run.md` §3).
+2. **Open an AI session in your copy and say "set up my copy".** The session walks you through the rest in plain language and does the file work: it removes `TEMPLATE.md`, checks your commit identity, records your own consent for it to push, starts the system record fresh and sets up template updates (`knowledge/flow/first-run.md`).
+3. **Then add your own subject areas and projects.** The session can guide this too, or see `ROUTING.md`'s Quick Task Guide, "This is a fresh fork…".
+
+The full list of setup steps, for doing it by hand: [Architecture.md](Architecture.md) §6. Optional patterns, each with its own guide: a separate companion repository for large amounts of other people's sensitive material (`knowledge/flow/restricted-tier.md`), and combining two copies in one session (`knowledge/flow/repo-mixing.md`).
 
 For domain authoring standards: see [knowledge/domains/authoring-guidelines.md](knowledge/domains/authoring-guidelines.md).
 
@@ -104,3 +100,4 @@ For domain authoring standards: see [knowledge/domains/authoring-guidelines.md](
 | 1.1 | 2026-10-27 | Folder diagram: `incoming/` is git-ignored. |
 | 1.2 | 2026-10-27 | A fork's name is its owner's choice; the setup steps no longer prescribe one. |
 | 1.3 | 2026-12-14 | Setup step 2 and the folder diagram: `AGENTS.md` is every AI tool's entry point. |
+| 1.4 | 2026-12-21 | Setup: make a private copy with Use this template, then the guided first run; the full list points to `Architecture.md` §6, ending the stale copy-`example-domain/` step. |

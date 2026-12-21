@@ -1,6 +1,6 @@
 # Routing
 
-Version 1.9 | 2026-12-14 | Production
+Version 1.10 | 2026-12-21 | Production
 
 ---
 
@@ -49,6 +49,7 @@ Read the first message. Match every row that applies, and load the listed files 
 | If the request concerns... | Project | Also load |
 |---|---|---|
 | Changes to or questions about the context architecture itself — adding domains, modifying routing or protocols, structural improvements, or any work that changes how this system operates | System | `projects/system/TODO.md` |
+| Setting up a new copy of this template — the human says this repository is their own new copy, or asks to set it up. This row owns the setup; the System row above owns changes to how the system works | First run | `knowledge/flow/first-run.md` · `projects/system/TODO.md` |
 | [Describe the topic covered by example-domain here] | example-project | `projects/example-project/TODO.md` · `knowledge/domains/example-domain/description.md` · `knowledge/domains/example-domain/knowledge.md` |
 | A task that does not match any row above | New Project | Ask: what should it be called, and what does done look like? Do not create files until answered. |
 | A broad question about how this system works | General | `knowledge/flow/operating-principles.md` §1 only — no project files needed |
@@ -266,6 +267,10 @@ Apply these in every session regardless of project type or how you entered the s
 → Add a routing row in `ROUTING.md` Step 2 that loads the project's `TODO.md` (Step 2's setup note)
 → Confirm to the human in plain language that the project is open and ready
 
+**I've just made my own copy of this template**
+→ `knowledge/flow/first-run.md` — a session walks the owner through setup in plain language and does the file work: confirm the copy is private and not a fork, delete `TEMPLATE.md`, set the commit identity, record the owner's own push consent, start the system record fresh, track template updates
+→ Run it before anything personal goes in, and before the sequence below
+
 **This is a fresh fork with no domains or projects yet — where do I start?**
 
 Follow this sequence. Do not create projects before domains exist — a project without domain knowledge loads nothing useful.
@@ -298,3 +303,4 @@ Follow this sequence. Do not create projects before domains exist — a project 
 | 1.7 | 2026-12-14 | Quick Task Guide entry for a commit or push blocked because PowerShell is missing. |
 | 1.8 | 2026-12-14 | Quick Task Guide entry for ending a session so it can be archived, with the project still open (`turn-protocol.md` §6). |
 | 1.9 | 2026-12-14 | Document Purpose: `AGENTS.md` sends every AI tool here. |
+| 1.10 | 2026-12-21 | Step 2 row and Quick Task Guide entry for setting up a new copy (`knowledge/flow/first-run.md`). |
