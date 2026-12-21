@@ -975,3 +975,25 @@ Completed: Three of the four Phase 1 decisions.
 Next: The licence decision; then Phase 2, the read-only audit.
 Waiting for: The owner.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [HUMAN] — Turn 63 | 2026-12-21
+
+Asked for the two-licence option in plain words, then chose it: CC BY 4.0 for the documentation and the Clear BSD licence for the scripts.
+
+STATUS: CHECKPOINT
+
+---
+
+## [Claude] — Turn 64 | 2026-12-21
+
+**Licence decided:** CC BY 4.0 for the documentation, all Markdown; the Clear BSD licence (BSD-3-Clause-Clear) for the code: `scripts/`, `.githooks/`, `.claude/hooks/` and `.github/workflows/`. One `LICENSE` file at the root says which files go with which licence and carries both texts. It is written in Phase 3, which also settles the copyright holder's name, whether the file says that material a copy's owner adds is theirs, and whether `knowledge/flow/upstream-sync.md` §3 tracks it.
+
+**Phase 1 is complete:** switch the existing repository; ship the system record as it is; contributions closed for now; the two licences.
+
+STATUS: CHECKPOINT
+Completed: Phase 1, the owner's decisions.
+Next: Phase 2, the read-only audit, once the owner says to start.
+Waiting for: The owner.
+Push status: Pending — pushing to `main` immediately after this turn.
