@@ -1072,3 +1072,35 @@ Completed: The copyright holder decided.
 Next: The name's exact spelling and whether it is on the term list; approval of the two wordings; then Phase 3.
 Waiting for: The owner.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [HUMAN] — Turn 71 | 2026-12-22
+
+Gave the name for the copyright line, confirmed it is on the owner's term list, and approved both `ROUTING.md` wordings as shown: the template rule's one exception, and the "every push publishes" constraint. Phase 3 to proceed.
+
+STATUS: CHECKPOINT
+
+---
+
+## [Claude] — Turn 72 | 2026-12-22
+
+**Phase 3: the changes for going public.**
+
+**What changed.**
+- `LICENSE` (new): which licence covers which files, the owner's copyright line, how to credit, and that what a copy's owner adds is theirs. `LICENSES/CC-BY-4.0.txt` and `LICENSES/BSD-3-Clause-Clear.txt` (new): the full texts, word for word from the SPDX licence list, placeholders left in as the REUSE layout does; `LICENSE` says the copyright notice is its own. No repository address is written in: it is outside the approved exception.
+- `ROUTING.md` 1.11: the template rule's one exception and the "every push publishes" constraint, worded as approved. One sentence of the template rule also changed from "may be published" to "is public", to match.
+- `TEMPLATE.md` 1.2: the same exception, and the template described as public. `scripts/sync-check.ps1`: the banner says the template is public and every push publishes.
+- `scripts/template-content-check.ps1`: lines starting `Copyright (c) ` in `LICENSE`, and `Copyright (c) ` or `ctxarx by ` in `README.md`, are exempt; nothing else. `scripts/privacy-check-test.ps1`: a case for it, 82 of 82 passing; it fails with the exemption removed.
+- `README.md` 1.5: rewritten for strangers: header, status (shared as it is, no contributions yet), what it needs, the Danish privacy formats, a copy made with "Use this template", the licence and a credit line. The folder diagram is replaced by a pointer to `Architecture.md` §2, closing that part of the README item.
+- **Found while writing it: a fork of the public template is public,** and GitHub does not let a fork be made private. `knowledge/flow/first-run.md` 1.1 §3 and `Architecture.md` 1.10 §6 step 1 say so; `first-run.md` §5 adds what the licence means for a copy; `Architecture.md` §2 lists the licence files.
+- `knowledge/flow/upstream-sync.md` 1.7, §3: `LICENSE` and `LICENSES/` are never touched by a sync. `convention-enforcement.md` 1.9 and `privacy-setup.md` 1.2: the exemption.
+- `TODO.md`: "Only if the template goes public" became "Going public", with what is done and what is left.
+
+**Not checked here:** the exemption against the owner's real term list, since this container has no key. The owner's local term check before the switch covers it.
+
+STATUS: CHECKPOINT
+Completed: Phase 3.
+Next: Phase 4, GitHub's settings and the switch, after the owner's local term check.
+Waiting for: The owner.
+Push status: Pending — pushing to `main` immediately after this turn.

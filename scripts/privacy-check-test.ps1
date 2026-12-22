@@ -554,6 +554,19 @@ try {
         @([regex]::Escape('.hidden-notes.md:1 -- person-a')) @('Get-Item', 'Could not find')
     & $gitExe -C $tmpRoot rm -q -f .hidden-notes.md 2>$null
 
+    # --- The owner's credit lines: a listed name is allowed only on a line starting
+    #     "Copyright (c) " in LICENSE, or "Copyright (c) " or "ctxarx by " in README.md. ---
+    Write-Utf8 ([System.IO.Path]::Combine($tmpRoot, 'LICENSE')) "Copyright (c) 2026 Jane Doe`n`nLicensed by Jane Doe`nctxarx by Jane Doe`n"
+    Write-Utf8 ([System.IO.Path]::Combine($tmpRoot, 'README.md')) "Copyright (c) 2026 Jane Doe`nctxarx by Jane Doe, licensed as stated`nWritten by Jane Doe`n"
+    Write-Utf8 ([System.IO.Path]::Combine($tmpRoot, 'other.md')) "Copyright (c) 2026 Jane Doe`n"
+    & $gitExe -C $tmpRoot add LICENSE README.md other.md 2>$null
+    Assert-Result 'content: the owner''s credit lines are exempt, in those two files only' `
+        (Invoke-Check -Arguments @('-Staged') -Key $testKey -Script $contentPath) 1 `
+        @([regex]::Escape('LICENSE:3 -- person-a'), [regex]::Escape('LICENSE:4 -- person-a'),
+          [regex]::Escape('README.md:3 -- person-a'), [regex]::Escape('other.md:1 -- person-a')) `
+        @([regex]::Escape('LICENSE:1 --'), [regex]::Escape('README.md:1 --'), [regex]::Escape('README.md:2 --'))
+    & $gitExe -C $tmpRoot rm -q -f LICENSE README.md other.md 2>$null
+
     # --- Scope 'template': a term such as a fork's name, fine in that fork but never
     #     in the template. ---
     $forkRows = (Get-PrivacyNewRows $hmac 'sample-fork' 'fork-1' 'template' (New-Object 'System.Collections.Generic.HashSet[string]')).Rows

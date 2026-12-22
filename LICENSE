@@ -1,0 +1,31 @@
+ctxarx
+
+Copyright (c) 2026 Nikolaj Boe
+
+ctxarx is published under two licences: one for its code, one for everything
+else.
+
+  Code: every file under scripts/, .githooks/, .claude/hooks/ and
+  .github/workflows/.
+  The Clear BSD License (SPDX: BSD-3-Clause-Clear).
+  Full text: LICENSES/BSD-3-Clause-Clear.txt. The copyright notice it refers
+  to is the one above; "[Owner Organization]" in it means the copyright holder.
+
+  Everything else, including every Markdown file and the configuration files.
+  Creative Commons Attribution 4.0 International (SPDX: CC-BY-4.0).
+  Full text: LICENSES/CC-BY-4.0.txt.
+
+Neither licence grants any patent rights.
+
+Crediting ctxarx
+
+When you share ctxarx, or a work based on it, credit it: its name, the
+copyright holder named above, a link to where you got it, the licences, and
+whether you changed it. A line in your README is enough; README.md gives one
+ready to copy. Keeping this file with the copy covers the code's notice.
+
+Copies of this template
+
+These licences cover the template's own files. What the owner of a copy adds
+is theirs, under whatever terms they choose. A copy kept private owes nothing;
+the conditions above apply when a copy is shared.

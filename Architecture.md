@@ -1,6 +1,6 @@
 # ctxarx — System Design
 
-Version 1.9 | 2026-12-21 | Production
+Version 1.10 | 2026-12-22 | Production
 
 ---
 
@@ -58,6 +58,8 @@ The session log only ever grows — no entries are deleted or edited after the f
 ```
 [repo-name]/
   README.md                           <- Human overview — what this is and how to set it up
+  LICENSE                             ← Which licence covers which files, the copyright holder, how to credit
+  LICENSES/                           ← The licences' full texts: CC-BY-4.0.txt, BSD-3-Clause-Clear.txt
   TEMPLATE.md                         ← Marks the template itself; nothing personal or fork-specific goes in while it exists — deleted in every fork
   AGENTS.md                           ← Entry point for every AI tool — sends sessions to ROUTING.md and holds the standing rules
   CLAUDE.md                           ← Claude Code entry point — imports AGENTS.md
@@ -215,7 +217,7 @@ Do not act on knowledge-layer or system-layer changes from within another projec
 
 To fork this template for a new initiative, follow the steps below. A session can walk the new owner through them instead, in plain language, doing the file work itself: they say "set up my copy" (`knowledge/flow/first-run.md`).
 
-1. **Create the copy, name the repo** as suits the fork — the template sets no naming convention — and **delete `TEMPLATE.md`**. For personal or confidential material, create the copy with GitHub's **Use this template** button, under the owner's own account and as **Private**, rather than as a fork: a fork of a private repository is deleted with it, or when its owner loses access to it, inherits its access settings, and offers pull requests back to it (`knowledge/flow/first-run.md` §3). Template updates reach either kind of copy, since the sync compares file contents (`knowledge/flow/upstream-sync.md` §2). That file marks the template itself, where nothing personal or fork-specific may go (`ROUTING.md` Hard Constraints); a fork holds its owner's own material, so the rule must not follow it there. A sync never brings the file back (`knowledge/flow/upstream-sync.md` §3).
+1. **Create the copy, name the repo** as suits the fork — the template sets no naming convention — and **delete `TEMPLATE.md`**. For personal or confidential material, create the copy with GitHub's **Use this template** button, under the owner's own account and as **Private**, rather than as a fork: a fork of the public template is public and cannot be made private, and a fork of a private repository is deleted with it, or when its owner loses access to it, inherits its access settings, and offers pull requests back to it (`knowledge/flow/first-run.md` §3). Template updates reach either kind of copy, since the sync compares file contents (`knowledge/flow/upstream-sync.md` §2). That file marks the template itself, where nothing personal or fork-specific may go (`ROUTING.md` Hard Constraints); a fork holds its owner's own material, so the rule must not follow it there. A sync never brings the file back (`knowledge/flow/upstream-sync.md` §3).
 2. **Configure your LLM entry point** — `AGENTS.md` is the entry point for every AI tool: replace `[Project Name]` there with your initiative name. Codex, Cursor, GitHub Copilot and most other tools read it by themselves. Claude Code loads `CLAUDE.md`, which imports `AGENTS.md`, and VS Code with Copilot loads `.github/copilot-instructions.md`, which points to it; neither needs a change. Keep the instructions in `AGENTS.md` alone, so every tool starts from the same rules. For a setup that reads none of these (Claude Projects, a custom system prompt), load `ROUTING.md` directly at session start.
 3. **Update `ROUTING.md`** — replace the document purpose, update routing table rows.
 4. **Define your knowledge domains** — copy `knowledge/domains/_template/`, rename, fill in `description.md` and `knowledge.md`. Copy the template rather than a sibling domain you already created, however similar it looks.
@@ -298,3 +300,4 @@ An alternative, per-domain staleness dates with a session-start nudge, remains a
 | 1.7 | 2026-12-14 | §6 Script portability: PowerShell files outside the three script folders are checked too, as a warning. |
 | 1.8 | 2026-12-14 | §2, §6 step 2: `AGENTS.md` is every tool's entry point; `CLAUDE.md` imports it and Copilot's file points to it. |
 | 1.9 | 2026-12-21 | §2, §6: the guided first run (`knowledge/flow/first-run.md`); step 1 recommends a standalone private copy over a fork for personal material. |
+| 1.10 | 2026-12-22 | §2: `LICENSE` and `LICENSES/`; §6 step 1: a fork of the public template is public. |

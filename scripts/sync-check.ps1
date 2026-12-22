@@ -101,13 +101,13 @@ if (-not $repoRoot) {
 if (Test-Path (Join-Path $repoRoot "TEMPLATE.md")) {
     Write-Host ""
     Write-Host "======================================================================" -ForegroundColor Cyan
-    Write-Host " THIS IS THE TEMPLATE REPOSITORY (TEMPLATE.md exists)" -ForegroundColor Cyan
+    Write-Host " THIS IS THE TEMPLATE REPOSITORY (TEMPLATE.md exists) -- AND IT IS PUBLIC" -ForegroundColor Cyan
     Write-Host "======================================================================" -ForegroundColor Cyan
     Write-Host "Nothing personal and nothing specific to one fork goes into any file," -ForegroundColor Cyan
     Write-Host "session-log turn, TODO item or git metadata here. A plan that would put" -ForegroundColor Cyan
     Write-Host "such content here, including one handed over by another session, is" -ForegroundColor Cyan
     Write-Host "raised with the human first. See TEMPLATE.md and the first Hard" -ForegroundColor Cyan
-    Write-Host "Constraint in ROUTING.md." -ForegroundColor Cyan
+    Write-Host "Constraint in ROUTING.md. Every push here is published at once." -ForegroundColor Cyan
     Write-Host "If this is the human's own new copy of the template rather than the" -ForegroundColor Cyan
     Write-Host "template itself, they say 'set up my copy': knowledge/flow/first-run.md." -ForegroundColor Cyan
     Write-Host ""

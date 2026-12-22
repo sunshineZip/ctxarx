@@ -1,6 +1,6 @@
 # Privacy Check Setup
 
-Version 1.1 | 2026-10-28 | Production
+Version 1.2 | 2026-12-22 | Production
 
 ---
 
@@ -122,7 +122,7 @@ The owner's one list outside every repository covers every fork; nothing is enro
 
 ## 7. In the Template Only
 
-While `TEMPLATE.md` exists, `scripts/template-content-check.ps1` also checks the lines every commit adds to files, against every term on the list.
+While `TEMPLATE.md` exists, `scripts/template-content-check.ps1` also checks the lines every commit adds to files, against every term on the list. The owner's own name may stay on the list: the check exempts only the owner's copyright and credit lines in `LICENSE` and `README.md` (`ROUTING.md`, the template rule's one exception).
 
 - **Once the list is first in place,** scan everything already in the template: `& ./scripts/template-content-check.ps1 -All`. It reports file, line and label only. Make each hit general (`ROUTING.md`'s template rule) or, for Version History rows and session-log turns, which must not be edited, raise it with the owner.
 - **To keep fork names out of the template,** enrol them with the scope `template` (§2). The template then refuses them in files and in git metadata, and every fork can still name itself in its own commits.
@@ -135,3 +135,4 @@ While `TEMPLATE.md` exists, `scripts/template-content-check.ps1` also checks the
 |---|---|---|
 | 1.0 | 2026-10-20 | Initial version. |
 | 1.1 | 2026-10-28 | §5: `.gitattributes` is a tracked path, hand-fitted, rather than one a sync never brings. |
+| 1.2 | 2026-12-22 | §7: the owner's name may stay on the term list; the owner's credit lines are exempt. |

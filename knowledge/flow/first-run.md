@@ -1,6 +1,6 @@
 # First Run
 
-Version 1.0 | 2026-12-21 | Production
+Version 1.1 | 2026-12-22 | Production
 
 ---
 
@@ -48,13 +48,13 @@ A new copy starts with every file the template has, `TEMPLATE.md` included. Unti
 
 Check these first. If any fails, fix it before step 1 in §4; moving material later does not remove it from where it has been.
 
-1. **The repository is private.** On GitHub a private repository shows "Private" next to its name. A fork of a private repository is always private; any other copy is private only if it was created that way.
-2. **The copy is the owner's own, not a fork, when it will hold personal or confidential material.** A fork of a private repository stays tied to it:
+1. **The repository is private.** On GitHub a private repository shows "Private" next to its name. A fork has its upstream's visibility, and GitHub does not let a fork's visibility be changed: **a fork of the public template is public.** Any other copy is private only if it was created that way.
+2. **The copy is the owner's own, not a fork, when it will hold personal or confidential material.** A fork of the public template is public, so it is never used for such material. A fork of a private repository, such as someone's own private copy shared with a friend, is private but stays tied to it:
    - If the template's owner removes the fork owner's access, or deletes the template, GitHub deletes the fork with everything in it.
    - Private forks inherit the template's access settings, so people with access to the template may be able to see into the fork.
    - The fork's "Contribute" button opens a pull request to the template, which would show the fork's commits to the template's owner.
 
-   The safer copy is made with GitHub's **Use this template** button, choosing the owner's own account and **Private**: a separate repository with no link back and a single starting commit. If the copy is a fork, say so, explain the three points above, and recommend recreating it that way before anything personal goes in. Template updates still reach a copy that is not a fork (`knowledge/flow/upstream-sync.md` §2).
+   The right copy is made with GitHub's **Use this template** button, choosing the owner's own account and **Private**: a separate repository with no link back and a single starting commit. If the copy is a fork, say so, explain why (public, or tied to its upstream), and recommend recreating it that way before anything personal goes in. Template updates still reach a copy that is not a fork (`knowledge/flow/upstream-sync.md` §2).
 3. **The owner's GitHub email settings** have "Keep my email addresses private" and "Block command line pushes that expose my email" turned on (GitHub settings, Emails). Without them a commit can carry a personal email address into the history.
 
 ---
@@ -84,6 +84,7 @@ Tell the owner these before the first personal file, in plain words, and let the
 - **What a private repository means.** Only the owner and anyone they invite can see it, along with GitHub under its own terms and any app given access to it. Whatever AI tool the sessions run in reads the files it works on, under that provider's terms. Anyone invited later sees the whole history, not just the current files.
 - **Git keeps everything.** Deleting a file or a line does not remove it from the history. Removing it there means rewriting history, which is slow and easy to get wrong. The safe habit is to think before committing, not to rely on deleting later.
 - **What the sessions already do.** Every session pauses before writing a secret or another person's confidential details into a file, and asks (`ROUTING.md` Hard Constraints). Passwords and keys never go into the repository at all. Commit messages are checked for shapes such as email addresses, phone numbers and ID numbers.
+- **What the template's licence means for the copy.** The template's own files are under the licences in `LICENSE`; what the owner adds is theirs. A copy kept private owes nothing. If they ever share the copy, they keep `LICENSE` with it and credit the template as its README shows.
 - **Files to hand to a session without saving them:** drop them in the `incoming/` folder. Nothing there is committed unless deliberately added (`Architecture.md` §2).
 - **Optional, stronger:**
   - A personal term list, so commit messages are also checked for the owner's own names, addresses and numbers: `knowledge/flow/privacy-setup.md`. Worth doing; it can wait until the copy is in use.
@@ -104,3 +105,4 @@ Tell the owner these before the first personal file, in plain words, and let the
 | Version | Date | Summary |
 |---|---|---|
 | 1.0 | 2026-12-21 | Initial version: a guided first run for a new copy, written for an owner who is not a developer. |
+| 1.1 | 2026-12-22 | §3: a fork of the public template is public, so personal material never goes in one; §5: what the template's licence means for a copy. |

@@ -25,6 +25,12 @@ param(
 # them on every edit. A name that is not on the list is not caught; that stays a
 # judgement.
 #
+# One exception, from the same Hard Constraint: the owner's own name may stand as
+# copyright holder and credited author. A line in LICENSE that starts with
+# "Copyright (c) ", and a line in README.md that starts with "Copyright (c) " or
+# "ctxarx by ", is not checked. Nothing else is exempt: the same name anywhere else,
+# in those files or any other, is still refused.
+#
 # Output names the file, the line and the term's label -- or only "a listed term"
 # with -HideLabels -- never the text. No terms: nothing to do, and no key needed.
 # Terms but no usable key: a local run warns that file content was NOT checked;
@@ -91,10 +97,22 @@ function Add-Finding([string]$Where, [string]$Label) {
     if ($seen.Add("$Where|$Label")) { $findings.Add([PSCustomObject]@{ Where = $Where; Label = $Label }) }
 }
 
+# The owner's credit lines (see the header): exact files, exact line starts.
+function Test-CreditLine([string]$Path, [string]$Text) {
+    $t = $Text.TrimStart()
+    if ($Path -ceq 'LICENSE') { return $t.StartsWith('Copyright (c) ', [System.StringComparison]::Ordinal) }
+    if ($Path -ceq 'README.md') {
+        return ($t.StartsWith('Copyright (c) ', [System.StringComparison]::Ordinal) -or
+                $t.StartsWith('ctxarx by ', [System.StringComparison]::Ordinal))
+    }
+    return $false
+}
+
 # One line of file content. Fails closed: an internal error blocks the line, and
 # only the error's type and script line are shown.
-function Test-ContentLine([string]$Text, [string]$Where) {
+function Test-ContentLine([string]$Text, [string]$Where, [string]$Path) {
     if (-not $Text.Trim()) { return }
+    if (Test-CreditLine $Path $Text) { return }
     try {
         foreach ($label in (Get-PrivacyTermLabels $hmac $list.Map $Text)) { Add-Finding $Where $label }
     } catch {
@@ -121,7 +139,7 @@ function Test-DiffFile([string]$DiffPath, [string]$Prefix) {
             continue
         }
         if ($line.StartsWith('+')) {
-            if ($path) { Test-ContentLine $line.Substring(1) "$Prefix${path}:$lineNo" }
+            if ($path) { Test-ContentLine $line.Substring(1) "$Prefix${path}:$lineNo" $path }
             $lineNo++
         }
     }
@@ -148,7 +166,7 @@ try {
             $bytes = [System.IO.File]::ReadAllBytes($full)
             if ([Array]::IndexOf($bytes, [byte]0, 0, [Math]::Min($bytes.Length, 8000)) -ge 0) { continue }
             $lines = [System.Text.Encoding]::UTF8.GetString($bytes) -split "`r?`n"
-            for ($i = 0; $i -lt $lines.Count; $i++) { Test-ContentLine $lines[$i] "${rel}:$($i + 1)" }
+            for ($i = 0; $i -lt $lines.Count; $i++) { Test-ContentLine $lines[$i] "${rel}:$($i + 1)" $rel }
         }
     }
 } finally {

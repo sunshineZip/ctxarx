@@ -1,6 +1,6 @@
 # Upstream Template Sync
 
-Version 1.6 | 2026-12-14 | Production
+Version 1.7 | 2026-12-22 | Production
 
 ---
 
@@ -98,6 +98,7 @@ Only these paths count as template content. A sync — check or apply — never 
 
 **Never touched by a sync** (fork-owned content):
 - `TEMPLATE.md` (marks the template itself; a fork deletes it when it is created, and a sync must never bring it back, or the template's no-personal-content rule would apply in the fork)
+- `LICENSE` and `LICENSES/*` (a copy keeps the licence it was made under, with its copyright holder; what the copy's owner adds is theirs to license. A later change to the template's licence applies to later copies, not existing ones)
 - `.privacy/*` (a fork's own committed term list, if it keeps one there rather than outside every repository as `Architecture.md` §6 recommends; the template ships only an empty list, so that it stays free of any owner's terms)
 - `knowledge/domains/[name]/*` except `_template` (every domain's own knowledge)
 - `knowledge/domains/index.md` (the fork's own domain registry)
@@ -235,3 +236,4 @@ Don't re-relay an entry still marked `Relayed` without checking with the human f
 | 1.4 | 2026-10-27 | §5: how a fork marks an upstream mechanism it has not adopted as inert, and how a sync treats the collapsed section. |
 | 1.5 | 2026-10-28 | §3: the domain and project templates, `.gitattributes` and the Version History archives of tracked files are tracked paths; §4, §5: a newly tracked path a fork already holds is hand-fitted. |
 | 1.6 | 2026-12-14 | §3: `AGENTS.md` is a tracked path, hand-fitted the first time where a fork already has one. |
+| 1.7 | 2026-12-22 | §3: `LICENSE` and `LICENSES/` are never touched by a sync. |

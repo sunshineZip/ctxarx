@@ -84,9 +84,16 @@ These came from comparing this template with a published Claude Code setup that 
 - [ ] **A home for structured records** (relayed from a fork, deferred on 2026-10-27; re-raise after the fork's first year-end use, early 2027 at the soonest). Figures that change often and are calculated over (amounts, balances, quantities, dates) fit neither the knowledge layer nor the project layer, so forks keep them as Markdown tables in knowledge documents, where they drift, get totalled by hand and go stale under per-edit approval. The proposed pattern: an optional top-level `data/` folder, one subfolder per data set with a README, a specification, a Frictionless Table Schema and one CSV per table; its own change rule (rows change without approval when a source backs them and are reported in the same turn, the schema only with approval); a validator per data set called from `validate.ps1`; totals computed by script, never in context; a line-ending rule for the data CSVs only. After about two weeks in one fork it had held up: about 30 tables and 11,000 rows, six minor schema versions without a breaking change, about 40 validator rules, a second project adopting it unchanged, documents repointed to the tables, script-computed totals in place of typed ones, and calculations reproducing past official figures in tests. Not yet shown: months of maintenance under unapproved row changes, a first real decision made from the tables, and the change rule holding for anyone but its first owner. When ported, the template ships the folder convention, the change rule and a validator skeleton, never a data set.
 - [ ] **Profile routing for several people** (relayed from a fork as a proposal; deferred on 2026-11-02, yes in principle). Every approval rule assumes one operator, and nothing tells a session who is typing, so a second person gets the owner's register. The design, its rules, where it meets this template's Hard Constraints and what a port would ship are in `context/profile-routing-blueprint.md`, kept as a blueprint other forks can borrow from meanwhile. In principle the template takes the rulebook, a switched-off Step 1b, neutral and placeholder profiles, a project-layer registry with a narrow exception to the confidential-information Hard Constraint, and the validator check. The alert relay and the remote lock stay fork-side. Re-raise when a fork reports at least a few weeks of use by a second person.
 
-### Only if the template goes public
+### Going public
 
-- [ ] A licence; a "this repository is public" Hard Constraint; a final full read and scan; the public commit's identity, date and timezone; and a check of the repository's features and settings on GitHub.
+Decided in Turns 61–70: the existing repository is switched to public, history included.
+
+- [x] The licences, CC BY 4.0 and the Clear BSD licence, with the owner's name as copyright holder (Turn 72)
+- [x] The "every push publishes" Hard Constraint, and the template rule's one exception for the owner's credit lines (Turn 72)
+- [x] A full read and scan of the history; its identity and timezones accepted (Turns 61, 66)
+- [ ] The owner's local term check over the full history, with the key, before the switch (Turn 66)
+- [ ] GitHub's features and settings, then the switch (Phase 4)
+- [ ] When contributions open: a contributing guide, and how a pull request from a fork is checked against the term list, which its runs cannot read (Turn 66)
 
 ### Fresh-fork setup
 
