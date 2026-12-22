@@ -1028,3 +1028,25 @@ Completed: Phase 2.
 Next: The owner's answers on items 1 and 2; then Phase 3, the changes.
 Waiting for: The owner.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [HUMAN] — Turn 67 | 2026-12-22
+
+Accepted the design record's general descriptions of other copies as they are: fine as long as no real, specific personal data is shared.
+
+STATUS: CHECKPOINT
+
+---
+
+## [Claude] — Turn 68 | 2026-12-22
+
+**Item 1 of Phase 2 settled:** the design record ships as it is. Item 2, the owner's local term check over the full history, is still open and is needed before the switch, not before Phase 3.
+
+**Phase 3 proposed, not started:** a `LICENSE` overview with both licence texts under `LICENSES/`; a Hard Constraint that every push to the public template publishes, conditional on `TEMPLATE.md` so that forks are unaffected, with matching lines in `TEMPLATE.md` and the session-start banner; a README for strangers; the file tree in `Architecture.md` §2; a line in `first-run.md` on what the licence means for a copy; `upstream-sync.md` §3 listing the licence files as never touched by a sync. The `ROUTING.md` wording and the copyright holder's name are shown to the owner first.
+
+STATUS: CHECKPOINT
+Completed: Phase 2's first decision.
+Next: Phase 3, once the owner approves the wording and the name.
+Waiting for: The owner.
+Push status: Pending — pushing to `main` immediately after this turn.
