@@ -997,3 +997,34 @@ Completed: Phase 1, the owner's decisions.
 Next: Phase 2, the read-only audit, once the owner says to start.
 Waiting for: The owner.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [HUMAN] — Turn 65 | 2026-12-22
+
+Started Phase 2, the read-only audit before the switch to public.
+
+STATUS: CHECKPOINT
+
+---
+
+## [Claude] — Turn 66 | 2026-12-22
+
+**Phase 2: read-only audit.** Nothing changed but this log.
+
+**Clean.**
+- All 41 commit messages pass the privacy and metadata checks (shapes only; no key in this container). Every author and committer is the owner's GitHub username and noreply address. The first two commits carry a non-UTC offset, accepted with the decision to switch the existing repository.
+- Every line ever added to any file, read from the full history: each email address, phone-shaped number, ID-shaped number and IP address is a test fixture or placeholder.
+- GitHub holds only `main`: no other branch, tag, release, issue or pull request.
+- 37 of the 40 past workflow runs succeeded with the owner's term list, so those commits were checked against it. Their logs, public after the switch, show masked secrets and a key fingerprint only.
+
+**For the owner.**
+1. **The design record describes the owner's other copies, in general terms.** The relayed findings, the profile-routing blueprint, a deferred TODO item and one validator comment carry evidence from those copies: what kind of work they hold, an example project name and dates. No names, contact details or numbers. The history goes public with the switch, so removing these now would not hide them; the choice is to accept them, or to reopen Phase 1's history decision.
+2. **Three commits were not checked against the term list:** the workflow runs for this session's three pushes on 2026-12-21 never started, because of a billing problem on the owner's GitHub account. The owner runs the term checks over the full history locally, with the key, before the switch. Public repositories' runs are free, so the billing problem stops mattering at the switch.
+3. **Pull requests from strangers' forks get no secrets,** so only shapes are checked on them, and a listed term would be caught only after merging, by the push run. Acceptable while contributions are closed; to be addressed when they open.
+
+STATUS: CHECKPOINT
+Completed: Phase 2.
+Next: The owner's answers on items 1 and 2; then Phase 3, the changes.
+Waiting for: The owner.
+Push status: Pending — pushing to `main` immediately after this turn.
