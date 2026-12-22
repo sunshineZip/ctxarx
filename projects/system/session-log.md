@@ -1050,3 +1050,25 @@ Completed: Phase 2's first decision.
 Next: Phase 3, once the owner approves the wording and the name.
 Waiting for: The owner.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [HUMAN] — Turn 69 | 2026-12-22
+
+Asked whether to use the owner's real name rather than the GitHub username as copyright holder, for personal credit in a CV or portfolio. After the trade-offs, decided: the real name.
+
+STATUS: CHECKPOINT
+
+---
+
+## [Claude] — Turn 70 | 2026-12-22
+
+**Decided: the owner's real name as copyright holder and credited author.** Weighed with the owner first: it is permanent in the history and in every copy; it links the GitHub username to the name; it makes the design record's general descriptions of other copies attributable to a named person; commit author and committer stay the username and noreply address. The reversible alternative, the name on the GitHub profile only, was declined.
+
+**What it needs, proposed:** a narrow exception to the template Hard Constraint and `TEMPLATE.md`, limited to the owner's name in `LICENSE` and the README's copyright and credit lines; and, if the name is on the owner's term list, a matching exemption in `scripts/template-content-check.ps1` for exactly those lines. The name itself goes into no commit message and no session-log turn.
+
+STATUS: CHECKPOINT
+Completed: The copyright holder decided.
+Next: The name's exact spelling and whether it is on the term list; approval of the two wordings; then Phase 3.
+Waiting for: The owner.
+Push status: Pending — pushing to `main` immediately after this turn.
