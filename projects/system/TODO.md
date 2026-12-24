@@ -17,6 +17,9 @@ Version 1.0 | 2026-10-20 | Active
 
 ### Privacy check upkeep
 
+- [ ] **A by-hand run with no term list configured passes silently,** exactly as a clean run does: `scripts/privacy-check.ps1` and `scripts/template-content-check.ps1` print nothing and exit 0 when no list is found (a list path naming a missing file does warn). Found on 2026-12-24 (Turn 74). A one-line summary of what was checked, such as the number of entries and commits, would tell the two apart. *Judgement:* the hooks run these on every commit, so the line must not become noise there.
+- [ ] **The content check over the full history prints nothing while it works,** about half a minute under PowerShell 7 on Linux and longer under Windows PowerShell 5.1, which reads as a hang (Turn 74). A progress line every so many commits, or a note wherever a full-history run is suggested.
+- [ ] **By-hand runs on Windows need the execution policy lifted for the process,** and some guides give bare `./scripts/...` commands, which Windows refuses by default (Turn 74). State one standard by-hand form in `knowledge/flow/privacy-setup.md`, for example `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force` first, in that window only. Say there too that `scripts/privacy-enrol.ps1 -Test` waits for typed input, so commands pasted after it are read as test lines.
 - [ ] **Keep cloud environments' copies of the term list current without doing it by hand.** A cloud environment holds the list in `PRIVACY_TERMS` and the key in `PRIVACY_HMAC_KEY`, and both are updated by hand after every change (`knowledge/flow/privacy-setup.md` §6). That is too much upkeep to rely on; find a more dynamic way.
 
 ### Known issues
@@ -39,6 +42,8 @@ Each item below is enough to start from. They are system-layer work, logged in `
 - [ ] **Small reference defects:** `authoring-guidelines.md` cites "`ROUTING.md` §4", which is Step 4; `health-check.md` §3 says "§8's actual test" without naming `authoring-guidelines.md`.
 
 **Setup descriptions:**
+
+- [ ] **`knowledge/flow/first-run.md` is untested in a real new copy** (Turns 60, 74). Its first use is its test: record what it shows, and fix what it gets wrong.
 
 - [ ] **`README.md`'s folder diagram and header disagree with the rest of the template.** The diagram does not match `Architecture.md` §2, and the file has no header line. Replace the diagram with a pointer to `Architecture.md` §2, and add the header. The setup list was replaced on 2026-12-21 (Turn 60).
 - [ ] **`Architecture.md` §2's file tree is incomplete:** it lists 2 of the 14 scripts and omits `.githooks/`, `.claude/`, `.github/workflows/`, `.gitattributes` and `.branch-authorization`. Complete it, and consider a check against `git ls-files`.
@@ -91,8 +96,14 @@ Decided in Turns 61–70: the existing repository is switched to public, history
 - [x] The licences, CC BY 4.0 and the Clear BSD licence, with the owner's name as copyright holder (Turn 72)
 - [x] The "every push publishes" Hard Constraint, and the template rule's one exception for the owner's credit lines (Turn 72)
 - [x] A full read and scan of the history; its identity and timezones accepted (Turns 61, 66)
-- [ ] The owner's local term check over the full history, with the key, before the switch (Turn 66)
-- [ ] GitHub's features and settings, then the switch (Phase 4)
+- [ ] The owner's local term check over the full history, with the key, before the switch (Turns 66, 73–74). Run once on the owner's machine: both checks finished and the term list was shown to be loaded, but whether they printed anything was not reported. Re-run it where the key is, with the combined block in Turn 74, and record the verdict
+- [ ] Phase 4, GitHub's settings, one at a time with the owner, in the repository's Settings (names as GitHub showed them; check each in the interface):
+  - General → Features: Issues and Projects off; Wiki and Discussions are already off
+  - Moderation → Interaction limits: limited to repository collaborators, for six months, renewed until contributions open
+  - Rules → Rulesets: a branch ruleset on the default branch that blocks force pushes and deletion, with no pull-request requirement, since work lands on `main` directly
+  - Actions → General: approval required for workflow runs from all outside contributors' pull requests
+  - Optional: a description and topics
+- [ ] The switch: General → Danger Zone → Change visibility → public. Then the next push's workflow run must start and pass: public repositories' runs are free, which ends the billing block on the owner's account (Turn 66)
 - [ ] When contributions open: a contributing guide, and how a pull request from a fork is checked against the term list, which its runs cannot read (Turn 66)
 
 ### Fresh-fork setup

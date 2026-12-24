@@ -1104,3 +1104,78 @@ Completed: Phase 3.
 Next: Phase 4, GitHub's settings and the switch, after the owner's local term check.
 Waiting for: The owner.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [HUMAN] — Turn 73 | 2026-12-24
+
+Ran the term checks on the owner's own machine. Windows refused the scripts until the execution policy was lifted for the window; both full-history checks then finished, and a check needing no typing showed the term list loaded, the key matching GitHub's copy, and the copyright line's name caught by the list. Asked whether to continue in a local session that can run the checks itself, and for this session to be closed: "Please make sure all context from this session is logged and pushed to main. I want to be able to archive this session without losing any context, and start over in a new session easily exactly from where we are now."
+
+STATUS: CHECKPOINT
+
+---
+
+## [Claude] — Turn 74 | 2026-12-24
+
+**Session close, so this session can be archived** (`turn-protocol.md` §6). The request is quoted in Turn 73.
+
+**What the repository now holds from this session.**
+- A guided first run for a new copy: `knowledge/flow/first-run.md`, its routing row, the template banner's hint and the README's setup steps (Turns 59–60).
+- The decisions for going public (Turns 61–70): switch the existing repository, history included; ship the system record as it is; contributions closed for now; CC BY 4.0 for the documentation and the Clear BSD licence for the code; the owner's real name as copyright holder.
+- The read-only audit (Turn 66).
+- Phase 3 (Turn 72): `LICENSE` and `LICENSES/`, the "every push publishes" constraint and the template rule's one exception, the content check's exemption with its test, the README for strangers, and the finding that a fork of the public template is public.
+- `TODO.md`, "Going public": what is done, the open local check, the Phase 4 checklist and the switch; four new items from today under Privacy check upkeep and Setup descriptions.
+
+**What lived only in the conversation.**
+- **GitHub's rules, checked in GitHub's own documentation source** (the public github/docs repository, since docs.github.com was outside this session's network): a personal-account private repository can give collaborators write access only; removing a collaborator deletes their fork of a private repository, and deleting a private repository deletes its private forks; private forks inherit the upstream's access settings; a repository made from a template starts with a single commit and has no link back; a fork's visibility follows its upstream and cannot be changed. Applied in `first-run.md` §3 and `Architecture.md` §6.
+- **Done on GitHub by the owner:** the repository is marked as a template repository, so "Use this template" is offered.
+- **Once the template is public, a new copy needs no invitation:** anyone makes their own private copy with "Use this template". Inviting a collaborator for that, as first planned (Turn 60's review), is no longer needed.
+- **The owner's local check (Turn 73),** in general terms: the term list was found, the key's fingerprint matched the one in the repository's last successful workflow run, and the copyright line's name is caught by the list, so it is the exemption that lets those lines through. Whether the two full-history checks printed anything was not reported, so the item stays open.
+- **The exemption against the real history, tested here** with throwaway keys: a list holding the copyright name finds nothing in any of the 45 commits (about half a minute under PowerShell 7 on Linux); a list holding a name from the test fixtures is found.
+- **The combined check, for the owner's machine.** Tested here, apart from the first line, which works on Windows only. Run from the repository root in Windows PowerShell, it lifts the execution policy for that window only, shows that the list and key are loaded and that the copyright name is on the list, runs both checks over the full history, and ends with one verdict line. A clean result counts only when the entries are above 0, the fingerprint matches GitHub's copy, and the name line says YES.
+
+```
+& {
+  Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
+  . ./scripts/privacy-lib.ps1
+  $git = (Get-Command git).Source
+  $root = (git rev-parse --show-toplevel)
+  $list = Read-PrivacyTermSources $git $root
+  $key = Get-PrivacyKey $git $root
+  Write-Host ""
+  Write-Host "Term list entries: $($list.Map.Count)"
+  if ($null -eq $key.Bytes) { Write-Host "Key: NOT FOUND"; return }
+  Write-Host "Key fingerprint:   $(Get-PrivacyFingerprint $key.Bytes)"
+  $hmac = New-PrivacyHmac $key.Bytes
+  $line = Get-Content LICENSE | Where-Object { $_ -like 'Copyright (c) *' } | Select-Object -First 1
+  $labels = Get-PrivacyTermLabels $hmac $list.Map $line
+  if ($labels.Count -gt 0) { Write-Host "Name in LICENSE is on the list: YES" } else { Write-Host "Name in LICENSE is on the list: NO" }
+  $commits = @(git rev-list HEAD)
+  Write-Host "Checking all $($commits.Count) commits. This takes a minute or two, please wait..."
+  & ./scripts/template-content-check.ps1 -Commits $commits -RequireKey
+  $content = $LASTEXITCODE
+  & ./scripts/privacy-check.ps1 -Commits $commits -RequireKey
+  $messages = $LASTEXITCODE
+  Write-Host ""
+  if ($content -eq 0 -and $messages -eq 0) { Write-Host "RESULT: CLEAN" -ForegroundColor Green } else { Write-Host "RESULT: SOMETHING WAS FOUND - copy everything above into the chat" -ForegroundColor Red }
+  Write-Host ""
+}
+```
+
+- **How the owner prefers commands:** one block to paste, with nothing to work out, explained in plain words.
+
+**Process notes.**
+- The session was launched on a harness-assigned branch. All work landed on `main` under `.branch-authorization`; the branch was never pushed, and GitHub holds only `main`.
+- Commits used the owner's GitHub username and noreply address, from the environment. No term list key was available in this container, so its commits were checked for shapes only.
+- Workflow runs have not started since 2026-12-14, because of a billing block on the owner's GitHub account. Every commit since, this one included, is covered only by a local full-history check run after pulling, or by the first push after the switch.
+- Not yet answered by the owner: whether the two full-history checks printed anything.
+
+**Open, and where it is tracked:** all in `TODO.md`. Under "Going public": the local check's verdict, Phase 4 and the switch, and what opening contributions needs. Under Privacy check upkeep: the silent pass with no list, the silent full-history run, and by-hand runs on Windows. Under Setup descriptions: the first real use of `first-run.md`.
+
+No resume file: everything the next session needs is in this turn and `TODO.md`, and a file force-added from `incoming/` would be published with the template.
+
+STATUS: CHECKPOINT
+Completed: The session's context recorded for archiving.
+Next: In a session on the owner's machine: run the combined check and record its verdict; then Phase 4 with the owner, one setting at a time; then the switch.
+Waiting for: The owner.
+Push status: Pushed with this turn, to `main`.
