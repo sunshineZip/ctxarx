@@ -99,13 +99,15 @@ Decided in Turns 61–70 and 77: the template is published with its full history
 - [x] A full read and scan of the history; its identity and timezones accepted (Turns 61, 66)
 - [x] The owner's local term check over the full history, with the key, before the switch: clean, 2026-12-25 (Turns 66, 73–76)
 - [x] The new repository: private until the switch, with the same commits, settings and secrets (Turn 78)
-- [ ] Phase 4, GitHub's settings, one at a time with the owner, in the repository's Settings (names as GitHub showed them; check each in the interface). GitHub offers the three marked "after the switch" on a public repository only (Turn 76):
-  - General → Features: Issues and Projects off; Wiki and Discussions are already off
-  - After the switch: Moderation → Interaction limits: limited to repository collaborators, for six months, renewed until contributions open
-  - After the switch: Rules → Rulesets: a branch ruleset on the default branch that blocks force pushes and deletion, with no pull-request requirement, since work lands on `main` directly
-  - After the switch: Actions → General: approval required for workflow runs from all outside contributors' pull requests
-  - Optional: a description and topics
-- [ ] The switch: General → Danger Zone → Change visibility → public. Then the next push's workflow run must start and pass: public repositories' runs are free, which ends the billing block on the owner's account (Turn 66)
+- [x] Phase 4, GitHub's settings (Turn 80):
+  - General → Features: Issues, Projects, Wiki and Discussions off
+  - Moderation → Interaction limits: limited to repository collaborators
+  - Rules → Rulesets: a branch ruleset on the default branch that blocks force pushes and deletion, with no pull-request requirement, since work lands on `main` directly
+  - Actions → General: approval required for workflow runs from all outside contributors' pull requests
+- [x] The switch to public, 2026-12-25 (Turn 80)
+- [ ] The first push after the switch: its workflow run must start and pass. Public repositories' runs are free, which ends the billing block on the owner's account (Turn 66)
+- [ ] Renew the interaction limit by 2027-06-25, when it ends, for as long as contributions stay closed. GitHub allows six months at a time
+- [ ] Optional: a description and topics for the repository's page
 - [ ] When contributions open: a contributing guide, and how a pull request from a fork is checked against the term list, which its runs cannot read (Turn 66)
 
 ### Fresh-fork setup

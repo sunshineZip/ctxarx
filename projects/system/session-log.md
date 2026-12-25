@@ -1233,3 +1233,31 @@ Completed: The new repository, ready for Phase 4.
 Next: Phase 4, starting with Issues and Projects off.
 Waiting for: The owner, before each step.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [HUMAN] — Turn 79 | 2026-12-25
+
+Approved Phase 4's settings and the switch: Issues and Projects off first, then the repository made public, with the three settings that need a public repository straight after it.
+
+STATUS: CHECKPOINT
+
+---
+
+## [Claude] — Turn 80 | 2026-12-25
+
+**ctxarx is public.** Just before the switch, every check ran on a fresh download of the repository: all 48 commits are clean for listed terms, personal-data shapes, identities and named AI tools, and every link in `README.md` leads somewhere.
+
+**GitHub's settings now:**
+- Issues, Projects, Wiki and Discussions are off.
+- Only repository collaborators can open pull requests, comment or react, until 2027-06-25. GitHub allows six months at a time, so the renewal is in `TODO.md`.
+- A ruleset, "Protect main", blocks force pushes to the default branch and its deletion, for everyone, the owner included. Ordinary pushes work as before.
+- Workflow runs on pull requests from any outside contributor wait for approval.
+
+**Settings made straight after a visibility change have to be read back.** GitHub refused the ruleset at first ("Repository has been locked"), and accepted the interaction limit but then dropped it without a message. Both were set again, and every setting was read back afterwards.
+
+STATUS: CHECKPOINT
+Completed: Phase 4 and the switch to public.
+Next: Check that this turn's push starts a workflow run, and that it passes.
+Waiting for: Nothing.
+Push status: Pending — pushing to `main` immediately after this turn.
