@@ -1302,3 +1302,44 @@ Completed: The notice, the description and the topics.
 Next: Nothing scheduled. What is left under "Going public" in `TODO.md` waits for its date, or for contributions to open.
 Waiting for: The owner.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [HUMAN] — Turn 84 | 2026-12-25
+
+"Log and push everything so I can archive this session"
+
+STATUS: CHECKPOINT
+
+---
+
+## [Claude] — Turn 85 | 2026-12-25
+
+**Session close, so this session can be archived** (`turn-protocol.md` §6). The request is quoted in Turn 84.
+
+**What the repository now holds from this session.**
+- The local term check over the full history, clean, and the tests of the check itself (Turn 76).
+- The template's new GitHub repository, at the same address and with the same history (Turn 78).
+- The switch to public, and GitHub's settings (Turn 80). They were read back again at this close and are all in place, and every workflow run since the switch has passed.
+- The notice that the repository is public, at the top of every file an AI tool reads first, and the page's description and topics (Turn 83).
+- `TODO.md`: what is left under "Going public", and two new findings, one from Turn 76 and the one below.
+
+**A correction to Turn 83.** It says Claude Code shows the session-start banner by itself. That holds only where PowerShell 7 is installed: the last step of `.claude/hooks/session-start.sh` looks for `pwsh` alone, and without it skips the sync check, banner included, and says nothing. Where only Windows PowerShell 5.1 is installed, a session has to run `scripts/sync-check.ps1` itself, as `ROUTING.md` Step 1 asks. The notice does not depend on the banner. The fix is described in `TODO.md`, under Known issues, and has not been made.
+
+**What lived only in the conversation.**
+- **How GitHub's settings were made:** with the GitHub CLI, signed in as the owner, not in the web interface. The menu names in `TODO.md` come from GitHub's documentation and were not checked on screen.
+- **The full-history check can be split** to finish sooner: several PowerShell processes each take a share of the commits with `-Commits`. The last check before the switch ran that way.
+- **What the owner approved first:** the new repository, each of GitHub's settings, the switch, and the description and topics. The text of Turn 83's notice was shown after it was pushed, because the owner had asked for that change directly. No change to it has been asked for.
+- **One failed workflow run was removed before the switch,** and the owner told afterwards. Turn 78's push had started it while the repository was still private, so it never ran and held no log.
+
+**Process notes.** The session worked on `main` throughout, under `.branch-authorization`. Its commits carry the owner's GitHub username and noreply address, and passed the hooks with the term list loaded.
+
+**Open, and where it is tracked:** all in `TODO.md`. Under "Going public": the interaction limit's renewal by 2027-06-25, and what opening contributions needs. Under Privacy check upkeep: file names, beside the earlier items. Under Known issues: the session-start hook. Under Setup descriptions: the first real use of `first-run.md`.
+
+No resume file: this turn and `TODO.md` hold what the next session needs.
+
+STATUS: CHECKPOINT
+Completed: The session's context recorded for archiving.
+Next: The owner's choice from `TODO.md`. The session-start hook is a small fix that every session on such a machine would notice.
+Waiting for: The owner.
+Push status: Pushed with this turn, to `main`.

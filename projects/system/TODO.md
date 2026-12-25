@@ -29,6 +29,7 @@ Each item below is enough to start from. They are system-layer work, logged in `
 
 **Commit and sync path** (`scripts/commit-sync-test.ps1` tests both scripts end to end):
 
+- [ ] **The session-start hook skips the sync check, and its banner, where only Windows PowerShell 5.1 is installed.** The last step of `.claude/hooks/session-start.sh` looks for `pwsh` alone, and skips `scripts/sync-check.ps1` without a message when it is missing (Turn 85). Fall back to `powershell.exe -NoProfile -ExecutionPolicy Bypass -File`, as the git hooks do. Until then, a session on such a machine runs the check itself (`ROUTING.md` Step 1).
 - [ ] **Run `scripts/commit-sync-test.ps1` under Windows PowerShell 5.1.** Its fixture and its handling of the hooks' executable bit changed on 2026-10-27 and were run only under PowerShell 7 on Linux. The part most likely to differ is a copy losing the executable bit where git records no file modes.
 - [ ] **Append-only rules hold only when someone runs the validator by hand.** `scripts/validate.ps1` compares session logs and Version History tables with `HEAD`, so once a change is committed it passes. Either compare the staged content with `HEAD` in `scripts/pre-commit-check.ps1`, or run the whole validator there, and record the real enforcement point in `knowledge/flow/convention-enforcement.md`. *Judgement.*
 - [x] **The sync's tracked paths missed newer template files.** `upstream-sync.md` §3, and its hand-kept mirror in `scripts/pre-commit-check.ps1`, lacked `knowledge/domains/_template/`, `projects/_template/`, `.gitattributes` and the `<basename>-history.md` archives (`.gitignore` was added on 2026-10-27). All added on 2026-10-28, with `_template` carved out of the "never touched" domain pattern.
@@ -106,7 +107,7 @@ Decided in Turns 61–70 and 77: the template is published with its full history
   - Actions → General: approval required for workflow runs from all outside contributors' pull requests
 - [x] The switch to public, 2026-12-25 (Turn 80)
 - [x] The first push after the switch: its workflow run started and passed (Turn 81)
-- [ ] Renew the interaction limit by 2027-06-25, when it ends, for as long as contributions stay closed. GitHub allows six months at a time
+- [ ] Renew the interaction limit by 2027-06-25, when it ends, for as long as contributions stay closed: Settings → Moderation options → Interaction limits → Limit to repository collaborators. GitHub allows six months at a time
 - [x] A description and topics for the repository's page (Turn 83)
 - [x] A notice that the repository is public at the top of every file an AI tool reads first (Turn 83)
 - [ ] When contributions open: a contributing guide, and how a pull request from a fork is checked against the term list, which its runs cannot read (Turn 66)
