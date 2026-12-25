@@ -92,12 +92,13 @@ These came from comparing this template with a published Claude Code setup that 
 
 ### Going public
 
-Decided in Turns 61–70: the existing repository is switched to public, history included.
+Decided in Turns 61–70 and 77: the template is published with its full history, from a newly created GitHub repository at the same address.
 
 - [x] The licences, CC BY 4.0 and the Clear BSD licence, with the owner's name as copyright holder (Turn 72)
 - [x] The "every push publishes" Hard Constraint, and the template rule's one exception for the owner's credit lines (Turn 72)
 - [x] A full read and scan of the history; its identity and timezones accepted (Turns 61, 66)
 - [x] The owner's local term check over the full history, with the key, before the switch: clean, 2026-12-25 (Turns 66, 73–76)
+- [x] The new repository: private until the switch, with the same commits, settings and secrets (Turn 78)
 - [ ] Phase 4, GitHub's settings, one at a time with the owner, in the repository's Settings (names as GitHub showed them; check each in the interface). GitHub offers the three marked "after the switch" on a public repository only (Turn 76):
   - General → Features: Issues and Projects off; Wiki and Discussions are already off
   - After the switch: Moderation → Interaction limits: limited to repository collaborators, for six months, renewed until contributions open

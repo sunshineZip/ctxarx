@@ -1205,3 +1205,31 @@ Completed: The owner's local term check, clean.
 Next: Phase 4, starting with Issues and Projects off.
 Waiting for: The owner, before each step.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [HUMAN] — Turn 77 | 2026-12-25
+
+Decided to publish from a newly created GitHub repository instead of switching the existing one, and gave the go-ahead to set it up.
+
+STATUS: CHECKPOINT
+
+---
+
+## [Claude] — Turn 78 | 2026-12-25
+
+**The template is published from a new GitHub repository.** This changes how the first Phase 1 decision (Turn 61) is carried out, not what is published: the full history goes public, unchanged. Only the history does. What GitHub keeps beside a repository's history, such as past workflow runs, starts empty.
+
+**Set up and checked,** still private:
+- It has the same name and address, the same settings (a template repository, Wiki and Discussions off, head branches deleted after a merge) and the two secrets the workflow needs.
+- `main` holds the same 47 commits with the same IDs. There is no other branch, no tag and no workflow run.
+
+**What stays valid:** existing clones and the address in copies' sync markers, every commit ID in this log, and Turn 76's clean verdict.
+
+Workflow runs were switched off while `main` was pushed, since they cannot start while the repository is private (Turn 66). They are switched on again after this turn is pushed, so the first push after the switch starts the first run.
+
+STATUS: CHECKPOINT
+Completed: The new repository, ready for Phase 4.
+Next: Phase 4, starting with Issues and Projects off.
+Waiting for: The owner, before each step.
+Push status: Pending — pushing to `main` immediately after this turn.
