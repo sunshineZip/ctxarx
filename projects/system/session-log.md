@@ -1369,3 +1369,29 @@ Completed: The six suggestions, on the list.
 Next: Nothing scheduled.
 Waiting for: The owner.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [HUMAN] — Turn 88 | 2026-12-25
+
+Approved changing the GitHub Action so that its two self-tests run only when the scripts they test change.
+
+STATUS: CHECKPOINT
+
+---
+
+## [Claude] — Turn 89 | 2026-12-25
+
+**The GitHub Action runs its two self-tests only when what they test has changed.** Raised from a fork: in a private repository every started minute counts against the account's quota, and the self-tests are nearly all of a run.
+
+- **Why:** of the 53 to 61 seconds a run takes here, the check itself is one. The self-tests take 41 to 50, and they test the scripts, not the push. GitHub rounds each job up to a whole minute. In the fork a run takes 66 to 87 seconds, so two minutes for every push; without the self-tests it is one.
+- **What changed:** `.github/workflows/privacy-check.yml` compares a push or pull request with the version before it, for `scripts/`, `.githooks/`, `.gitattributes` and the file itself. If none of them changed, both self-tests are skipped. If there is nothing to compare with, as for a new branch or tag or a rewritten history, they run. The checks of commits, names and pull request text run every time, as before. A comment in `scripts/commit-sync-test.ps1` now says when it runs.
+- **What it gives up:** a failing self-test shows on the push that caused it, and no longer on every push after it. A change in GitHub's own image that breaks a script shows only when the scripts next change; the image is pinned, which makes that unlikely.
+
+**Tested** with the step's text as it stands in the file, in throwaway repositories: 18 kinds of push and pull request, among them a script changed in an earlier commit of the same push, a script deleted, renamed or only made executable, an empty commit, a new branch and a rewritten one. Both self-tests pass (16 of 16, 82 of 82).
+
+STATUS: CHECKPOINT
+Completed: The change, tested outside GitHub.
+Next: Check on GitHub that this push runs the self-tests, and that the next one, which changes no script, skips them.
+Waiting for: Nothing.
+Push status: Pending — pushing to `main` immediately after this turn.

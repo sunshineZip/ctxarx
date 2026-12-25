@@ -4,7 +4,8 @@
 # either, under each PowerShell they must support:
 #   powershell -NoProfile -ExecutionPolicy Bypass -File scripts/commit-sync-test.ps1
 #   pwsh -NoProfile -File scripts/commit-sync-test.ps1
-# The GitHub Action runs it under PowerShell 7 on Linux on every push.
+# The GitHub Action runs it under PowerShell 7 on Linux when a push changes the
+# scripts, the hooks, the line-ending rules or the Action itself.
 #
 # Both scripts run for real, each in a child process of the PowerShell running this
 # file, in throwaway clones of a small fixture. A local bare repository under the

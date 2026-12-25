@@ -17,9 +17,13 @@
 # key; it reveals nothing about the key. Unless the repository is private, a caught
 # term is reported without its label, because anyone can read a public run's log.
 #
-# It also runs the end-to-end self-test of scripts/commit-push.ps1 and
-# scripts/sync-check.ps1, the scripts these checks are wired into, since this is
-# the one place they run under PowerShell 7 on Linux on every push.
+# Two self-tests test the scripts, not the push: scripts/privacy-check-test.ps1, and
+# scripts/commit-sync-test.ps1 for scripts/commit-push.ps1 and scripts/sync-check.ps1,
+# which these checks are wired into. This is the one place they run under PowerShell 7
+# on Linux. They take about a minute, the check itself a second, and in a private
+# repository every started minute counts against the account's quota. So they run only
+# when a push or pull request changes what they test (the scripts, the hooks, the
+# line-ending rules or this file), or when there is no earlier version to compare with.
 #
 # Every value taken from the event reaches the script through env, never through
 # an expression inside a run block: branch names and pull request text are
@@ -61,11 +65,29 @@ jobs:
             Write-Host "No PRIVACY_HMAC_KEY secret. Fine while there are no terms; the check fails without it once there are."
           }
 
+      - name: Did anything the self-tests cover change?
+        id: scripts
+        shell: bash
+        env:
+          FROM: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if git cat-file -e "$FROM^{commit}" 2>/dev/null &&
+             git diff --quiet "$FROM" HEAD -- scripts .githooks .gitattributes .github/workflows/privacy-check.yml; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No: the self-tests are skipped."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "Yes, or there is no earlier version to compare with: the self-tests run."
+          fi
+
+      # Compared with 'false', so that they run if the step above ever says nothing.
       - name: Self-test
+        if: steps.scripts.outputs.changed != 'false'
         shell: pwsh
         run: ./scripts/privacy-check-test.ps1
 
       - name: Commit and sync self-test
+        if: steps.scripts.outputs.changed != 'false'
         shell: pwsh
         run: ./scripts/commit-sync-test.ps1
 
