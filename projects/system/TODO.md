@@ -20,6 +20,7 @@ Version 1.0 | 2026-10-20 | Active
 - [ ] **A by-hand run with no term list configured passes silently,** exactly as a clean run does: `scripts/privacy-check.ps1` and `scripts/template-content-check.ps1` print nothing and exit 0 when no list is found (a list path naming a missing file does warn). Found on 2026-12-24 (Turn 74). A one-line summary of what was checked, such as the number of entries and commits, would tell the two apart. *Judgement:* the hooks run these on every commit, so the line must not become noise there.
 - [ ] **The content check over the full history prints nothing while it works,** about half a minute under PowerShell 7 on Linux and longer under Windows PowerShell 5.1, which reads as a hang (Turn 74). A progress line every so many commits, or a note wherever a full-history run is suggested.
 - [ ] **By-hand runs on Windows need the execution policy lifted for the process,** and some guides give bare `./scripts/...` commands, which Windows refuses by default (Turn 74). State one standard by-hand form in `knowledge/flow/privacy-setup.md`, for example `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force` first, in that window only. Say there too that `scripts/privacy-enrol.ps1 -Test` waits for typed input, so commands pasted after it are read as test lines.
+- [ ] **File names are not checked:** `scripts/template-content-check.ps1` reads the lines a commit adds, so a listed term in a file or folder name passes unnoticed. Found in Turn 76, where every file name in the history was checked separately and found clean. Check added and renamed paths too, and report a hit by its label only, since the path would repeat the term.
 - [ ] **Keep cloud environments' copies of the term list current without doing it by hand.** A cloud environment holds the list in `PRIVACY_TERMS` and the key in `PRIVACY_HMAC_KEY`, and both are updated by hand after every change (`knowledge/flow/privacy-setup.md` §6). That is too much upkeep to rely on; find a more dynamic way.
 
 ### Known issues
@@ -96,12 +97,12 @@ Decided in Turns 61–70: the existing repository is switched to public, history
 - [x] The licences, CC BY 4.0 and the Clear BSD licence, with the owner's name as copyright holder (Turn 72)
 - [x] The "every push publishes" Hard Constraint, and the template rule's one exception for the owner's credit lines (Turn 72)
 - [x] A full read and scan of the history; its identity and timezones accepted (Turns 61, 66)
-- [ ] The owner's local term check over the full history, with the key, before the switch (Turns 66, 73–74). Run once on the owner's machine: both checks finished and the term list was shown to be loaded, but whether they printed anything was not reported. Re-run it where the key is, with the combined block in Turn 74, and record the verdict
-- [ ] Phase 4, GitHub's settings, one at a time with the owner, in the repository's Settings (names as GitHub showed them; check each in the interface):
+- [x] The owner's local term check over the full history, with the key, before the switch: clean, 2026-12-25 (Turns 66, 73–76)
+- [ ] Phase 4, GitHub's settings, one at a time with the owner, in the repository's Settings (names as GitHub showed them; check each in the interface). GitHub offers the three marked "after the switch" on a public repository only (Turn 76):
   - General → Features: Issues and Projects off; Wiki and Discussions are already off
-  - Moderation → Interaction limits: limited to repository collaborators, for six months, renewed until contributions open
-  - Rules → Rulesets: a branch ruleset on the default branch that blocks force pushes and deletion, with no pull-request requirement, since work lands on `main` directly
-  - Actions → General: approval required for workflow runs from all outside contributors' pull requests
+  - After the switch: Moderation → Interaction limits: limited to repository collaborators, for six months, renewed until contributions open
+  - After the switch: Rules → Rulesets: a branch ruleset on the default branch that blocks force pushes and deletion, with no pull-request requirement, since work lands on `main` directly
+  - After the switch: Actions → General: approval required for workflow runs from all outside contributors' pull requests
   - Optional: a description and topics
 - [ ] The switch: General → Danger Zone → Change visibility → public. Then the next push's workflow run must start and pass: public repositories' runs are free, which ends the billing block on the owner's account (Turn 66)
 - [ ] When contributions open: a contributing guide, and how a pull request from a fork is checked against the term list, which its runs cannot read (Turn 66)

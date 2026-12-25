@@ -1179,3 +1179,29 @@ Completed: The session's context recorded for archiving.
 Next: In a session on the owner's machine: run the combined check and record its verdict; then Phase 4 with the owner, one setting at a time; then the switch.
 Waiting for: The owner.
 Push status: Pushed with this turn, to `main`.
+
+---
+
+## [HUMAN] — Turn 75 | 2026-12-25
+
+Resumed the work on going public, in a session on the owner's own machine, where the checks can run. Gave the go-ahead for two steps: bring the clone up to date, then run Turn 74's combined check and record its verdict, with nothing from the machine in the record. After that: Phase 4 one GitHub setting at a time, each asked about first; the switch; and a check that the next push's workflow run starts and passes.
+
+STATUS: CHECKPOINT
+
+---
+
+## [Claude] — Turn 76 | 2026-12-25
+
+**The full-history term check is clean.** Turn 74's combined check ran on the owner's machine over all 46 commits on `main`, up to `c462b5f`, and met every condition Turn 74 sets. That covers the commits whose workflow runs never started, and closes the second item of Phase 2 (Turn 66).
+
+**The check was tested as well,** since the switch cannot be undone:
+- Both scripts read every commit. Run again with a throwaway key and a harmless control word, each found the word in all 46.
+- The scripts read lines, not file names or binary files. Checked separately: no file name in the history holds a listed term, and the history holds no binary file. The gap for file names is in `TODO.md`, under Privacy check upkeep.
+
+**Three of the Phase 4 settings exist only on a public repository.** GitHub's API refuses them while this one is private: interaction limits, rulesets, and approval for workflow runs from outside contributors' pull requests. The order therefore becomes: Issues and Projects off; the switch; those three straight after it; then a push whose workflow run must start and pass. `TODO.md` marks them. No GitHub setting has been changed yet.
+
+STATUS: CHECKPOINT
+Completed: The owner's local term check, clean.
+Next: Phase 4, starting with Issues and Projects off.
+Waiting for: The owner, before each step.
+Push status: Pending — pushing to `main` immediately after this turn.
