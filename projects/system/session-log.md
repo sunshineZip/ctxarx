@@ -1395,3 +1395,15 @@ Completed: The change, tested outside GitHub.
 Next: Check on GitHub that this push runs the self-tests, and that the next one, which changes no script, skips them.
 Waiting for: Nothing.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [Claude] — Turn 90 | 2026-12-25
+
+**On GitHub the change works as tested.** Turn 89's push changed the scripts, so its run went through both self-tests, and passed (54 seconds). This turn's push changes only this log, so its run is the other case: it should skip both and still check the commits. If it did not, the step *Did anything the self-tests cover change?* in that run's log is where to look.
+
+STATUS: CHECKPOINT
+Completed: The Action's self-tests tied to the scripts they test.
+Next: Nothing scheduled.
+Waiting for: Nothing.
+Push status: Pending — pushing to `main` immediately after this turn.
