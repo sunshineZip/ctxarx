@@ -107,7 +107,8 @@ Decided in Turns 61–70 and 77: the template is published with its full history
 - [x] The switch to public, 2026-12-25 (Turn 80)
 - [x] The first push after the switch: its workflow run started and passed (Turn 81)
 - [ ] Renew the interaction limit by 2027-06-25, when it ends, for as long as contributions stay closed. GitHub allows six months at a time
-- [ ] Optional: a description and topics for the repository's page
+- [x] A description and topics for the repository's page (Turn 83)
+- [x] A notice that the repository is public at the top of every file an AI tool reads first (Turn 83)
 - [ ] When contributions open: a contributing guide, and how a pull request from a fork is checked against the term list, which its runs cannot read (Turn 66)
 
 ### Fresh-fork setup

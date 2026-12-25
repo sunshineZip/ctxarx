@@ -1275,3 +1275,30 @@ Completed: The switch to public, checked end to end.
 Next: The optional description and topics.
 Waiting for: The owner.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [HUMAN] — Turn 82 | 2026-12-25
+
+Approved the proposed description and topics. Asked for the routing, and the first thing any AI tool reads, to say clearly that the repository is public now and that a session has to be mindful of what it commits and pushes.
+
+STATUS: CHECKPOINT
+
+---
+
+## [Claude] — Turn 83 | 2026-12-25
+
+**Every file an AI tool reads first now opens with the same notice:** `AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md` and `ROUTING.md` (1.12). It says that the repository is public, that a push can be read by anyone at once and stays in the history, what to leave out, and to ask when in doubt. The session-start banner and the second Hard Constraint say it too, but only Claude Code shows the banner by itself, and the constraint comes far down a long file.
+
+- **The notice applies only where `TEMPLATE.md` exists,** as the Hard Constraints do. Copies receive the same files, and a copy may be private.
+- **It names session-log turns, TODO items and what came up in the conversation,** because a session writes the first two itself, from the third.
+- **The rule to push nearly every change defers to it,** in `AGENTS.md` and in `ROUTING.md`'s Standing Rules.
+- The notice replaces `CLAUDE.md`'s own paragraph on the template rule, which it covers. `AGENTS.md` keeps that rule among its standing rules, and no Hard Constraint changed.
+
+**On GitHub:** the repository's page has the description and the six topics the owner approved.
+
+STATUS: CHECKPOINT
+Completed: The notice, the description and the topics.
+Next: Nothing scheduled. What is left under "Going public" in `TODO.md` waits for its date, or for contributions to open.
+Waiting for: The owner.
+Push status: Pending — pushing to `main` immediately after this turn.
