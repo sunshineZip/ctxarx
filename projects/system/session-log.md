@@ -1261,3 +1261,17 @@ Completed: Phase 4 and the switch to public.
 Next: Check that this turn's push starts a workflow run, and that it passes.
 Waiting for: Nothing.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [Claude] — Turn 81 | 2026-12-25
+
+**The first workflow run on the public repository passed.** Turn 80's push started it, so the billing block that kept earlier runs from starting (Turn 66) no longer matters here. The run had the key and the term list, both masked in its log, and reports a listed term without its label, as a public repository's runs should. Its log, which anyone can read, was checked against the list and is clean.
+
+**The switch to public is complete.** `TODO.md` keeps what remains under "Going public": the interaction limit's renewal, an optional description and topics, and what opening contributions needs.
+
+STATUS: CHECKPOINT
+Completed: The switch to public, checked end to end.
+Next: The optional description and topics.
+Waiting for: The owner.
+Push status: Pending — pushing to `main` immediately after this turn.

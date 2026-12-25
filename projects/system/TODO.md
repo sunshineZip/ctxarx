@@ -105,7 +105,7 @@ Decided in Turns 61–70 and 77: the template is published with its full history
   - Rules → Rulesets: a branch ruleset on the default branch that blocks force pushes and deletion, with no pull-request requirement, since work lands on `main` directly
   - Actions → General: approval required for workflow runs from all outside contributors' pull requests
 - [x] The switch to public, 2026-12-25 (Turn 80)
-- [ ] The first push after the switch: its workflow run must start and pass. Public repositories' runs are free, which ends the billing block on the owner's account (Turn 66)
+- [x] The first push after the switch: its workflow run started and passed (Turn 81)
 - [ ] Renew the interaction limit by 2027-06-25, when it ends, for as long as contributions stay closed. GitHub allows six months at a time
 - [ ] Optional: a description and topics for the repository's page
 - [ ] When contributions open: a contributing guide, and how a pull request from a fork is checked against the term list, which its runs cannot read (Turn 66)
