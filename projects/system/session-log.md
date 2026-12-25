@@ -1343,3 +1343,29 @@ Completed: The session's context recorded for archiving.
 Next: The owner's choice from `TODO.md`. The session-start hook is a small fix that every session on such a machine would notice.
 Waiting for: The owner.
 Push status: Pushed with this turn, to `main`.
+
+---
+
+## [HUMAN] — Turn 86 | 2026-12-25
+
+Approved adding six suggestions from a fork to this repository's `TODO.md`.
+
+STATUS: CHECKPOINT
+
+---
+
+## [Claude] — Turn 87 | 2026-12-25
+
+**Six suggestions relayed from a fork are in `TODO.md`, each worded as a general case. None is started.** The fork found them when it compared itself with this template, and has tried the first three in its own copy of the checker.
+
+- **Under *Checker noise*, four about `scripts/validate.ps1`:** findings in committed turns that nobody may correct are listed on every run; the passed-deadline check looks at the whole line instead of the words before the date; a stored source note is asked for a Version History; and every copy's run is headed with this template's name.
+- **Under *Rules and claims*:** `STATUS: RETURN TO PHASE [N]` is used in three places but missing from both lists of signals.
+- **Under *Decisions waiting on the owner*:** whether the template offers a home for code that several projects share.
+
+**Checked before writing:** each still holds in the files as they are now, and none was on the list already. The deadline item also settles the existing one about dates in file names, and says so.
+
+STATUS: CHECKPOINT
+Completed: The six suggestions, on the list.
+Next: Nothing scheduled.
+Waiting for: The owner.
+Push status: Pending — pushing to `main` immediately after this turn.
