@@ -1407,3 +1407,19 @@ Completed: The Action's self-tests tied to the scripts they test.
 Next: Nothing scheduled.
 Waiting for: Nothing.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [Claude] — Turn 91 | 2026-12-25
+
+**The other case works on GitHub too.** Turn 90's push changed only this log. Its run skipped both self-tests, still checked the commits, passed, and took 11 seconds instead of 54.
+
+**How the new step was tested, for whoever changes it next:** its text was taken out of the workflow file and run in throwaway repositories, with the earlier commit set by hand as GitHub would hand it over. Neither self-test covers that step.
+
+**Closing the work of Turns 86 to 91:** the six relayed suggestions are in `TODO.md`, none started, and the Action's change is complete. Nothing else is open from it.
+
+STATUS: CHECKPOINT
+Completed: The Action's change, seen working both ways.
+Next: Nothing scheduled.
+Waiting for: Nothing.
+Push status: Pending — pushing to `main` immediately after this turn.
