@@ -1423,3 +1423,31 @@ Completed: The Action's change, seen working both ways.
 Next: Nothing scheduled.
 Waiting for: Nothing.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [HUMAN] — Turn 92 | 2026-12-26
+
+Asked whether retrieval (RAG) could complement routing, as a fallback for what nobody routed or summarised, together with a storage level for messier sources. Approved adding three parts to the plan in `TODO.md` and pushing them.
+
+STATUS: CHECKPOINT
+
+---
+
+## [Claude] — Turn 93 | 2026-12-26
+
+**The retrieval plan in `TODO.md` has three new parts, under "Archive and fallback". None is started.**
+
+- **An archive level** below `sources/` and `library/`, for messy material: easy to enter, no authority. Where it lives and how sensitive material is kept out are left open.
+- **Rules for when to search:** routing first, then search when it falls short, before saying nothing is known, when the answer has real consequences, or when asked.
+- **Finds become curated knowledge** through the existing flag and human approval, so routing answers next time.
+
+**Why the search rules go beyond a fallback:** a session cannot tell an incomplete summary from a complete one, so a search that waits for routing to fail misses the gaps that matter most.
+
+The plan's existing principles, phases and open questions are unchanged. The session was launched on a branch assigned by its environment; the work was done on `main`, under `.branch-authorization`.
+
+STATUS: CHECKPOINT
+Completed: The three parts, on the list.
+Next: Nothing scheduled.
+Waiting for: The owner.
+Push status: Pending — pushing to `main` immediately after this turn.
