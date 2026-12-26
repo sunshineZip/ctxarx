@@ -1451,3 +1451,51 @@ Completed: The three parts, on the list.
 Next: Nothing scheduled.
 Waiting for: The owner.
 Push status: Pending — pushing to `main` immediately after this turn.
+
+---
+
+## [HUMAN] — Turn 94 | 2026-12-26
+
+"Please make sure all context from this session is logged and pushed to main. I want to be able to archive this session without losing any context."
+
+STATUS: CHECKPOINT
+
+---
+
+## [Claude] — Turn 95 | 2026-12-26
+
+**Session close, so this session can be archived** (`turn-protocol.md` §6). The request is quoted in Turn 94.
+
+**What the repository now holds from this session.** Three new parts of the retrieval plan in `TODO.md`, under "Archive and fallback" (Turn 93). Nothing was built, and no other file changed besides this log.
+
+**What lived only in the conversation.**
+
+- **The owner's starting point.** The first question was what RAG is and whether to implement it here. The owner then made clear that they meant a tool ctxarx could use beside the library, or beside another storage level for messier and more complex sources, and not a replacement for routing. Their concern was that "augmented" goes against clear routing with valid and reliable answers, as opposed to guessing at what a pile of sources could say.
+- **The answer to that concern,** which the new parts rest on: finding passages is not guessing, since it returns real text with a location. The risk comes when a model blends fragments into an answer. So search is used to locate, and the blending is ruled out.
+- **The assessment for the template itself: not now.** Its Markdown came to about 525 KB (81,000 words), very roughly 130,000 tokens by a rule of thumb of four characters to a token, which many models can read at once. It has only a placeholder domain and no stored sources, so there is nothing to test search on, and the plan needs Python. Retrieval pays off in a copy with many long PDFs, sources in several languages, or answers missed because the wording differs.
+- **How the advice changed.** The first answer suggested lowering the item's priority if no copy holds much source material. The archive idea is a good reason to have retrieval, because nobody curates a messy pile up front. The priority in `TODO.md` was left as it was.
+
+**Suggested in the conversation, not decided, and not in the plan:**
+
+- **Collect the test questions first:** 20 to 30 real ones from a copy in real use, each with the section that should answer it, before any search is built. The plan asks for them only before Phase 3. Without them, nobody can tell whether Phase 1 or 2 helped.
+- **Try the cheap step before an index:** extract the text of stored PDFs and let sessions search it by keyword. AI coding tools can already search the Markdown that way, so a keyword index over Markdown alone may add little. It needs a small change to `ROUTING.md` Step 4, which keeps sources closed unless a task names the file.
+- **Try it in one private copy with real documents,** starting with keyword search, and add search by meaning only if too much is still missed. This bears on the plan's open question about where to build first, and does not settle it.
+
+**Asked and not answered:** whether any of the owner's copies already holds many PDFs or long sources, or has had sessions that failed to find something known to be there. The answer decides where a trial would make sense.
+
+**Process notes.**
+
+- The session's environment assigned it a branch. Nothing was committed there, and all work was done on `main`, under `.branch-authorization`.
+- Commits carry the owner's GitHub username and noreply address, supplied by the environment. The harness's own default identity was not used.
+- Turn 93's push passed the GitHub Action.
+- `scripts/validate.ps1` passes with one warning, about a passed deadline in `TODO.md`. It is a false one: the date says when a finding was made. The fault is already listed there, under the passed-deadline check.
+
+**Open, and where it is tracked:** in `TODO.md`, under "Retrieval (RAG) beneath routing". That includes the two archive questions, where it lives and how sensitive material is kept out. The three suggestions and the unanswered question above are recorded only in this turn.
+
+No resume file: this turn and `TODO.md` hold what the next session needs.
+
+STATUS: CHECKPOINT
+Completed: The session's context recorded for archiving.
+Next: The owner's choice. For retrieval, start with the unanswered question and the three suggestions above.
+Waiting for: The owner.
+Push status: Pushed with this turn, to `main`.
