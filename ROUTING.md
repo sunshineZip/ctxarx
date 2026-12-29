@@ -1,6 +1,6 @@
 # Routing
 
-Version 1.12 | 2026-12-25 | Production
+Version 1.13 | 2026-12-29 | Production
 
 > **If `TEMPLATE.md` exists at the repository root, this repository is public.** Anyone can read what is pushed here, at once, and it stays in the history even after it is deleted. Before every commit, read the change as a stranger will: files, session-log turns, TODO items and the commit message. Leave out secrets and anything personal, confidential or specific to one fork, even if it came up in the conversation. If a task or a plan, including a handover, would put such content here, or you are in doubt, ask the human first. The full rule is the first two Hard Constraints below.
 
@@ -46,18 +46,19 @@ Then load:
 
 ### Step 2 — Match the request and load project context
 
-Read the first message. Match every row that applies, and load the listed files for each before responding. A request often matches a subject row and a cross-cutting row: a supplier's invoice for a project matches that project's row and a finance row.
+Read the first message. Match every row that applies, and load the listed files for each before responding. A request often matches a subject row and a cross-cutting row: a supplier's invoice for a project matches that project's row and a finance row. Come back to this table when the work turns to something the loaded rows do not cover.
 
 | If the request concerns... | Project | Also load |
 |---|---|---|
 | Changes to or questions about the context architecture itself — adding domains, modifying routing or protocols, structural improvements, or any work that changes how this system operates | System | `projects/system/TODO.md` |
 | Setting up a new copy of this template — the human says this repository is their own new copy, or asks to set it up. This row owns the setup; the System row above owns changes to how the system works | First run | `knowledge/flow/first-run.md` · `projects/system/TODO.md` |
 | [Describe the topic covered by example-domain here] | example-project | `projects/example-project/TODO.md` · `knowledge/domains/example-domain/description.md` · `knowledge/domains/example-domain/knowledge.md` |
+| **Work in a field that a competency covers.** A competency is a repository named `cmparx-<field>` with `COMPETENCY.md` at its top, attached to this session or lying beside this one. This row adds to the row the work itself matches and never replaces it | — | The first six lines of each `COMPETENCY.md` at hand say what it covers (`head -n 6 ../cmparx-*/COMPETENCY.md`). If one fits, read the rest of that page and follow it, adding to it included. This repository outranks it. None at hand: carry on without a word. More: `knowledge/flow/repo-mixing.md` §15 |
 | A task that does not match any row above | New Project | Ask: what should it be called, and what does done look like? Do not create files until answered. |
 | A broad question about how this system works | General | `knowledge/flow/operating-principles.md` §1 only — no project files needed |
 | Intent cannot be determined | — | Ask one clarifying question. Do nothing else until answered. |
 
-> **Setup note:** Add one row per domain and one row per project as you build out your instance. A project's row loads its `TODO.md`, the project's current state; add `session-log.md` (last 3 turns) where resuming its work needs the recent history. Remove the example rows before going to production. When two rows can apply to the same request, give at least one a disambiguation clause saying which row owns what, and that the other applies too. The fallback rows (no match, intent unclear) apply only when no other row does. A row for work that lives in two of your forks at once names the other fork and what to load there, says which side owns what, and has the session ask for the other fork to be attached when it is not in the session (`knowledge/flow/repo-mixing.md` §14). See `knowledge/domains/index.md` for the domain registry.
+> **Setup note:** Add one row per domain and one row per project as you build out your instance. A project's row loads its `TODO.md`, the project's current state; add `session-log.md` (last 3 turns) where resuming its work needs the recent history. Remove the example rows before going to production. Fit the row on competencies to the work here at the first opportunity: which work it concerns, what here overlaps with one, and what never goes into it. When two rows can apply to the same request, give at least one a disambiguation clause saying which row owns what, and that the other applies too. The fallback rows (no match, intent unclear) apply only when no other row does. A row for work that lives in two of your forks at once names the other fork and what to load there, says which side owns what, and has the session ask for the other fork to be attached when it is not in the session (`knowledge/flow/repo-mixing.md` §14). See `knowledge/domains/index.md` for the domain registry.
 
 > **Retirement note:** When a project is retired (see Quick Task Guide), remove its row from this table — its files stay in `projects/[name]/` for history, but new requests should not be routed there by default. Re-add the row if the project is reactivated.
 
@@ -246,6 +247,10 @@ Apply these in every session regardless of project type or how you entered the s
 → A real same-fact content collision routes through the normal `[CONTRADICTS: source]` correction discipline, not a unilateral pick
 → Never force-push to push through a rejection
 
+**I learned something that would help in any project of this kind**
+→ A competency covers the field (Step 2): write it there at once, by the rules on its first page, and leave out whatever says which project it came from. What concerns only this repository stays here
+→ None does, and the same know-how has now been needed in a second project: ask the human whether it should become a competency
+
 **I want to pass working material between sessions**
 → Drop it in `temp/` — this is the designated handoff zone for transient artifacts
 → If the material produces knowledge worth keeping, promote it into the relevant domain or project output — do not leave it in temp
@@ -309,3 +314,4 @@ Follow this sequence. Do not create projects before domains exist — a project 
 | 1.10 | 2026-12-21 | Step 2 row and Quick Task Guide entry for setting up a new copy (`knowledge/flow/first-run.md`). |
 | 1.11 | 2026-12-22 | Hard Constraints: the owner's name as copyright holder is the template rule's one exception; while `TEMPLATE.md` exists, every push publishes. |
 | 1.12 | 2026-12-25 | A notice at the top: the repository is public while `TEMPLATE.md` exists, so a change is read as a stranger will before it is committed; the push rule defers to it. |
+| 1.13 | 2026-12-29 | Step 2: a general row for competencies (`cmparx-…` repositories), and a return to the table when the work turns to something new. Quick Task Guide: where a lesson goes that would help any project. Approved by the owner. System session-log Turn 97. |

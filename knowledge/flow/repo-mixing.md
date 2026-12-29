@@ -1,6 +1,6 @@
 # Repo Mixing
 
-Version 1.1 | 2026-12-14 | Production
+Version 1.2 | 2026-12-29 | Production
 
 ---
 
@@ -34,7 +34,8 @@ This is a different problem from the companion-repository pattern (`restricted-t
 12. [Worked Example](#12-worked-example)
 13. [Setup Checklist](#13-setup-checklist)
 14. [Paired Work: One Task, Two Forks](#14-paired-work-one-task-two-forks)
-15. [Version History](#15-version-history)
+15. [Competencies: Know-How Lent to Every Fork](#15-competencies-know-how-lent-to-every-fork)
+16. [Version History](#16-version-history)
 
 ---
 
@@ -68,7 +69,7 @@ This is a direct generalization of the single-authority principle `restricted-ti
 
 Home is a per-session choice, not a permanent designation. The same two forks can swap which is home from one session to the next, depending on which project the work actually lives in.
 
-Work that lives in two forks at once, rather than one fork drawing on another, is paired work (§14): each fork governs its own writes, and neither is a guest.
+Work that lives in two forks at once, rather than one fork drawing on another, is paired work (§14): each fork governs its own writes, and neither is a guest. A competency is a third case (§15).
 
 ---
 
@@ -203,9 +204,23 @@ Everything above assumes one fork draws on another: home writes, guest is read. 
 
 ---
 
-## 15. Version History
+## 15. Competencies: Know-How Lent to Every Fork
+
+A competency is a small repository that holds the know-how of one field, such as web design, for use from any fork. It is named `cmparx-<field>`, and its `COMPETENCY.md` opens with `type: competency` and what it covers. It is written to be lent and to be added to, so it is neither a guest (§3) nor half of paired work (§14): it owns no part of the task, keeps no session log, and never runs a session.
+
+- **Using it needs no declaration.** The row in `ROUTING.md` Step 2 is a standing one, where §5 asks for one each time. The human can leave a competency out by saying so.
+- **Home outranks it.** Where the two disagree about the work, home's rules, decisions and stack hold.
+- **Sessions write to it.** The read-only rule in §4 is for guests. A lesson goes in as soon as it is noticed, by the rules on the competency's own first page and in a commit of its own there. Home's logs need not mention it.
+- **Only the general lesson crosses.** It says what was learned, never for whom: no names, nothing that points to this fork or its people, and nothing `[SENSITIVE]` (§7).
+- **What home keeps from it is restated,** never linked (§8).
+- **Several may be at hand.** Open only those whose first lines fit the work.
+
+---
+
+## 16. Version History
 
 | Version | Date | Summary |
 |---|---|---|
 | 1.0 | 2026-10-20 | Initial version. |
 | 1.1 | 2026-12-14 | New §14, paired work: one task in two forks, each governing its own writes, with a matching routing-row pattern; §2 and §3 point to it. |
+| 1.2 | 2026-12-29 | New §15, Competencies: a third kind of second repository, used without declaring it and written to by the sessions that use it. |

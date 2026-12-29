@@ -1499,3 +1499,25 @@ Completed: The session's context recorded for archiving.
 Next: The owner's choice. For retrieval, start with the unanswered question and the three suggestions above.
 Waiting for: The owner.
 Push status: Pushed with this turn, to `main`.
+
+---
+
+## [HUMAN] — Turn 96 | 2026-12-29
+
+The owner asked that the template and its forks recognise competency repositories, make room for them and help to maintain them, and approved the wording.
+
+---
+
+## [Claude] — Turn 97 | 2026-12-29
+
+**The template now knows competencies:** small repositories of know-how for one field, named `cmparx-<field>`, which the sessions of any fork use and add to.
+
+- `ROUTING.md` (1.12 → 1.13): a general row in Step 2, which holds for every competency there is or will be; a sentence that sends a session back to the table when the work turns to something new; an entry in the Quick Task Guide on where a lesson goes that would help any project; and in the setup note, a nudge to fit the row to one's own work.
+- `knowledge/flow/repo-mixing.md` (1.1 → 1.2): §15 says how a competency differs from a guest and from paired work.
+- `Architecture.md` (1.10 → 1.11): the file list says so too.
+
+STATUS: CHECKPOINT
+Completed: Competencies recognised, used and added to.
+Next: The forks take it over.
+Waiting for: Nothing.
+Push status: Pushed with this turn, to `main`.

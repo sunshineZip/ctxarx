@@ -1,6 +1,6 @@
 # ctxarx — System Design
 
-Version 1.10 | 2026-12-22 | Production
+Version 1.11 | 2026-12-29 | Production
 
 ---
 
@@ -84,7 +84,7 @@ The session log only ever grows — no entries are deleted or edited after the f
       privacy-setup.md                ← Setting up the git metadata privacy check, step by step
       first-run.md                    ← Guided setup of a new copy, for its owner
       external-review.md              ← Findings needing a named third party's confirmation
-      repo-mixing.md                  ← Opt-in pattern for using two forks in one session
+      repo-mixing.md                  ← Using a second repository in a session: another fork (opt-in), or a competency
       restricted-tier.md              ← Opt-in companion repo for sensitive material
     domains/
       index.md                        ← Domain registry
@@ -301,3 +301,4 @@ An alternative, per-domain staleness dates with a session-start nudge, remains a
 | 1.8 | 2026-12-14 | §2, §6 step 2: `AGENTS.md` is every tool's entry point; `CLAUDE.md` imports it and Copilot's file points to it. |
 | 1.9 | 2026-12-21 | §2, §6: the guided first run (`knowledge/flow/first-run.md`); step 1 recommends a standalone private copy over a fork for personal material. |
 | 1.10 | 2026-12-22 | §2: `LICENSE` and `LICENSES/`; §6 step 1: a fork of the public template is public. |
+| 1.11 | 2026-12-29 | §2: `repo-mixing.md` also covers competencies. System session-log Turn 97. |
